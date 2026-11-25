@@ -1,7 +1,9 @@
-# Classic consumables at the frontier's general goods merchants: the lower grade of every
-# tier I to III potion, elixir, draught and restorative, on a Consumables tab of its own.
-# The Major grades are crafted only. Shop menus are replaced whole, so each menu restates its
-# three existing tabs before the new one.
+# Each region's general goods merchants carry a Supplies tab of their own: the region's
+# Goddess's Blessing copies first, then the lower grade of the tier I to III potion, elixir,
+# draught and restorative ladders that fit the region's levels. The Major grades are crafted
+# only. Velika keeps the full ladder on its Consumables tab. Shop menus are replaced whole, so
+# each menu restates its existing tabs before the new one. The Consumables label is shared with
+# other stores, so Supplies has a string of its own.
 # provenance: policy
 
 spec:
@@ -36,23 +38,69 @@ buyLists:
         - { itemId: 6160, priceRevision: 1 }  # Mana Restorative I
         - { itemId: 6162, priceRevision: 1 }  # Mana Restorative II
         - { itemId: 6164, priceRevision: 1 }  # Mana Restorative III
+    - id: 16097
+      items:
+        - { itemId: 602261, priceRevision: 1 }  # Goddess's Blessing (Island of Dawn)
+        - { itemId: 602262, priceRevision: 1 }  # Quick Goddess's Blessing (Island of Dawn)
+        - { itemId: 6000, priceRevision: 1 }  # Healing Potion I
+        - { itemId: 6016, priceRevision: 1 }  # Mana Potion I
+        - { itemId: 6048, priceRevision: 1 }  # Healing Elixir I
+        - { itemId: 6064, priceRevision: 1 }  # Mana Elixir I
+        - { itemId: 6096, priceRevision: 1 }  # Healing Draught I
+        - { itemId: 6112, priceRevision: 1 }  # Mana Draught I
+        - { itemId: 6144, priceRevision: 1 }  # Health Restorative I
+        - { itemId: 6160, priceRevision: 1 }  # Mana Restorative I
+    - id: 16098
+      items:
+        - { itemId: 602263, priceRevision: 1 }  # Goddess's Blessing (Arcadia)
+        - { itemId: 602264, priceRevision: 1 }  # Quick Goddess's Blessing (Arcadia)
+        - { itemId: 6002, priceRevision: 1 }  # Healing Potion II
+        - { itemId: 6004, priceRevision: 1 }  # Healing Potion III
+        - { itemId: 6018, priceRevision: 1 }  # Mana Potion II
+        - { itemId: 6020, priceRevision: 1 }  # Mana Potion III
+        - { itemId: 6050, priceRevision: 1 }  # Healing Elixir II
+        - { itemId: 6052, priceRevision: 1 }  # Healing Elixir III
+        - { itemId: 6066, priceRevision: 1 }  # Mana Elixir II
+        - { itemId: 6068, priceRevision: 1 }  # Mana Elixir III
+        - { itemId: 6098, priceRevision: 1 }  # Healing Draught II
+        - { itemId: 6100, priceRevision: 1 }  # Healing Draught III
+        - { itemId: 6114, priceRevision: 1 }  # Mana Draught II
+        - { itemId: 6116, priceRevision: 1 }  # Mana Draught III
+        - { itemId: 6146, priceRevision: 1 }  # Health Restorative II
+        - { itemId: 6148, priceRevision: 1 }  # Health Restorative III
+        - { itemId: 6162, priceRevision: 1 }  # Mana Restorative II
+        - { itemId: 6164, priceRevision: 1 }  # Mana Restorative III
 
 buyMenuLists:
   update:
+    - id: 16064
+      changes:
+        itemLists:
+          - { id: 1601, stringed: 1601 }
+          - { id: 1602, stringed: 1602 }
+          - { id: 16064, stringed: 1604 }
+          - { id: 16097, stringed: 16097 }
+    - id: 16090
+      changes:
+        itemLists:
+          - { id: 1601, stringed: 1601 }
+          - { id: 1602, stringed: 1602 }
+          - { id: 16090, stringed: 1604 }
+          - { id: 16097, stringed: 16097 }
     - id: 16059
       changes:
         itemLists:
           - { id: 1601, stringed: 1601 }
           - { id: 1602, stringed: 1602 }
           - { id: 16059, stringed: 1604 }
-          - { id: 16092, stringed: 1431 }
+          - { id: 16098, stringed: 16097 }
     - id: 16060
       changes:
         itemLists:
           - { id: 1601, stringed: 1601 }
           - { id: 1602, stringed: 1602 }
           - { id: 16060, stringed: 1604 }
-          - { id: 16092, stringed: 1431 }
+          - { id: 16098, stringed: 16097 }
     - id: 16063
       changes:
         itemLists:
@@ -66,4 +114,8 @@ buyMenuLists:
           - { id: 1601, stringed: 1601 }
           - { id: 1602, stringed: 1602 }
           - { id: 16087, stringed: 1604 }
-          - { id: 16092, stringed: 1431 }
+          - { id: 16098, stringed: 16097 }
+
+npcStrings:
+  upsert:
+    - { id: 16097, string: "Supplies" }

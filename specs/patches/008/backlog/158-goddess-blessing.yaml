@@ -293,23 +293,23 @@ items:
 
 itemStrings:
   update:
-    - { id: 60260, changes: { toolTip: "While the blessing is in your possession, you may resurrect at the spot of your death.<br>Once resurrected, you will have 60% of HP and MP and 12 seconds of invincibility (or until you use a combat skill).<br>60 minute cooldown." } }  # Goddess's Blessing
+    - { id: 60260, changes: { toolTip: "<font color = '#2478FF'>[Consumable]</font> Lets you revive where you fell. Uses one copy.$BRSeparate cooldown from Quick Goddess's Blessing.$BR$BR<font color = '#41FF3A'>[Effect]</font>$BRRevive with 60% HP and MP.$BR12 seconds of invincibility, ends when you use a combat skill." } }  # Goddess's Blessing
   upsert:
     - id: 602260
       name: "Quick Goddess's Blessing"
-      toolTip: "While the blessing is in your possession, you may resurrect at the spot of your death.<br>Once resurrected, you will have 60% of HP and MP and 12 seconds of invincibility (or until you use a combat skill).<br>Your Attack is decreased by 25% for 1 minute 30 seconds after you resurrect.<br>1 minute cooldown."
+      toolTip: "<font color = '#2478FF'>[Consumable]</font> Lets you revive where you fell. Uses one copy.$BRSeparate cooldown from Goddess's Blessing.$BR$BR<font color = '#41FF3A'>[Effect]</font>$BRRevive with 60% HP and MP.$BR12 seconds of invincibility, ends when you use a combat skill.$BR$BR<font color = '#FFBB00'>[Penalty]</font>$BRWeakness: Attack $H_W_BAD-25%$COLOR_END for 1 min 30 s, stacks twice."
     - id: 602261
       name: "Goddess's Blessing (Island of Dawn)"
-      toolTip: "While the blessing is in your possession, you may resurrect at the spot of your death.<br>Once resurrected, you will have 60% of HP and MP and 12 seconds of invincibility (or until you use a combat skill).<br>60 minute cooldown.<br>(Can only be used in Island of Dawn.)"
+      toolTip: "<font color = '#2478FF'>[Consumable]</font> Lets you revive where you fell. Uses one copy.$BRSeparate cooldown from Quick Goddess's Blessing.$BR$BR<font color = '#41FF3A'>[Effect]</font>$BRRevive with 60% HP and MP.$BR12 seconds of invincibility, ends when you use a combat skill.$BR$BR<font color = '#FFBB00'>[Usable In]</font>$BRIsland of Dawn"
     - id: 602262
       name: "Quick Goddess's Blessing (Island of Dawn)"
-      toolTip: "While the blessing is in your possession, you may resurrect at the spot of your death.<br>Once resurrected, you will have 60% of HP and MP and 12 seconds of invincibility (or until you use a combat skill).<br>Your Attack is decreased by 25% for 1 minute 30 seconds after you resurrect.<br>1 minute cooldown.<br>(Can only be used in Island of Dawn.)"
+      toolTip: "<font color = '#2478FF'>[Consumable]</font> Lets you revive where you fell. Uses one copy.$BRSeparate cooldown from Goddess's Blessing.$BR$BR<font color = '#41FF3A'>[Effect]</font>$BRRevive with 60% HP and MP.$BR12 seconds of invincibility, ends when you use a combat skill.$BR$BR<font color = '#FFBB00'>[Penalty]</font>$BRWeakness: Attack $H_W_BAD-25%$COLOR_END for 1 min 30 s, stacks twice.$BR$BR<font color = '#FFBB00'>[Usable In]</font>$BRIsland of Dawn"
     - id: 602263
       name: "Goddess's Blessing (Arcadia)"
-      toolTip: "While the blessing is in your possession, you may resurrect at the spot of your death.<br>Once resurrected, you will have 60% of HP and MP and 12 seconds of invincibility (or until you use a combat skill).<br>60 minute cooldown.<br>(Can only be used in Arcadia and Island of Dawn.)"
+      toolTip: "<font color = '#2478FF'>[Consumable]</font> Lets you revive where you fell. Uses one copy.$BRSeparate cooldown from Quick Goddess's Blessing.$BR$BR<font color = '#41FF3A'>[Effect]</font>$BRRevive with 60% HP and MP.$BR12 seconds of invincibility, ends when you use a combat skill.$BR$BR<font color = '#FFBB00'>[Usable In]</font>$BRArcadia and Island of Dawn"
     - id: 602264
       name: "Quick Goddess's Blessing (Arcadia)"
-      toolTip: "While the blessing is in your possession, you may resurrect at the spot of your death.<br>Once resurrected, you will have 60% of HP and MP and 12 seconds of invincibility (or until you use a combat skill).<br>Your Attack is decreased by 25% for 1 minute 30 seconds after you resurrect.<br>1 minute cooldown.<br>(Can only be used in Arcadia and Island of Dawn.)"
+      toolTip: "<font color = '#2478FF'>[Consumable]</font> Lets you revive where you fell. Uses one copy.$BRSeparate cooldown from Goddess's Blessing.$BR$BR<font color = '#41FF3A'>[Effect]</font>$BRRevive with 60% HP and MP.$BR12 seconds of invincibility, ends when you use a combat skill.$BR$BR<font color = '#FFBB00'>[Penalty]</font>$BRWeakness: Attack $H_W_BAD-25%$COLOR_END for 1 min 30 s, stacks twice.$BR$BR<font color = '#FFBB00'>[Usable In]</font>$BRArcadia and Island of Dawn"
 
 abnormalities:
   upsert:
@@ -458,67 +458,6 @@ commonSkills:
               cost: { hp: 0, mp: 0, anger: 0 }
       teleport: { istrue: false, type: BONFIRE, range: 0, distRange: 0 }
       property: { movingWithAbnormalId: 0, skillPendingType: normal, reactionPendingType: normal, weaponStatus: in, abnormalMultiHitAdjustId: 1 }
-
-buyLists:
-  upsert:
-    # Island of Dawn: Expedition Supply Base general goods tab, and the field travelling merchant.
-    - id: 16064
-      items:
-        - itemId: 98032
-          priceRevision: 1
-        - itemId: 133
-          priceRevision: 1
-        - itemId: 160
-          priceRevision: 1
-        - itemId: 602261
-          priceRevision: 1
-        - itemId: 602262
-          priceRevision: 1
-    - id: 16090
-      items:
-        - itemId: 160
-          priceRevision: 1
-        - itemId: 602261
-          priceRevision: 1
-        - itemId: 602262
-          priceRevision: 1
-    # Arcadia: Crescentia and Lumbertown general goods tabs.
-    - id: 16059
-      items:
-        - itemId: 98032
-          priceRevision: 1
-        - itemId: 135
-          priceRevision: 1
-        - itemId: 143
-          priceRevision: 1
-        - itemId: 151
-          priceRevision: 1
-        - itemId: 159
-          priceRevision: 1
-        - itemId: 160
-          priceRevision: 1
-        - itemId: 602263
-          priceRevision: 1
-        - itemId: 602264
-          priceRevision: 1
-    - id: 16060
-      items:
-        - itemId: 98032
-          priceRevision: 1
-        - itemId: 134
-          priceRevision: 1
-        - itemId: 143
-          priceRevision: 1
-        - itemId: 151
-          priceRevision: 1
-        - itemId: 159
-          priceRevision: 1
-        - itemId: 160
-          priceRevision: 1
-        - itemId: 602263
-          priceRevision: 1
-        - itemId: 602264
-          priceRevision: 1
 
 areaSections:
   upsert:
