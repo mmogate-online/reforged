@@ -8,11 +8,12 @@
 # the Defender does.
 # A spiderling is born with a fuse. Until it burns down it rolls at players, knocking them down,
 # leaps at those beyond reach, and spits a venom that stacks and outlasts any cleanse. Then it
-# marks one player, runs at them and bursts beside them, unless killed first. A hunter is the same spider that only hunts.
+# marks one player, runs at them and bursts beside them, unless killed first. A hunter is the same spiderling
+# under a party member of its own, the one the last stretch calls.
 # A burst costs a fixed slice of health and leaves venom; one never kills a healthy character, several
 # ignored ones do. The burst names a target and a range because a skill with neither is cast
 # where the caster stands. A template owns a row for every skill its AI names, used or not: the
-# server refuses to start otherwise, which is why the hunter has an AI of its own.
+# server refuses to start otherwise, so the hunter owns every row the spiderling's AI names.
 # All are her own model family: the rolling spider shares her animation set, so its rows, her
 # heavy attack among them, play unchanged. A reach counted from the caster scales with its size.
 # provenance: policy
@@ -347,26 +348,6 @@ abnormalities:
       notCareBattleField: true
       effects:
         - { type: 3, method: 3, value: "1", tickInterval: 0, variation: 0, min: 0, max: 0 }
-    # A hunter's fuse: one second, so it goes straight to its mark.
-    - id: 99288046
-      name: "arakia_hunter_fuse"
-      kind: 49970
-      level: 99
-      property: 4
-      category: "4"
-      time: 1000
-      cancelCondition: 0
-      cancelConditionValue: 0
-      cancelConditionProb: 1
-      mobSize: all
-      bySkillCategory: 0
-      priority: 8
-      maxStackCount: 1
-      isBuff: true
-      isShow: "False"
-      notCareBattleField: true
-      effects:
-        - { type: 223, method: 0, value: "99288044", tickInterval: 0, variation: 0, min: 0, max: 0 }
     # The mark a ripe spiderling puts on the player it will run at.
     - id: 99288047
       name: "arakia_hunted"
@@ -1017,7 +998,7 @@ npcs:
         ignoreDefaultEpExp: false
         epExp: 0
 
-    # Hunter: a spiderling born ripe, at a pace a player can outrun.
+    # Hunter: the spiderling, called by the last stretch.
     - huntingZoneId: 6
       id: 5010
       name: "arakia_hunter"
@@ -1025,9 +1006,9 @@ npcs:
       basicActionId: 3018901
       parentId: 30189000
       race: CraftyArachne_Kid
-      spawnAbnormalityId: [99288046]
+      spawnAbnormalityId: [99288043]
       gender: male
-      aiid: 60
+      aiid: 58
       scale: 0.35
       size: medium
       resourceType: medium
@@ -1114,7 +1095,7 @@ npcs:
         atk: 11700
         def: 172.628042364789
         exp: 0
-        walkSpeed: 160
+        walkSpeed: 100
         runSpeed: 160
         ignoreDefaultEpExp: false
         epExp: 0
@@ -1318,7 +1299,7 @@ ai:
               angerBehaviorId: 1302
               angerBehaviorType: skill
               offFlockOnAngerMode: false
-              preProcess: "IsInAbnormality(49975) == 0 AND PcTargetByAreaRandom(1, 360, 0, 450)"
+              preProcess: "IsInAbnormality(49975) == 0 AND PcTargetByAreaRandom(1, 360, 0, 300)"
               activeMoveIdForSkillOnNormalMode: 953
               activeMoveIdForSkillOnAngerMode: 953
               distanceType: "1"
@@ -1335,7 +1316,7 @@ ai:
               angerBehaviorId: 1111
               angerBehaviorType: skill
               offFlockOnAngerMode: false
-              preProcess: "IsInAbnormality(49975) == 0 AND PcTargetByAreaRandom(1, 360, 450, 1200)"
+              preProcess: "IsInAbnormality(49975) == 0 AND PcTargetByAreaRandom(1, 360, 300, 1200)"
               distanceType: "1"
               distanceRate: 0.8
               coolTime: 6000
@@ -1673,163 +1654,10 @@ ai:
           probSocial: 0.0
           moveRadius: 300
           probMove: 0.0
-
-    - huntingZoneId: 6
-      id: 60
-      name: "arakia_hunter"
-      cautionState:
-        alertRadius: 300
-        rotateTime: 5
-        probAvoid: 0.0
-        alertAngle: 360
-        rotateAngle: 60
-        checkInterval: 3000
-        probActiveMove: 0.0
-        enable: false
-      combatState:
-        watchRotateTime: 5
-        watchRotateAngle: 60
-        playSocialWhenFirstAggro: false
-        enable: true
-        hpResetWhenCombatEnd: false
-        aggroChangeAttack:
-          nearTargetAttackId: 0
-          showAggroChangeMotionAfterNearTargetAttack: false
-          distantTargetAttackId: 0
-          showAggroChangeMotionAfterDistantTargetAttack: false
-        attack:
-          workList:
-            - id: 8
-              desc: "mark one player"
-              normalBehaviorId: 9031
-              normalBehaviorType: skill
-              offFlockOnNormalMode: false
-              angerBehaviorId: 9031
-              angerBehaviorType: skill
-              offFlockOnAngerMode: false
-              preProcess: "GetWorkIdExeCount(8) < 1 AND PcTargetByAreaRandom(1, 360, 0, 3000)"
-              distanceType: "1"
-              distanceRate: 1
-              coolTime: 0
-              isDirectionRevision: true
-              nextAttackProb: 0
-              nextAttackId: 0
-            - id: 7
-              desc: "run at the marked player"
-              normalBehaviorId: 945
-              normalBehaviorType: activeMove
-              offFlockOnNormalMode: false
-              angerBehaviorId: 945
-              angerBehaviorType: activeMove
-              offFlockOnAngerMode: false
-              preProcess: "PcTargetByAbnormal(1, 360, 120, 4000, 49968)"
-              distanceType: "1"
-              distanceRate: 1
-              coolTime: 0
-              isDirectionRevision: true
-              nextAttackProb: 0
-              nextAttackId: 0
-            - id: 5
-              desc: "burst beside the marked player"
-              normalBehaviorId: 9032
-              normalBehaviorType: skill
-              offFlockOnNormalMode: false
-              angerBehaviorId: 9032
-              angerBehaviorType: skill
-              offFlockOnAngerMode: false
-              preProcess: "PcTargetByAbnormal(1, 360, 0, 120, 49968)"
-              distanceType: "1"
-              distanceRate: 1
-              coolTime: 0
-              isDirectionRevision: true
-              nextAttackProb: 0
-              nextAttackId: 0
-          tensionList:
-            - id: 1
-              infos:
-                - { workId: 8, prob: 1, distanceRate: 1 }
-                - { workId: 7, prob: 1, distanceRate: 1 }
-                - { workId: 5, prob: 1, distanceRate: 1 }
-        avoid:
-          avoidSkillId: 0
-          cooltime: 10000
-        cooperation:
-          concurrentAttackDuration: 30000
-          sequentialAttackDelay: 1000
-          escapeDuration: 3000
-          workList: []
-          tensionList:
-            - id: 1
-          receiveOrderList: []
-        counterFlee:
-          workId: 0
-          toAnger: false
-          speedUpRate: 0.0
-          maxMovingTime: 0
-          recentHitTime: 0
-          recentPcBehaviorTime: 0
-        idle:
-          duration: 1000
-        monsterFlee:
-          hpRate: 0.0
-          executionRate: 0.0
-          fleeDistance: 0
-          shareAggroRange: 0
-        monsterSummon:
-          hpRate: 0.0
-          executionRate: 0.0
-          summonNum: 0
-          summonRange: 0
-          summonTemplateId: 0
-        move:
-          targetDistance: 300
-          timeout: 1000
-        patternLists:
-          - patterns:
-              - default: true
-                normalMode:
-                  tension: { attackTension: 1, cooperationTension: 1, shorttermTargetTension: 1 }
-                  incline: { attackProb: 1, cooperationProb: 0, shorttermTargetProb: 1, avoidProb: 0, moveProb: 0, socialProb: 0 }
-                angerMode:
-                  tension: { attackTension: 1, cooperationTension: 1, shorttermTargetTension: 1 }
-                  incline: { attackProb: 1, cooperationProb: 0, shorttermTargetProb: 1, avoidProb: 0, moveProb: 0, socialProb: 0 }
-        shorttermTarget:
-          stTensionList:
-            - id: 1
-              stInfos:
-                - { stWorkId: 1, prob: 1 }
-          stWorkList:
-            - id: 1
-              desc: "mark one player at once"
-              preProcess: "GetWorkIdExeCount(8) < 1 AND PcTargetByAreaRandom(1, 360, 0, 3000)"
-              immediateAttackId: 8
-              coolTime: "60000"
-              showSTMark: false
-        social:
-          socialMotionId: 0
-      peaceState:
-        checkInterval: 5000
-        minLeaderDistance: 75
-        maxLeaderDistance: 150
-        msgProb: 0.0
-        msgInterval: 0
-        followNearUser: false
-        followDungeonUser: false
-        followQuestUser: false
-        questPatrol: false
-        buffs:
-          - range: 0
-            coolTime: 0
-        randomMove:
-          moveMinDistance: 150
-          moveMaxDistance: 300
-          probSocial: 0.0
-          moveRadius: 300
-          probMove: 0.0
 npcSkills:
   upsert:
     - huntingZoneId: 6
-      templateId: [5005, 5006, 5007, 5008, 5009]
+      templateId: [5005, 5006, 5007, 5008, 5009, 5010]
       skillId: 1302
       $extends: Row
       parentId: 30189000
@@ -1935,7 +1763,7 @@ npcSkills:
     # so the client plays it. The jump's length comes from the animation and shrinks with the spider,
     # so each size carries its own root motion rate.
     - huntingZoneId: 6
-      templateId: 5005
+      templateId: [5005, 5010]
       skillId: 1111
       $extends: Row
       parentId: 30189000
@@ -2372,7 +2200,7 @@ npcSkills:
     # the client keys the ground marker and the projectile to it. It lands where its target stood
     # when the cast began, with one stack of the brood venom.
     - huntingZoneId: 6
-      templateId: 5005
+      templateId: [5005, 5010]
       skillId: 1110
       $extends: Row
       parentId: 30189000
@@ -2548,8 +2376,8 @@ dynamicSpawns:
       spawnInfos:
         - { memberId: 7, standardPos: "me", relativePos: "200,0,0", delay: 0, despawnByOwnerDeath: true, despawnByOwnerCombatReset: true, despawnByCombatReset: false, extraAggro: true }
 
-# The spiderling's burst plays the blast the walking bomber of the Abscess plays, under the burst's
-# own skill id: the client keys a skill's visuals to the model's skill parent and the skill id.
+# The spiderling's burst plays the blast and the self-destruct of the walking bomber of the Abscess,
+# under the burst's own skill id: the client keys a skill's visuals to the model's skill parent and the skill id.
 skillEffects:
   upsert:
     - huntingZoneId: 1000
@@ -2559,6 +2387,6 @@ skillEffects:
       hitEffects:
         - { id: 5000, detach: true, areaIndex: 0, criticalHitBlend: overlay, criticalHitId: 0, direction: 0, magneticEffectId: 0, targetingIndex: 0 }
       normals:
-        - { id: 0, scale: 3, posX: 0, posY: 0, posZ: 120, rotX: 0, rotY: 0, rotZ: 0, startTime: 0, bGround: false, boneName: FxCenter, detach: false, playRate: 1, rescaleMethod: followShape, resource: FX_J_Hotfix_140217.PS.J_7200_PS, scaleX: 1, scaleY: 1, scaleZ: 1, subBoneName: None, subBoneName2: None, absoluteRate: false, bChangeAbleScaleByRange: false, stageIndex: -1 }
+        - { id: 0, scale: 1, posX: 0, posY: 0, posZ: 0, rotX: 0, rotY: 0, rotZ: 0, startTime: 0, bGround: false, boneName: FxBottom, detach: false, playRate: 0.35, rescaleMethod: followShape, resource: FX_P_Hotfix_170707.PS.P_Circle_PS, scaleX: 1, scaleY: 1, scaleZ: 1, subBoneName: None, subBoneName2: None, absoluteRate: false, bChangeAbleScaleByRange: false, stageIndex: -1 }
         - { id: 0, scale: 1, posX: 0, posY: 0, posZ: 0, rotX: 0, rotY: 0, rotZ: 0, startTime: 2000, bGround: false, boneName: FxBottom, detach: true, playRate: 1, rescaleMethod: followShape, resource: FX_B.PS.B_1068_PS, scaleX: 1, scaleY: 1, scaleZ: 1, subBoneName: None, subBoneName2: None, absoluteRate: false, bChangeAbleScaleByRange: false, stageIndex: -1 }
-        - { id: 0, scale: 2.2, posX: 0, posY: 0, posZ: 0, rotX: 0, rotY: 0, rotZ: 0, startTime: 2000, bGround: false, boneName: FxBottom, detach: false, playRate: 1, rescaleMethod: followShape, resource: FX_F.PS.F_5141_PS, scaleX: 1, scaleY: 1, scaleZ: 1, subBoneName: None, subBoneName2: None, absoluteRate: false, bChangeAbleScaleByRange: false, stageIndex: -1 }
+        - { id: 0, scale: 1.26, posX: 0, posY: 0, posZ: 0, rotX: 0, rotY: 0, rotZ: 0, startTime: 2000, bGround: false, boneName: FxBottom, detach: false, playRate: 1, rescaleMethod: followShape, resource: FX_P_Hotfix_170707.PS.P_0301_PS, scaleX: 1, scaleY: 1, scaleZ: 1, subBoneName: None, subBoneName2: None, absoluteRate: false, bChangeAbleScaleByRange: false, stageIndex: -1 }
