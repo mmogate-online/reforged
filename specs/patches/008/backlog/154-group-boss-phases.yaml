@@ -8,15 +8,17 @@
 # three bosses share them.
 # Each base attack is set so the boss's heaviest move kills only once the enrage has stacked
 # twice, and its health so that a party, not one player, brings it down.
-# Arakia alone also leaps in venom from 70% to 51%, lays egg sacs every two minutes from half to
-# 21% and looses spiderlings every two minutes from a fifth; her venom outlasts any cleanse. A sac
-# she reaches and bites hatches a Defender that shields her while it lives.
+# Arakia alone also leaps in venom from 70%, lays egg sacs every two minutes from half to 15% and
+# looses spiderlings every two minutes from a fifth; her venom outlasts any cleanse, and a player
+# survives it only with a healer or both potions. A sac she reaches and bites hatches a Defender
+# that shields her while it lives.
 # The sacs and the brood are summoned by their own short-term entries, answering the mark the call
 # left on her: chained after the call a summon is lost whenever a stagger cuts the chain.
 # The custom skills sit on ids no vanilla monster uses, because the client keys a skill's visuals
 # to its id and a reused id plays another monster's effects.
 # From 60% she turns on ranged players, healers and raisers. A short-term-target entry fires on an
-# HP crossing at once; an ai update restates the attack section, so every work is restated.
+# HP crossing at once. The new short-term entries sit ahead of the vanilla ones, because an entry
+# listed after another eligible one is passed over.
 # provenance: policy
 
 spec:
@@ -728,10 +730,10 @@ abnormalities:
       notCareDeath: false
       notCareBattleField: true
       effects:
-        - { type: 51, method: 3, value: "-0.04", tickInterval: 1, variation: 0, min: -100000, max: 0, defenceBonusRate: 1, effectId: 4195, effectPart: FXCenter187, overlayEffectId: 1005 }
+        - { type: 51, method: 3, value: "-0.15", tickInterval: 1, variation: 0, min: -100000, max: 0, defenceBonusRate: 1, effectId: 4195, effectPart: FXCenter187, overlayEffectId: 1005 }
       abnormalityStrings:
         name: "Arakia's Venom"
-        tooltip: "Reduces HP by $H_W_BAD4%$COLOR_END of maximum every second. Cannot be cleansed."
+        tooltip: "Reduces HP by $H_W_BAD15%$COLOR_END of maximum every second. Cannot be cleansed."
 
 abnormalityIconData:
   upsert:
@@ -774,3364 +776,1347 @@ ai:
     - huntingZoneId: 3
       id: 31
       changes:
+        upsertAttackWorks:
+          - id: 365
+            desc: hp step 0.8
+            normalBehaviorId: 9001
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9001
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 366
+            desc: hp step 0.6
+            normalBehaviorId: 9002
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9002
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 367
+            desc: hp step 0.4
+            normalBehaviorId: 9003
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9003
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 368
+            desc: hp step 0.15
+            normalBehaviorId: 9004
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9004
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 371
+            desc: soft enrage tick
+            normalBehaviorId: 9005
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9005
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 370
+            desc: hp 5 opening
+            normalBehaviorId: 1201
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 1201
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 380
+            desc: heavy below 15
+            normalBehaviorId: 1104
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 2104
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: GetHpRatio() <= 0.15 AND IsInSkillAttackRange(1104, 1, 0.8)
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 6000
+            isDirectionRevision: true
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+        updateAttackTensions:
+          - id: 1
+            replaceInfos:
+              - match: {workId: 201}
+                with: {workId: 201, prob: 0, distanceRate: 1}
+            addInfos:
+              - {workId: 365, prob: 0, distanceRate: 1}
+              - {workId: 366, prob: 0, distanceRate: 1}
+              - {workId: 367, prob: 0, distanceRate: 1}
+              - {workId: 368, prob: 0, distanceRate: 1}
+              - {workId: 370, prob: 0, distanceRate: 1}
+              - {workId: 371, prob: 0, distanceRate: 1}
+              - {workId: 380, prob: 0, distanceRate: 1}
+          - id: 2
+            addInfos:
+              - {workId: 365, prob: 0, distanceRate: 1}
+              - {workId: 366, prob: 0, distanceRate: 1}
+              - {workId: 367, prob: 0, distanceRate: 1}
+              - {workId: 368, prob: 0, distanceRate: 1}
+              - {workId: 370, prob: 0, distanceRate: 1}
+              - {workId: 371, prob: 0, distanceRate: 1}
+              - {workId: 380, prob: 0, distanceRate: 1}
+          - id: 3
+            replaceInfos:
+              - match: {workId: 226}
+                with: {workId: 226, prob: 0, distanceRate: 1}
+              - match: {workId: 222}
+                with: {workId: 222, prob: 0.3, distanceRate: 1}
+              - match: {workId: 301}
+                with: {workId: 301, prob: 0.3, distanceRate: 0}
+            addInfos:
+              - {workId: 365, prob: 0, distanceRate: 1}
+              - {workId: 366, prob: 0, distanceRate: 1}
+              - {workId: 367, prob: 0, distanceRate: 1}
+              - {workId: 368, prob: 0, distanceRate: 1}
+              - {workId: 370, prob: 0, distanceRate: 1}
+              - {workId: 371, prob: 0, distanceRate: 1}
+              - {workId: 380, prob: 0.3, distanceRate: 1}
+          - id: 4
+            replaceInfos:
+              - match: {workId: 201}
+                with: {workId: 201, prob: 0, distanceRate: 1}
+            addInfos:
+              - {workId: 365, prob: 0, distanceRate: 1}
+              - {workId: 366, prob: 0, distanceRate: 1}
+              - {workId: 367, prob: 0, distanceRate: 1}
+              - {workId: 368, prob: 0, distanceRate: 1}
+              - {workId: 370, prob: 0, distanceRate: 1}
+              - {workId: 371, prob: 0, distanceRate: 1}
+              - {workId: 380, prob: 0.3, distanceRate: 1}
+        upsertStWorks:
+          - id: 10
+            desc: hp step 0.8
+            preProcess: GetHpRatio() <= 0.8 AND IsInAbnormality(49987) == 0
+            immediateAttackId: 365
+            coolTime: '10000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 11
+            desc: hp step 0.6
+            preProcess: GetHpRatio() <= 0.6 AND IsInAbnormality(49988) == 0
+            immediateAttackId: 366
+            coolTime: '10000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 12
+            desc: hp step 0.4
+            preProcess: GetHpRatio() <= 0.4 AND IsInAbnormality(49989) == 0
+            immediateAttackId: 367
+            coolTime: '10000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 13
+            desc: hp step 0.15
+            preProcess: GetHpRatio() <= 0.15 AND IsInAbnormality(49990) == 0
+            immediateAttackId: 368
+            coolTime: '10000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 14
+            desc: hp 5 opening
+            preProcess: GetHpRatio() <= 0.05
+            immediateAttackId: 370
+            coolTime: '30000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 15
+            desc: soft enrage, later stacks
+            preProcess: GetCombatTime() >= 480000
+            immediateAttackId: 371
+            coolTime: '120000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 16
+            desc: soft enrage, first stack at 6 minutes
+            preProcess: GetCombatTime() >= 360000 AND IsInAbnormality(49985) == 0
+            immediateAttackId: 371
+            coolTime: '120000'
+            showSTMark: false
+            msgImmediately: true
+            msg: [3022001]
+            msgProb: 1
+        updateStTensions:
+          - id: 1
+            upsertInfos:
+              - {stWorkId: 10, prob: 1, before: 1}
+              - {stWorkId: 11, prob: 1, before: 1}
+              - {stWorkId: 12, prob: 1, before: 1}
+              - {stWorkId: 13, prob: 1, before: 1}
+              - {stWorkId: 14, prob: 1, before: 1}
+              - {stWorkId: 15, prob: 1, before: 1}
+              - {stWorkId: 16, prob: 1, before: 1}
         combatState:
-          attack:
-            workList:
-              - id: 101
-                desc: "기본공격1"
-                normalBehaviorId: 1101
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2101
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1101, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 103
-                desc: "헤비어택"
-                normalBehaviorId: 1104
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2104
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1104, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 12000
-                isDirectionRevision: true
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 104
-                desc: "리액션어택+헤비 어택"
-                normalBehaviorId: 1105
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2105
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetCombatTime() > 20000 AND IsInSkillAttackRange(1105, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 25000
-                isDirectionRevision: true
-                nextAttackProb: 0.5
-                nextAttackId: 103
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 106
-                desc: "롱어택"
-                normalBehaviorId: 1108
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2108
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1108, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 107
-                desc: "라운드어택(좌)"
-                normalBehaviorId: 1107
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2107
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetTargetDir() > 180 AND GetTargetDir() < 300 AND IsInSkillAttackRange(1107, 1,1)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 108
-                desc: "라운드어택(우)"
-                normalBehaviorId: 1106
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2106
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetTargetDir() > 60 AND GetTargetDir() < 180 AND IsInSkillAttackRange(1106, 1, 1)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 110
-                desc: "짧은 롱무브+우회전 공격"
-                normalBehaviorId: 1109
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2109
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetCombatTime() > 15000 AND IsInSkillAttackRange(1109, 1, 0.8) AND IsPrevAttack(0, 110) AND IsPrevAttack(0, 212) AND IsPrevAttack(0, 218) AND IsPrevAttack(0, 219)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 60000
-                isDirectionRevision: true
-                nextAttackProb: 0.5
-                nextAttackId: 108
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 111
-                desc: "기본공격2"
-                normalBehaviorId: 1103
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2103
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1103, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 112
-                desc: "무브어택 + 20% 무브 어택"
-                normalBehaviorId: 1110
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2110
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1110, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: true
-                nextAttackProb: 0.2
-                nextAttackId: 300
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 113
-                desc: "울트라어택01(전 사냥터 사용)"
-                normalBehaviorId: 1111
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2111
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetCombatTime() > 20000 AND IsInSkillAttackRange(1111, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 204
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 114
-                desc: "울트라어택02(배경이 얼음, 눈인 사냥터만 사용)"
-                normalBehaviorId: 1112
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2112
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetCombatTime() > 20000 AND IsInSkillAttackRange(1112, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 204
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 150
-                desc: "PC에게 접근"
-                normalBehaviorId: 1083
-                normalBehaviorType: "activeMove"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 1084
-                angerBehaviorType: "activeMove"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 201
-                desc: "HP30%탈진동작"
-                normalBehaviorId: 1201
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 1201
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetHpRatio() < 0.3"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 14000
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 204
-                desc: "어그로체인지동작"
-                normalBehaviorId: 1204
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2204
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetDamagedCount(7) < 1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 15000
-                isDirectionRevision: true
-                nextAttackProb: 0
-                nextAttackId: 214
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 206
-                desc: "백회피+100% 롱 어택 패턴"
-                normalBehaviorId: 1206
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2206
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1101, 1, 0.8) AND GetDamagedCount(10) > 5"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 60000
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 106
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 212
-                desc: "긴 롱무브+좌회전 공격"
-                normalBehaviorId: 1113
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: false
-                angerBehaviorId: 2113
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: false
-                preProcess: "IsInSkillAttackRange(1113, 1, 0.8) AND IsPrevAttack(0, 110) AND IsPrevAttack(0, 212) AND IsPrevAttack(0, 218) AND IsPrevAttack(0, 219)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 60000
-                isDirectionRevision: true
-                nextAttackProb: 0.5
-                nextAttackId: 107
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 214
-                desc: "어그로 체인지(반복용)"
-                normalBehaviorId: 1204
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: false
-                angerBehaviorId: 2204
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: false
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 215
-                desc: "PC를 보고 회전(어그로 체인지 공격용)"
-                normalBehaviorId: 361
-                normalBehaviorType: "activeRotate"
-                offFlockOnNormalMode: false
-                angerBehaviorId: 362
-                angerBehaviorType: "activeRotate"
-                offFlockOnAngerMode: false
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 216
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 216
-                desc: "정면 방향으로 이동"
-                normalBehaviorId: 1085
-                normalBehaviorType: "activeMove"
-                offFlockOnNormalMode: false
-                angerBehaviorId: 1086
-                angerBehaviorType: "activeMove"
-                offFlockOnAngerMode: false
-                preProcess: "GetTargetDir() > -60 AND GetTargetDir() < 60"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 217
-                desc: "태어난 곳을 향해 중점프 1_1"
-                normalBehaviorId: 363
-                normalBehaviorType: "activeRotate"
-                offFlockOnNormalMode: false
-                angerBehaviorId: 364
-                angerBehaviorType: "activeRotate"
-                offFlockOnAngerMode: false
-                preProcess: "IsOutCombatSpace(1200) == 1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 120000
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 218
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 218
-                desc: "태어난 곳을 향해 중점프 1_2"
-                normalBehaviorId: 1109
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: false
-                angerBehaviorId: 2109
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: false
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 204
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 219
-                desc: "태어난 곳을 향해 대점프 1_1"
-                normalBehaviorId: 365
-                normalBehaviorType: "activeRotate"
-                offFlockOnNormalMode: false
-                angerBehaviorId: 366
-                angerBehaviorType: "activeRotate"
-                offFlockOnAngerMode: false
-                preProcess: "IsOutCombatSpace(1500) == 1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 120000
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 220
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 220
-                desc: "태어난 곳을 향해 대점프 1_2"
-                normalBehaviorId: 1113
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: false
-                angerBehaviorId: 2113
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: false
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 0
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 204
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 222
-                desc: "롱 어택 후 무브 어택(분노용)"
-                normalBehaviorId: 1108
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: false
-                angerBehaviorId: 2108
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: false
-                preProcess: "IsInSkillAttackRange(1108, 0, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 20000
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 112
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 223
-                desc: "헛치기"
-                normalBehaviorId: 1101
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: false
-                angerBehaviorId: 2101
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: false
-                preProcess: "IsInSkillAttackRange(1101, 1, 1.2) AND (GetDamagedCount(5) < 1 OR GetHpRatio() < 0.15)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 224
-                desc: "1_1 23도 좌로 회전 후 이동"
-                normalBehaviorId: 367
-                normalBehaviorType: "activeRotate"
-                offFlockOnNormalMode: false
-                angerBehaviorId: 368
-                angerBehaviorType: "activeRotate"
-                offFlockOnAngerMode: false
-                preProcess: "IsPrevAttack(1, 216) == 0 AND (GetTargetDir() > -60 AND GetTargetDir() < 60)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 216
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 225
-                desc: "2_1 14도 우로 회전 후 이동"
-                normalBehaviorId: 369
-                normalBehaviorType: "activeRotate"
-                offFlockOnNormalMode: false
-                angerBehaviorId: 370
-                angerBehaviorType: "activeRotate"
-                offFlockOnAngerMode: false
-                preProcess: "IsPrevAttack(1, 216) == 0 AND (GetTargetDir() > -60 AND GetTargetDir() < 60)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 216
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 226
-                desc: "HP30%이하시 태어난 곳을 향해 도망 1_1"
-                normalBehaviorId: 371
-                normalBehaviorType: "activeRotate"
-                offFlockOnNormalMode: false
-                angerBehaviorId: 372
-                angerBehaviorType: "activeRotate"
-                offFlockOnAngerMode: false
-                preProcess: "GetHpRatio() < 0.3"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 120000
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 227
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 227
-                desc: "HP30%이하시 태어난 곳을 향해 도망 1_2"
-                normalBehaviorId: 1087
-                normalBehaviorType: "activeMove"
-                offFlockOnNormalMode: false
-                angerBehaviorId: 1088
-                angerBehaviorType: "activeMove"
-                offFlockOnAngerMode: false
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 201
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 250
-                desc: "단기적 타겟(원거리 대응용)"
-                normalBehaviorId: 1109
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: false
-                angerBehaviorId: 2109
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: false
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 103
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 260
-                desc: "PC에게 접근(어그로 체인지_원거리)"
-                normalBehaviorId: 1089
-                normalBehaviorType: "activeMove"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 1090
-                angerBehaviorType: "activeMove"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 261
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 261
-                desc: "어그로 체인지 공격용_리액션 공격"
-                normalBehaviorId: 1105
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: false
-                angerBehaviorId: 2105
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: false
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 300
-                desc: "무브어택(반복용)"
-                normalBehaviorId: 1110
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2110
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1110, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 204
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 301
-                desc: "무브어택 + 70% 무브 어택(분노시)"
-                normalBehaviorId: 1110
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2110
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1110, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 20000
-                isDirectionRevision: true
-                nextAttackProb: 0.7
-                nextAttackId: 300
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 365
-                desc: "hp step 0.8"
-                normalBehaviorId: 9001
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9001
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 366
-                desc: "hp step 0.6"
-                normalBehaviorId: 9002
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9002
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 367
-                desc: "hp step 0.4"
-                normalBehaviorId: 9003
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9003
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 368
-                desc: "hp step 0.15"
-                normalBehaviorId: 9004
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9004
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 371
-                desc: "soft enrage tick"
-                normalBehaviorId: 9005
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9005
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 370
-                desc: "hp 5 opening"
-                normalBehaviorId: 1201
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 1201
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 380
-                desc: "heavy below 15"
-                normalBehaviorId: 1104
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2104
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetHpRatio() <= 0.15 AND IsInSkillAttackRange(1104, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 6000
-                isDirectionRevision: true
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-            tensionList:
-              - id: 1
-                infos:
-                  - { workId: 201, prob: 0, distanceRate: 1 }
-                  - { workId: 226, prob: 0, distanceRate: 1 }
-                  - { workId: 219, prob: 1, distanceRate: 1 }
-                  - { workId: 217, prob: 1, distanceRate: 1 }
-                  - { workId: 107, prob: 0.3, distanceRate: 1 }
-                  - { workId: 108, prob: 0.3, distanceRate: 1 }
-                  - { workId: 204, prob: 0, distanceRate: 1 }
-                  - { workId: 104, prob: 0.5, distanceRate: 0.8 }
-                  - { workId: 103, prob: 0.25, distanceRate: 0.8 }
-                  - { workId: 111, prob: 0.4, distanceRate: 1 }
-                  - { workId: 101, prob: 0.6, distanceRate: 0.8 }
-                  - { workId: 106, prob: 0.4, distanceRate: 1 }
-                  - { workId: 206, prob: 0.3, distanceRate: 1 }
-                  - { workId: 223, prob: 0.3, distanceRate: 1 }
-                  - { workId: 113, prob: 0, distanceRate: 1 }
-                  - { workId: 114, prob: 0, distanceRate: 1 }
-                  - { workId: 216, prob: 0, distanceRate: 1 }
-                  - { workId: 110, prob: 0.2, distanceRate: 0.8 }
-                  - { workId: 212, prob: 0.2, distanceRate: 1 }
-                  - { workId: 112, prob: 0.7, distanceRate: 0.8 }
-                  - { workId: 214, prob: 0, distanceRate: 1 }
-                  - { workId: 215, prob: 0, distanceRate: 1 }
-                  - { workId: 218, prob: 0, distanceRate: 1 }
-                  - { workId: 220, prob: 0, distanceRate: 1 }
-                  - { workId: 222, prob: 0, distanceRate: 1 }
-                  - { workId: 224, prob: 0.3, distanceRate: 1 }
-                  - { workId: 225, prob: 0.3, distanceRate: 1 }
-                  - { workId: 227, prob: 0, distanceRate: 1 }
-                  - { workId: 250, prob: 0, distanceRate: 0 }
-                  - { workId: 260, prob: 0, distanceRate: 0 }
-                  - { workId: 300, prob: 0, distanceRate: 0 }
-                  - { workId: 301, prob: 0, distanceRate: 0 }
-                  - { workId: 261, prob: 0, distanceRate: 0 }
-                  - { workId: 150, prob: 1, distanceRate: 1 }
-                  - { workId: 365, prob: 0, distanceRate: 1 }
-                  - { workId: 366, prob: 0, distanceRate: 1 }
-                  - { workId: 367, prob: 0, distanceRate: 1 }
-                  - { workId: 368, prob: 0, distanceRate: 1 }
-                  - { workId: 370, prob: 0, distanceRate: 1 }
-                  - { workId: 371, prob: 0, distanceRate: 1 }
-                  - { workId: 380, prob: 0, distanceRate: 1 }
-              - id: 2
-                infos:
-                  - { workId: 201, prob: 0, distanceRate: 0 }
-                  - { workId: 226, prob: 0, distanceRate: 1 }
-                  - { workId: 219, prob: 1, distanceRate: 1 }
-                  - { workId: 217, prob: 1, distanceRate: 1 }
-                  - { workId: 107, prob: 0.3, distanceRate: 1 }
-                  - { workId: 108, prob: 0.3, distanceRate: 1 }
-                  - { workId: 204, prob: 0, distanceRate: 0 }
-                  - { workId: 104, prob: 0.5, distanceRate: 0.8 }
-                  - { workId: 222, prob: 0.3, distanceRate: 1 }
-                  - { workId: 301, prob: 0.3, distanceRate: 0 }
-                  - { workId: 300, prob: 0, distanceRate: 0 }
-                  - { workId: 206, prob: 0, distanceRate: 0 }
-                  - { workId: 223, prob: 0, distanceRate: 0 }
-                  - { workId: 103, prob: 0.3, distanceRate: 0.8 }
-                  - { workId: 111, prob: 0.4, distanceRate: 1 }
-                  - { workId: 113, prob: 0, distanceRate: 1 }
-                  - { workId: 114, prob: 0, distanceRate: 1 }
-                  - { workId: 216, prob: 0, distanceRate: 1 }
-                  - { workId: 101, prob: 0.65, distanceRate: 0.8 }
-                  - { workId: 106, prob: 0, distanceRate: 1 }
-                  - { workId: 110, prob: 0.2, distanceRate: 0.8 }
-                  - { workId: 212, prob: 0.2, distanceRate: 1 }
-                  - { workId: 112, prob: 0, distanceRate: 0.8 }
-                  - { workId: 214, prob: 0, distanceRate: 1 }
-                  - { workId: 215, prob: 0, distanceRate: 1 }
-                  - { workId: 218, prob: 0, distanceRate: 1 }
-                  - { workId: 220, prob: 0, distanceRate: 1 }
-                  - { workId: 224, prob: 0.3, distanceRate: 1 }
-                  - { workId: 225, prob: 0.3, distanceRate: 1 }
-                  - { workId: 227, prob: 0, distanceRate: 1 }
-                  - { workId: 250, prob: 0, distanceRate: 0 }
-                  - { workId: 260, prob: 0, distanceRate: 0 }
-                  - { workId: 261, prob: 0, distanceRate: 0 }
-                  - { workId: 150, prob: 1, distanceRate: 1 }
-                  - { workId: 365, prob: 0, distanceRate: 1 }
-                  - { workId: 366, prob: 0, distanceRate: 1 }
-                  - { workId: 367, prob: 0, distanceRate: 1 }
-                  - { workId: 368, prob: 0, distanceRate: 1 }
-                  - { workId: 370, prob: 0, distanceRate: 1 }
-                  - { workId: 371, prob: 0, distanceRate: 1 }
-                  - { workId: 380, prob: 0, distanceRate: 1 }
-              - id: 3
-                infos:
-                  - { workId: 201, prob: 0, distanceRate: 0 }
-                  - { workId: 226, prob: 0, distanceRate: 1 }
-                  - { workId: 219, prob: 1, distanceRate: 1 }
-                  - { workId: 217, prob: 1, distanceRate: 1 }
-                  - { workId: 107, prob: 0.3, distanceRate: 1 }
-                  - { workId: 108, prob: 0.3, distanceRate: 1 }
-                  - { workId: 204, prob: 0, distanceRate: 1 }
-                  - { workId: 104, prob: 0.5, distanceRate: 0.8 }
-                  - { workId: 103, prob: 0.25, distanceRate: 0.8 }
-                  - { workId: 111, prob: 0.4, distanceRate: 1 }
-                  - { workId: 101, prob: 0.6, distanceRate: 0.8 }
-                  - { workId: 106, prob: 0.4, distanceRate: 1 }
-                  - { workId: 206, prob: 0.3, distanceRate: 1 }
-                  - { workId: 223, prob: 0.5, distanceRate: 1 }
-                  - { workId: 113, prob: 0, distanceRate: 1 }
-                  - { workId: 114, prob: 0, distanceRate: 1 }
-                  - { workId: 216, prob: 0, distanceRate: 1 }
-                  - { workId: 110, prob: 0.2, distanceRate: 0.8 }
-                  - { workId: 212, prob: 0.2, distanceRate: 1 }
-                  - { workId: 112, prob: 0.7, distanceRate: 0.8 }
-                  - { workId: 214, prob: 0, distanceRate: 1 }
-                  - { workId: 215, prob: 0, distanceRate: 1 }
-                  - { workId: 218, prob: 0, distanceRate: 1 }
-                  - { workId: 220, prob: 0, distanceRate: 1 }
-                  - { workId: 222, prob: 0.3, distanceRate: 1 }
-                  - { workId: 224, prob: 0.3, distanceRate: 1 }
-                  - { workId: 225, prob: 0.3, distanceRate: 1 }
-                  - { workId: 227, prob: 0, distanceRate: 1 }
-                  - { workId: 250, prob: 0, distanceRate: 0 }
-                  - { workId: 300, prob: 0, distanceRate: 0 }
-                  - { workId: 301, prob: 0.3, distanceRate: 0 }
-                  - { workId: 260, prob: 0, distanceRate: 0 }
-                  - { workId: 261, prob: 0, distanceRate: 0 }
-                  - { workId: 150, prob: 1, distanceRate: 1 }
-                  - { workId: 365, prob: 0, distanceRate: 1 }
-                  - { workId: 366, prob: 0, distanceRate: 1 }
-                  - { workId: 367, prob: 0, distanceRate: 1 }
-                  - { workId: 368, prob: 0, distanceRate: 1 }
-                  - { workId: 370, prob: 0, distanceRate: 1 }
-                  - { workId: 371, prob: 0, distanceRate: 1 }
-                  - { workId: 380, prob: 0.3, distanceRate: 1 }
-              - id: 4
-                infos:
-                  - { workId: 201, prob: 0, distanceRate: 1 }
-                  - { workId: 226, prob: 0, distanceRate: 0 }
-                  - { workId: 219, prob: 1, distanceRate: 1 }
-                  - { workId: 217, prob: 1, distanceRate: 1 }
-                  - { workId: 107, prob: 0.3, distanceRate: 1 }
-                  - { workId: 108, prob: 0.3, distanceRate: 1 }
-                  - { workId: 204, prob: 0, distanceRate: 0 }
-                  - { workId: 104, prob: 0.5, distanceRate: 0.8 }
-                  - { workId: 222, prob: 0.3, distanceRate: 1 }
-                  - { workId: 301, prob: 0.3, distanceRate: 0 }
-                  - { workId: 300, prob: 0, distanceRate: 0 }
-                  - { workId: 206, prob: 0, distanceRate: 0 }
-                  - { workId: 223, prob: 0, distanceRate: 0 }
-                  - { workId: 103, prob: 0.3, distanceRate: 0.8 }
-                  - { workId: 111, prob: 0.4, distanceRate: 1 }
-                  - { workId: 113, prob: 0, distanceRate: 1 }
-                  - { workId: 114, prob: 0, distanceRate: 1 }
-                  - { workId: 216, prob: 0, distanceRate: 1 }
-                  - { workId: 101, prob: 0.65, distanceRate: 0.8 }
-                  - { workId: 106, prob: 0, distanceRate: 1 }
-                  - { workId: 110, prob: 0.2, distanceRate: 0.8 }
-                  - { workId: 212, prob: 0.2, distanceRate: 1 }
-                  - { workId: 112, prob: 0, distanceRate: 0.8 }
-                  - { workId: 214, prob: 0, distanceRate: 1 }
-                  - { workId: 215, prob: 0, distanceRate: 1 }
-                  - { workId: 218, prob: 0, distanceRate: 1 }
-                  - { workId: 220, prob: 0, distanceRate: 1 }
-                  - { workId: 224, prob: 0.3, distanceRate: 1 }
-                  - { workId: 225, prob: 0.3, distanceRate: 1 }
-                  - { workId: 227, prob: 0, distanceRate: 0 }
-                  - { workId: 250, prob: 0, distanceRate: 0 }
-                  - { workId: 260, prob: 0, distanceRate: 0 }
-                  - { workId: 261, prob: 0, distanceRate: 0 }
-                  - { workId: 150, prob: 1, distanceRate: 1 }
-                  - { workId: 365, prob: 0, distanceRate: 1 }
-                  - { workId: 366, prob: 0, distanceRate: 1 }
-                  - { workId: 367, prob: 0, distanceRate: 1 }
-                  - { workId: 368, prob: 0, distanceRate: 1 }
-                  - { workId: 370, prob: 0, distanceRate: 1 }
-                  - { workId: 371, prob: 0, distanceRate: 1 }
-                  - { workId: 380, prob: 0.3, distanceRate: 1 }
-          shorttermTarget:
-            stWorkList:
-              - id: 1
-                desc: "중형_원거리견제"
-                preProcess: "PcTargetByDirectionEx(1, 360, 1109, 1.5, 1.2, 1)"
-                immediateAttackId: 250
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 2
-                desc: "중형_뒤견제"
-                preProcess: "GetRangePcNumEx(1106, 1, 0.9, 180, 0, 180, 0) > 1"
-                immediateAttackId: 108
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 3
-                desc: "중형_좌견제"
-                preProcess: "GetRangePcNumEx(1107, 1, 0.8, 270, 0, 180, 0) > 0"
-                immediateAttackId: 107
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 4
-                desc: "중형_우견제"
-                preProcess: "GetRangePcNumEx(1106, 1, 0.8, 90, 0, 180, 0) > 0"
-                immediateAttackId: 108
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 5
-                desc: "중형_힐견제"
-                preProcess: "PcTargetBySkillCategoryUsedEx(1, 360, 1110, 1, 0.8, 31, 2)"
-                immediateAttackId: 112
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 10
-                desc: "hp step 0.8"
-                preProcess: "GetHpRatio() <= 0.8 AND IsInAbnormality(49987) == 0"
-                immediateAttackId: 365
-                coolTime: "10000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 11
-                desc: "hp step 0.6"
-                preProcess: "GetHpRatio() <= 0.6 AND IsInAbnormality(49988) == 0"
-                immediateAttackId: 366
-                coolTime: "10000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 12
-                desc: "hp step 0.4"
-                preProcess: "GetHpRatio() <= 0.4 AND IsInAbnormality(49989) == 0"
-                immediateAttackId: 367
-                coolTime: "10000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 13
-                desc: "hp step 0.15"
-                preProcess: "GetHpRatio() <= 0.15 AND IsInAbnormality(49990) == 0"
-                immediateAttackId: 368
-                coolTime: "10000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 14
-                desc: "hp 5 opening"
-                preProcess: "GetHpRatio() <= 0.05"
-                immediateAttackId: 370
-                coolTime: "30000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 15
-                desc: "soft enrage, later stacks"
-                preProcess: "GetCombatTime() >= 480000"
-                immediateAttackId: 371
-                coolTime: "120000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 16
-                desc: "soft enrage, first stack at 6 minutes"
-                preProcess: "GetCombatTime() >= 360000 AND IsInAbnormality(49985) == 0"
-                immediateAttackId: 371
-                coolTime: "120000"
-                showSTMark: false
-                msgImmediately: true
-                msg: [3022001]
-                msgProb: 1
-            stTensionList:
-              - id: 1
-                stInfos:
-                  - { stWorkId: 10, prob: 1 }
-                  - { stWorkId: 11, prob: 1 }
-                  - { stWorkId: 12, prob: 1 }
-                  - { stWorkId: 13, prob: 1 }
-                  - { stWorkId: 14, prob: 1 }
-                  - { stWorkId: 15, prob: 1 }
-                  - { stWorkId: 16, prob: 1 }
-                  - { stWorkId: 1, prob: 0 }
-                  - { stWorkId: 2, prob: 0 }
-                  - { stWorkId: 3, prob: 0.015 }
-                  - { stWorkId: 4, prob: 0.015 }
-                  - { stWorkId: 5, prob: 0 }
+          # patternLists has no single-row key, so it is restated whole.
           patternLists:
             - patterns:
-              - default: true
-                normalMode:
-                  tension: { attackTension: 1, cooperationTension: 1, shorttermTargetTension: 1 }
-                  incline: { attackProb: 1, cooperationProb: 0, shorttermTargetProb: 1, avoidProb: 0, moveProb: 0, socialProb: 0 }
-                angerMode:
-                  tension: { attackTension: 2, cooperationTension: 1, shorttermTargetTension: 1 }
-                  incline: { attackProb: 1, cooperationProb: 0, shorttermTargetProb: 1, avoidProb: 0, moveProb: 0, socialProb: 0 }
-              - minHpRatio: 0.0
-                maxHpRatio: 0.15
-                normalMode:
-                  tension: { attackTension: 3, cooperationTension: 1, shorttermTargetTension: 1 }
-                  incline: { attackProb: 1, cooperationProb: 0, shorttermTargetProb: 1, avoidProb: 0, moveProb: 0, socialProb: 0 }
-                angerMode:
-                  tension: { attackTension: 4, cooperationTension: 1, shorttermTargetTension: 1 }
-                  incline: { attackProb: 1, cooperationProb: 0, shorttermTargetProb: 1, avoidProb: 0, moveProb: 0, socialProb: 0 }
+                - default: true
+                  normalMode:
+                    tension: {attackTension: 1, cooperationTension: 1, shorttermTargetTension: 1}
+                    incline:
+                      attackProb: 1
+                      cooperationProb: 0
+                      shorttermTargetProb: 1
+                      avoidProb: 0
+                      moveProb: 0
+                      socialProb: 0
+                  angerMode:
+                    tension: {attackTension: 2, cooperationTension: 1, shorttermTargetTension: 1}
+                    incline:
+                      attackProb: 1
+                      cooperationProb: 0
+                      shorttermTargetProb: 1
+                      avoidProb: 0
+                      moveProb: 0
+                      socialProb: 0
+                - minHpRatio: 0.0
+                  maxHpRatio: 0.15
+                  normalMode:
+                    tension: {attackTension: 3, cooperationTension: 1, shorttermTargetTension: 1}
+                    incline:
+                      attackProb: 1
+                      cooperationProb: 0
+                      shorttermTargetProb: 1
+                      avoidProb: 0
+                      moveProb: 0
+                      socialProb: 0
+                  angerMode:
+                    tension: {attackTension: 4, cooperationTension: 1, shorttermTargetTension: 1}
+                    incline:
+                      attackProb: 1
+                      cooperationProb: 0
+                      shorttermTargetProb: 1
+                      avoidProb: 0
+                      moveProb: 0
+                      socialProb: 0
     - huntingZoneId: 6
       id: 45
       changes:
+        upsertAttackWorks:
+          - id: 365
+            desc: hp step 0.8
+            normalBehaviorId: 9001
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9001
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 366
+            desc: hp step 0.6
+            normalBehaviorId: 9002
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9002
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 367
+            desc: hp step 0.4
+            normalBehaviorId: 9003
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9003
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 368
+            desc: hp step 0.15
+            normalBehaviorId: 9004
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9004
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 371
+            desc: soft enrage tick
+            normalBehaviorId: 9005
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9005
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 370
+            desc: hp 5 opening
+            normalBehaviorId: 1201
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 1201
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 380
+            desc: heavy below 15
+            normalBehaviorId: 1107
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 2107
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: GetHpRatio() <= 0.15 AND IsInSkillAttackRange(1107, 1, 0.8)
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 12500
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 381
+            desc: venom leap below 70
+            normalBehaviorId: 1112
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 2112
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 382
+            desc: egg call at 50
+            normalBehaviorId: 9010
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9010
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 383
+            desc: lay egg sacs
+            normalBehaviorId: 1
+            normalBehaviorType: dynamicSpawn
+            offFlockOnNormalMode: true
+            angerBehaviorId: 1
+            angerBehaviorType: dynamicSpawn
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 384
+            desc: go to an egg sac
+            normalBehaviorId: 945
+            normalBehaviorType: activeMove
+            offFlockOnNormalMode: true
+            angerBehaviorId: 946
+            angerBehaviorType: activeMove
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: true
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 385
+            desc: devour an egg sac, defender a
+            normalBehaviorId: 9011
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9011
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: true
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 394
+            desc: devour an egg sac, defender b
+            normalBehaviorId: 9013
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9013
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: true
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 395
+            desc: devour an egg sac, defender c
+            normalBehaviorId: 9014
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9014
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: true
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 396
+            desc: devour an egg sac, defender d
+            normalBehaviorId: 9015
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9015
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: true
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 386
+            desc: brood call at 20
+            normalBehaviorId: 9012
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9012
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 387
+            desc: loose the brood
+            normalBehaviorId: 2
+            normalBehaviorType: dynamicSpawn
+            offFlockOnNormalMode: true
+            angerBehaviorId: 2
+            angerBehaviorType: dynamicSpawn
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 388
+            desc: more spiderlings below 10
+            normalBehaviorId: 3
+            normalBehaviorType: dynamicSpawn
+            offFlockOnNormalMode: true
+            angerBehaviorId: 3
+            angerBehaviorType: dynamicSpawn
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 392
+            desc: run at the selected player, then the venom leap
+            normalBehaviorId: 945
+            normalBehaviorType: activeMove
+            offFlockOnNormalMode: true
+            angerBehaviorId: 946
+            angerBehaviorType: activeMove
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: true
+            nextAttackProb: 1
+            nextAttackId: 381
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 393
+            desc: venom ball at the selected player
+            normalBehaviorId: 1110
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 2110
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: true
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+        updateAttackTensions:
+          - id: 1
+            replaceInfos:
+              - match: {workId: 201}
+                with: {workId: 201, prob: 0, distanceRate: 1}
+            addInfos:
+              - {workId: 365, prob: 0, distanceRate: 1}
+              - {workId: 366, prob: 0, distanceRate: 1}
+              - {workId: 367, prob: 0, distanceRate: 1}
+              - {workId: 368, prob: 0, distanceRate: 1}
+              - {workId: 371, prob: 0, distanceRate: 1}
+              - {workId: 370, prob: 0, distanceRate: 1}
+              - {workId: 380, prob: 0, distanceRate: 1}
+              - {workId: 381, prob: 0, distanceRate: 1}
+              - {workId: 382, prob: 0, distanceRate: 1}
+              - {workId: 383, prob: 0, distanceRate: 1}
+              - {workId: 384, prob: 0, distanceRate: 1}
+              - {workId: 385, prob: 0, distanceRate: 1}
+              - {workId: 386, prob: 0, distanceRate: 1}
+              - {workId: 387, prob: 0, distanceRate: 1}
+              - {workId: 388, prob: 0, distanceRate: 1}
+              - {workId: 392, prob: 0, distanceRate: 1}
+              - {workId: 393, prob: 0, distanceRate: 1}
+              - {workId: 394, prob: 0, distanceRate: 1}
+              - {workId: 395, prob: 0, distanceRate: 1}
+              - {workId: 396, prob: 0, distanceRate: 1}
+          - id: 2
+            addInfos:
+              - {workId: 365, prob: 0, distanceRate: 1}
+              - {workId: 366, prob: 0, distanceRate: 1}
+              - {workId: 367, prob: 0, distanceRate: 1}
+              - {workId: 368, prob: 0, distanceRate: 1}
+              - {workId: 371, prob: 0, distanceRate: 1}
+              - {workId: 370, prob: 0, distanceRate: 1}
+              - {workId: 380, prob: 0, distanceRate: 1}
+              - {workId: 381, prob: 0, distanceRate: 1}
+              - {workId: 382, prob: 0, distanceRate: 1}
+              - {workId: 383, prob: 0, distanceRate: 1}
+              - {workId: 384, prob: 0, distanceRate: 1}
+              - {workId: 385, prob: 0, distanceRate: 1}
+              - {workId: 386, prob: 0, distanceRate: 1}
+              - {workId: 387, prob: 0, distanceRate: 1}
+              - {workId: 388, prob: 0, distanceRate: 1}
+              - {workId: 392, prob: 0, distanceRate: 1}
+              - {workId: 393, prob: 0, distanceRate: 1}
+              - {workId: 394, prob: 0, distanceRate: 1}
+              - {workId: 395, prob: 0, distanceRate: 1}
+              - {workId: 396, prob: 0, distanceRate: 1}
+          - id: 3
+            replaceInfos:
+              - match: {workId: 201}
+                with: {workId: 201, prob: 0, distanceRate: 1}
+              - match: {workId: 224}
+                with: {workId: 224, prob: 0.3, distanceRate: 1}
+              - match: {workId: 251}
+                with: {workId: 251, prob: 0.3, distanceRate: 0}
+            addInfos:
+              - {workId: 365, prob: 0, distanceRate: 1}
+              - {workId: 366, prob: 0, distanceRate: 1}
+              - {workId: 367, prob: 0, distanceRate: 1}
+              - {workId: 368, prob: 0, distanceRate: 1}
+              - {workId: 371, prob: 0, distanceRate: 1}
+              - {workId: 370, prob: 0, distanceRate: 1}
+              - {workId: 380, prob: 0.3, distanceRate: 1}
+              - {workId: 381, prob: 0, distanceRate: 1}
+              - {workId: 382, prob: 0, distanceRate: 1}
+              - {workId: 383, prob: 0, distanceRate: 1}
+              - {workId: 384, prob: 0, distanceRate: 1}
+              - {workId: 385, prob: 0, distanceRate: 1}
+              - {workId: 386, prob: 0, distanceRate: 1}
+              - {workId: 387, prob: 0, distanceRate: 1}
+              - {workId: 388, prob: 0, distanceRate: 1}
+              - {workId: 392, prob: 0, distanceRate: 1}
+              - {workId: 393, prob: 0, distanceRate: 1}
+              - {workId: 394, prob: 0, distanceRate: 1}
+              - {workId: 395, prob: 0, distanceRate: 1}
+              - {workId: 396, prob: 0, distanceRate: 1}
+          - id: 4
+            replaceInfos:
+              - match: {workId: 201}
+                with: {workId: 201, prob: 0, distanceRate: 1}
+            addInfos:
+              - {workId: 365, prob: 0, distanceRate: 1}
+              - {workId: 366, prob: 0, distanceRate: 1}
+              - {workId: 367, prob: 0, distanceRate: 1}
+              - {workId: 368, prob: 0, distanceRate: 1}
+              - {workId: 371, prob: 0, distanceRate: 1}
+              - {workId: 370, prob: 0, distanceRate: 1}
+              - {workId: 380, prob: 0.3, distanceRate: 1}
+              - {workId: 381, prob: 0, distanceRate: 1}
+              - {workId: 382, prob: 0, distanceRate: 1}
+              - {workId: 383, prob: 0, distanceRate: 1}
+              - {workId: 384, prob: 0, distanceRate: 1}
+              - {workId: 385, prob: 0, distanceRate: 1}
+              - {workId: 386, prob: 0, distanceRate: 1}
+              - {workId: 387, prob: 0, distanceRate: 1}
+              - {workId: 388, prob: 0, distanceRate: 1}
+              - {workId: 392, prob: 0, distanceRate: 1}
+              - {workId: 393, prob: 0, distanceRate: 1}
+              - {workId: 394, prob: 0, distanceRate: 1}
+              - {workId: 395, prob: 0, distanceRate: 1}
+              - {workId: 396, prob: 0, distanceRate: 1}
+        upsertStWorks:
+          - id: 1
+            desc: 중형_원거리견제
+            preProcess: GetHpRatio() < 0.6 AND PcTargetBySkillCategoryUsedEx(1, 360, 1110, 1, 0.8, 23, 2)
+            immediateAttackId: 102
+            coolTime: '25000'
+            showSTMark: true
+            msgImmediately: false
+          - id: 5
+            desc: 중형_힐견제
+            preProcess: GetHpRatio() < 0.6 AND PcTargetBySkillCategoryUsed(1, 360, 0, 900, 31, 2)
+            immediateAttackId: 392
+            coolTime: '60000'
+            showSTMark: true
+            msgImmediately: false
+          - id: 10
+            desc: hp step 0.8
+            preProcess: GetHpRatio() <= 0.8 AND IsInAbnormality(49987) == 0
+            immediateAttackId: 365
+            coolTime: '10000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 11
+            desc: hp step 0.6
+            preProcess: GetHpRatio() <= 0.6 AND IsInAbnormality(49988) == 0
+            immediateAttackId: 366
+            coolTime: '10000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 12
+            desc: hp step 0.4
+            preProcess: GetHpRatio() <= 0.4 AND IsInAbnormality(49989) == 0
+            immediateAttackId: 367
+            coolTime: '10000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 13
+            desc: hp step 0.15
+            preProcess: GetHpRatio() <= 0.15 AND IsInAbnormality(49990) == 0
+            immediateAttackId: 368
+            coolTime: '10000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 14
+            desc: hp 5 opening
+            preProcess: GetHpRatio() <= 0.05
+            immediateAttackId: 370
+            coolTime: '30000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 15
+            desc: soft enrage, later stacks
+            preProcess: GetCombatTime() >= 480000
+            immediateAttackId: 371
+            coolTime: '120000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 16
+            desc: soft enrage, first stack at 6 minutes
+            preProcess: GetCombatTime() >= 360000 AND IsInAbnormality(49985) == 0
+            immediateAttackId: 371
+            coolTime: '120000'
+            showSTMark: false
+            msgImmediately: true
+            msg: [6500301]
+            msgProb: 1
+          - id: 17
+            desc: venom leap from 0.7
+            preProcess: GetHpRatio() <= 0.7 AND PcTargetByAreaRandom(1, 360, 0, 300)
+            immediateAttackId: 381
+            coolTime: '60000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 18
+            desc: egg sacs every 2 minutes from 0.5 to 0.15
+            preProcess: GetHpRatio() <= 0.5 AND GetHpRatio() > 0.15 AND IsInAbnormality(49982) == 0
+            immediateAttackId: 382
+            coolTime: '10000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 19
+            desc: devour a ripe egg sac in reach, defender a
+            preProcess: IsInAbnormality(49982) == 1 AND IsInAbnormality(49981) == 0 AND IsInAbnormality(49973) == 0 AND NpcTargetByAreaRandom(1, 360, 0, 250, 5004) AND GetTargetDistance() < 250
+            immediateAttackId: 385
+            coolTime: '6000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 20
+            desc: walk to an egg sac
+            preProcess: IsInAbnormality(49982) == 1 AND IsInAbnormality(49981) == 0 AND NpcTargetByAreaRandom(1, 360, 0, 1200, 5004)
+            immediateAttackId: 384
+            coolTime: '3000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 21
+            desc: brood every 2 minutes from 0.2
+            preProcess: GetHpRatio() <= 0.2 AND IsInAbnormality(49980) == 0
+            immediateAttackId: 386
+            coolTime: '10000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 22
+            desc: spiderlings keep coming below 0.1
+            preProcess: GetHpRatio() <= 0.1
+            immediateAttackId: 388
+            coolTime: '15000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 23
+            desc: punish a resurrect below 0.6
+            preProcess: GetHpRatio() < 0.6 AND PcTargetBySkillCategoryUsed(1, 360, 0, 1000, 33, 5)
+            immediateAttackId: 102
+            coolTime: '90000'
+            showSTMark: true
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 24
+            desc: venom ball at a far player below 0.6
+            preProcess: GetHpRatio() < 0.6 AND PcTargetByDirection(1, 360, 400, 900, 1)
+            immediateAttackId: 393
+            coolTime: '40000'
+            showSTMark: true
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 25
+            desc: venom ball at a healer below 0.51
+            preProcess: GetHpRatio() <= 0.51 AND PcTargetBySkillCategoryUsed(1, 360, 0, 900, 31, 2)
+            immediateAttackId: 393
+            coolTime: '20000'
+            showSTMark: true
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 26
+            desc: venom barrage while the egg sacs ripen
+            preProcess: IsInAbnormality(49981) == 1 AND GetDynamicSpawnCount() > 0 AND PcTargetByAreaRandom(1, 360, 0, 900)
+            immediateAttackId: 393
+            coolTime: '3000'
+            showSTMark: true
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 27
+            desc: devour a ripe egg sac in reach, defender b
+            preProcess: IsInAbnormality(49982) == 1 AND IsInAbnormality(49981) == 0 AND IsInAbnormality(49973) == 1 AND IsInAbnormality(49972) == 0 AND NpcTargetByAreaRandom(1, 360, 0, 250, 5004) AND GetTargetDistance()
+              < 250
+            immediateAttackId: 394
+            coolTime: '6000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 28
+            desc: devour a ripe egg sac in reach, defender c
+            preProcess: IsInAbnormality(49982) == 1 AND IsInAbnormality(49981) == 0 AND IsInAbnormality(49973) == 1 AND IsInAbnormality(49972) == 1 AND IsInAbnormality(49971) == 0 AND NpcTargetByAreaRandom(1,
+              360, 0, 250, 5004) AND GetTargetDistance() < 250
+            immediateAttackId: 395
+            coolTime: '6000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 29
+            desc: devour a ripe egg sac in reach, defender d
+            preProcess: IsInAbnormality(49982) == 1 AND IsInAbnormality(49981) == 0 AND IsInAbnormality(49973) == 1 AND IsInAbnormality(49972) == 1 AND IsInAbnormality(49971) == 1 AND NpcTargetByAreaRandom(1,
+              360, 0, 250, 5004) AND GetTargetDistance() < 250
+            immediateAttackId: 396
+            coolTime: '6000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 31
+            desc: lay the sacs once the call has landed
+            preProcess: IsInAbnormality(49981) == 1
+            immediateAttackId: 383
+            coolTime: '30000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 32
+            desc: loose the brood once the call has landed
+            preProcess: IsInAbnormality(49980) == 1
+            immediateAttackId: 387
+            coolTime: '125000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+        updateStTensions:
+          - id: 1
+            upsertInfos:
+              - {stWorkId: 31, prob: 1, before: 1}
+              - {stWorkId: 32, prob: 1, before: 1}
+              - {stWorkId: 27, prob: 1, before: 1}
+              - {stWorkId: 28, prob: 1, before: 1}
+              - {stWorkId: 29, prob: 1, before: 1}
+              - {stWorkId: 10, prob: 1, before: 1}
+              - {stWorkId: 11, prob: 1, before: 1}
+              - {stWorkId: 12, prob: 1, before: 1}
+              - {stWorkId: 13, prob: 1, before: 1}
+              - {stWorkId: 14, prob: 1, before: 1}
+              - {stWorkId: 15, prob: 1, before: 1}
+              - {stWorkId: 16, prob: 1, before: 1}
+              - {stWorkId: 17, prob: 1, before: 1}
+              - {stWorkId: 18, prob: 1, before: 1}
+              - {stWorkId: 19, prob: 1, before: 1}
+              - {stWorkId: 20, prob: 1, before: 1}
+              - {stWorkId: 21, prob: 1, before: 1}
+              - {stWorkId: 22, prob: 1, before: 1}
+              - {stWorkId: 23, prob: 1, before: 1}
+              - {stWorkId: 24, prob: 1, before: 1}
+              - {stWorkId: 25, prob: 1, before: 1}
+              - {stWorkId: 26, prob: 1, before: 1}
+              - {stWorkId: 1, prob: 1}
+              - {stWorkId: 5, prob: 1}
         combatState:
-          attack:
-            workList:
-              - id: 101
-                desc: "기본공격1(전방연타)_atk01"
-                normalBehaviorId: 1101
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2101
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1101, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: true
-                nextAttackProb: 0
-              - id: 102
-                desc: "특수공격(원거리 범위 공격)_heavyAtk"
-                normalBehaviorId: 1110
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2110
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1110, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: true
-                nextAttackProb: 0
-              - id: 103
-                desc: "기본공격2(입으로물기)_atk02"
-                normalBehaviorId: 1103
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2103
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1103, 1, 0.9)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 20000
-                isDirectionRevision: true
-                nextAttackProb: 0
-              - id: 104
-                desc: "무브어택(굴러서공격)_moveatk + 30% 돌아서 무브 어택"
-                normalBehaviorId: 1106
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2106
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1106, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: true
-                nextAttackProb: 0.3
-                nextAttackId: 301
-              - id: 105
-                desc: "롱어택(발사체공격)_longatk"
-                normalBehaviorId: 1104
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2104
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1104, 1, 0.8) AND GetTargetDistanceEx() > 200"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: true
-                nextAttackProb: 0
-              - id: 107
-                desc: "라운드어택(360도)_roundatk 후 50% 확률로 원거리 범위공격"
-                normalBehaviorId: 1108
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2108
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetTargetDir() > 30 AND GetTargetDir() < 330"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: false
-                nextAttackProb: 0.5
-                nextAttackId: 102
-              - id: 106
-                desc: "리액션어택(제자리점프)_reactionatk"
-                normalBehaviorId: 1107
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2107
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetCombatTime() > 20000 AND IsInSkillAttackRange(1107, 1, 0.8) AND IsPrevAttack(0, 110) == 0  AND IsPrevAttack(0, 212) == 0"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 25000
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 204
-              - id: 110
-                desc: "짧은 롱무브_longmove"
-                normalBehaviorId: 1109
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2109
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1109, 1, 1)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 60000
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 204
-              - id: 111
-                desc: "울트라어택(43레벨 이상 사냥터만 사용)"
-                normalBehaviorId: 1112
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2112
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetCombatTime() > 20000 AND IsInSkillAttackRange(1112, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 60000
-                isDirectionRevision: false
-                nextAttackProb: 0
-              - id: 150
-                desc: "PC에게 접근"
-                normalBehaviorId: 945
-                normalBehaviorType: "activeMove"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 946
-                angerBehaviorType: "activeMove"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: true
-                nextAttackProb: 0
-                nextAttackId: 0
-              - id: 201
-                desc: "30탈진"
-                normalBehaviorId: 1201
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 1201
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetHpRatio()<0.3"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 14000
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-              - id: 204
-                desc: "어그로체인지동작"
-                normalBehaviorId: 1204
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2204
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetDamagedCount(7) < 1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 15000
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 221
-              - id: 209
-                desc: "백무브"
-                normalBehaviorId: 1212
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2212
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1101, 1, 1) AND GetDamagedCount(10) > 5"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 60000
-                isDirectionRevision: false
-                nextAttackProb: 0
-              - id: 210
-                desc: "방어"
-                normalBehaviorId: 1301
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 1301
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetDamagedCount(10) > 10 AND GetHpRatio() < 0.5"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 204
-              - id: 212
-                desc: "긴 롱무브_longmove"
-                normalBehaviorId: 1111
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2111
-                angerBehaviorType: "skill"
-                preProcess: "IsInSkillAttackRange(1111, 1, 1)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 60000
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 204
-              - id: 213
-                desc: "헛치기"
-                normalBehaviorId: 1101
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2101
-                angerBehaviorType: "skill"
-                preProcess: "IsInSkillAttackRange(1101, 1, 1.2) AND (GetDamagedCount(5) < 1 OR GetHpRatio() < 0.15)"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: true
-              - id: 214
-                desc: "태어난 곳을 향해 중점프 1_1"
-                normalBehaviorId: 185
-                normalBehaviorType: "activeRotate"
-                angerBehaviorId: 186
-                angerBehaviorType: "activeRotate"
-                preProcess: "IsOutCombatSpace(1200) == 1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 120000
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 215
-              - id: 215
-                desc: "태어난 곳을 향해 중점프 1_2"
-                normalBehaviorId: 1109
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2109
-                angerBehaviorType: "skill"
-                preProcess: "1"
-                distanceType: "1"
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 204
-              - id: 216
-                desc: "태어난 곳을 향해 대점프 1_1"
-                normalBehaviorId: 187
-                normalBehaviorType: "activeRotate"
-                angerBehaviorId: 188
-                angerBehaviorType: "activeRotate"
-                preProcess: "IsOutCombatSpace(1500) == 1"
-                distanceRate: 1
-                coolTime: 120000
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 217
-              - id: 217
-                desc: "태어난 곳을 향해 대점프 1_2"
-                normalBehaviorId: 1111
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2111
-                angerBehaviorType: "skill"
-                preProcess: "1"
-                distanceType: "1"
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 204
-              - id: 218
-                desc: "1_1 23도 좌로 회전 후 이동"
-                normalBehaviorId: 189
-                normalBehaviorType: "activeRotate"
-                angerBehaviorId: 190
-                angerBehaviorType: "activeRotate"
-                preProcess: "IsPrevAttack(1, 220) == 0 AND (GetTargetDir() > -60 AND GetTargetDir() < 60)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 220
-              - id: 219
-                desc: "2_1 14도 우로 회전 후 이동"
-                normalBehaviorId: 191
-                normalBehaviorType: "activeRotate"
-                angerBehaviorId: 192
-                angerBehaviorType: "activeRotate"
-                preProcess: "IsPrevAttack(1, 215) == 0 AND (GetTargetDir() > -60 AND GetTargetDir() < 60)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 220
-              - id: 220
-                desc: "정면 방향으로 이동"
-                normalBehaviorId: 947
-                normalBehaviorType: "activeMove"
-                angerBehaviorId: 948
-                angerBehaviorType: "activeMove"
-                preProcess: "GetTargetDir() > -60 AND GetTargetDir() < 60"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-              - id: 221
-                desc: "어그로 체인지 동작(반복용)"
-                normalBehaviorId: 1204
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2204
-                angerBehaviorType: "skill"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: false
-              - id: 222
-                desc: "패턴 1_1 짧은 롱무브 후 라운드 어택"
-                normalBehaviorId: 1109
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2109
-                angerBehaviorType: "skill"
-                preProcess: "GetCombatTime() > 15000 AND IsInSkillAttackRange(1109, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 60000
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 107
-              - id: 223
-                desc: "패턴 2_1 백무브후 헤비 어택"
-                normalBehaviorId: 1212
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2212
-                angerBehaviorType: "skill"
-                preProcess: "GetCombatTime() > 15000 AND IsInSkillAttackRange(1101, 1, 0.9)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 60000
-                isDirectionRevision: true
-                nextAttackProb: 0.7
-                nextAttackId: 300
-              - id: 224
-                desc: "패턴 3_1 무브 어택후 무브 어택(분노시)"
-                normalBehaviorId: 1106
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2106
-                angerBehaviorType: "skill"
-                preProcess: "GetCombatTime() > 15000 AND IsInSkillAttackRange(1106, 1, 0.6)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 25000
-                nextAttackProb: 0.7
-                nextAttackId: 301
-              - id: 225
-                desc: "패턴 4_1 좌우 두리번 후 4연속 발사체"
-                normalBehaviorId: 193
-                normalBehaviorType: "activeRotate"
-                angerBehaviorId: 194
-                angerBehaviorType: "activeRotate"
-                preProcess: "GetCombatTime() > 15000 AND IsInSkillAttackRange(1104, 1, 0.6)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 15000
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 226
-              - id: 226
-                desc: "패턴 4_2 좌우 두리번 후 4연속 발사체"
-                normalBehaviorId: 195
-                normalBehaviorType: "activeRotate"
-                angerBehaviorId: 196
-                angerBehaviorType: "activeRotate"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 227
-              - id: 227
-                desc: "패턴 4_3 좌우 두리번 후 4연속 발사체"
-                normalBehaviorId: 1104
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2104
-                angerBehaviorType: "skill"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 228
-              - id: 228
-                desc: "패턴 4_4 좌우 두리번 후 4연속 발사체"
-                normalBehaviorId: 197
-                normalBehaviorType: "activeRotate"
-                angerBehaviorId: 198
-                angerBehaviorType: "activeRotate"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 229
-              - id: 229
-                desc: "패턴 4_5 좌우 두리번 후 4연속 발사체"
-                normalBehaviorId: 1104
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2104
-                angerBehaviorType: "skill"
-                preProcess: "1"
-                distanceType: "1"
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 230
-              - id: 230
-                desc: "패턴 4_6 좌우 두리번 후 4연속 발사체"
-                normalBehaviorId: 199
-                normalBehaviorType: "activeRotate"
-                angerBehaviorId: 200
-                angerBehaviorType: "activeRotate"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 231
-              - id: 231
-                desc: "패턴 4_7 좌우 두리번 후 4연속 발사체"
-                normalBehaviorId: 1104
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2104
-                angerBehaviorType: "skill"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 233
-              - id: 232
-                desc: "패턴 4_8 좌우 두리번 후 4연속 발사체"
-                normalBehaviorId: 201
-                normalBehaviorType: "activeRotate"
-                angerBehaviorId: 202
-                angerBehaviorType: "activeRotate"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 233
-              - id: 233
-                desc: "패턴 4_9 좌우 두리번 후 4연속 발사체"
-                normalBehaviorId: 1104
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2104
-                angerBehaviorType: "skill"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: false
-              - id: 234
-                desc: "패턴 0_1 슬로우 공격 후 헤비 어택"
-                normalBehaviorId: 1103
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2103
-                angerBehaviorType: "skill"
-                preProcess: "GetCombatTime() > 15000 AND IsInSkillAttackRange(1103, 1, 0.9)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 15000
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 102
-              - id: 250
-                desc: "PC에게 접근(어그로 체인지_원거리)"
-                normalBehaviorId: 949
-                normalBehaviorType: "activeMove"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 950
-                angerBehaviorType: "activeMove"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 101
-              - id: 251
-                desc: "연속 무브 어택 전 원거리 범위 공격(분노시 패턴)"
-                normalBehaviorId: 1110
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2110
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1110, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 25000
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 224
-              - id: 300
-                desc: "패턴 2_2 백무브후 헤비 어택 후 피격 기회 제공"
-                normalBehaviorId: 1110
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2110
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1110, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 204
-              - id: 301
-                desc: "패턴 3_2 무브 어택후 무브 어택"
-                normalBehaviorId: 203
-                normalBehaviorType: "activeRotate"
-                angerBehaviorId: 204
-                angerBehaviorType: "activeRotate"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 302
-              - id: 302
-                desc: "패턴 3_3 무브 어택후 무브 어택"
-                normalBehaviorId: 1106
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2106
-                angerBehaviorType: "skill"
-                preProcess: "GetCombatTime() > 15000 AND IsInSkillAttackRange(1106, 1, 0.6)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 60000
-                nextAttackProb: 1
-                nextAttackId: 204
-              - id: 365
-                desc: "hp step 0.8"
-                normalBehaviorId: 9001
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9001
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 366
-                desc: "hp step 0.6"
-                normalBehaviorId: 9002
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9002
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 367
-                desc: "hp step 0.4"
-                normalBehaviorId: 9003
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9003
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 368
-                desc: "hp step 0.15"
-                normalBehaviorId: 9004
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9004
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 371
-                desc: "soft enrage tick"
-                normalBehaviorId: 9005
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9005
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 370
-                desc: "hp 5 opening"
-                normalBehaviorId: 1201
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 1201
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 380
-                desc: "heavy below 15"
-                normalBehaviorId: 1107
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2107
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetHpRatio() <= 0.15 AND IsInSkillAttackRange(1107, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 12500
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 381
-                desc: "venom leap below 70"
-                normalBehaviorId: 1112
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2112
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 382
-                desc: "egg call at 50"
-                normalBehaviorId: 9010
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9010
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 383
-                desc: "lay egg sacs"
-                normalBehaviorId: 1
-                normalBehaviorType: "dynamicSpawn"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 1
-                angerBehaviorType: "dynamicSpawn"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 384
-                desc: "go to an egg sac"
-                normalBehaviorId: 945
-                normalBehaviorType: "activeMove"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 946
-                angerBehaviorType: "activeMove"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 385
-                desc: "devour an egg sac, defender a"
-                normalBehaviorId: 9011
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9011
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 394
-                desc: "devour an egg sac, defender b"
-                normalBehaviorId: 9013
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9013
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 395
-                desc: "devour an egg sac, defender c"
-                normalBehaviorId: 9014
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9014
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 396
-                desc: "devour an egg sac, defender d"
-                normalBehaviorId: 9015
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9015
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 386
-                desc: "brood call at 20"
-                normalBehaviorId: 9012
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9012
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 387
-                desc: "loose the brood"
-                normalBehaviorId: 2
-                normalBehaviorType: "dynamicSpawn"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2
-                angerBehaviorType: "dynamicSpawn"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 388
-                desc: "more spiderlings below 10"
-                normalBehaviorId: 3
-                normalBehaviorType: "dynamicSpawn"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 3
-                angerBehaviorType: "dynamicSpawn"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 392
-                desc: "run at the selected player, then the venom leap"
-                normalBehaviorId: 945
-                normalBehaviorType: "activeMove"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 946
-                angerBehaviorType: "activeMove"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 381
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 393
-                desc: "venom ball at the selected player"
-                normalBehaviorId: 1110
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2110
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-            tensionList:
-              - id: 1
-                infos:
-                  - { workId: 201, prob: 0, distanceRate: 1 }
-                  - { workId: 216, distanceRate: 1 }
-                  - { workId: 214, prob: 1, distanceRate: 1 }
-                  - { workId: 107, prob: 0.3, distanceRate: 1 }
-                  - { workId: 204, prob: 0, distanceRate: 1 }
-                  - { workId: 106, prob: 0.5, distanceRate: 1 }
-                  - { workId: 103, prob: 0.35, distanceRate: 1 }
-                  - { workId: 220, prob: 0, distanceRate: 1 }
-                  - { workId: 101, prob: 0.6, distanceRate: 1 }
-                  - { workId: 102, prob: 0.4, distanceRate: 1 }
-                  - { workId: 210, prob: 0, distanceRate: 1 }
-                  - { workId: 209, prob: 0, distanceRate: 1 }
-                  - { workId: 213, prob: 0.3, distanceRate: 1 }
-                  - { workId: 234, prob: 0.3, distanceRate: 1 }
-                  - { workId: 222, prob: 0.3, distanceRate: 1 }
-                  - { workId: 223, prob: 0.3, distanceRate: 1 }
-                  - { workId: 224, prob: 0, distanceRate: 1 }
-                  - { workId: 225 }
-                  - { workId: 111, prob: 0, distanceRate: 1 }
-                  - { workId: 105, prob: 0.65, distanceRate: 1 }
-                  - { workId: 110, prob: 0.2, distanceRate: 1 }
-                  - { workId: 212, prob: 0.2, distanceRate: 1 }
-                  - { workId: 104, prob: 0.75, distanceRate: 1 }
-                  - { workId: 215, prob: 0, distanceRate: 0 }
-                  - { workId: 217, prob: 0, distanceRate: 0 }
-                  - { workId: 221, prob: 0, distanceRate: 0 }
-                  - { workId: 226, prob: 0, distanceRate: 0 }
-                  - { workId: 227, prob: 0, distanceRate: 0 }
-                  - { workId: 228, prob: 0, distanceRate: 0 }
-                  - { workId: 229, distanceRate: 0 }
-                  - { workId: 230, prob: 0, distanceRate: 0 }
-                  - { workId: 250, prob: 0, distanceRate: 0 }
-                  - { workId: 300, prob: 0, distanceRate: 0 }
-                  - { workId: 301, prob: 0, distanceRate: 0 }
-                  - { workId: 302, prob: 0, distanceRate: 0 }
-                  - { workId: 231, prob: 0, distanceRate: 0 }
-                  - { workId: 232, prob: 0, distanceRate: 0 }
-                  - { workId: 233, prob: 0, distanceRate: 0 }
-                  - { workId: 251, prob: 0, distanceRate: 0 }
-                  - { workId: 218, prob: 0, distanceRate: 1 }
-                  - { workId: 219, prob: 0, distanceRate: 1 }
-                  - { workId: 150, prob: 1, distanceRate: 1 }
-                  - { workId: 365, prob: 0, distanceRate: 1 }
-                  - { workId: 366, prob: 0, distanceRate: 1 }
-                  - { workId: 367, prob: 0, distanceRate: 1 }
-                  - { workId: 368, prob: 0, distanceRate: 1 }
-                  - { workId: 371, prob: 0, distanceRate: 1 }
-                  - { workId: 370, prob: 0, distanceRate: 1 }
-                  - { workId: 380, prob: 0, distanceRate: 1 }
-                  - { workId: 381, prob: 0, distanceRate: 1 }
-                  - { workId: 382, prob: 0, distanceRate: 1 }
-                  - { workId: 383, prob: 0, distanceRate: 1 }
-                  - { workId: 384, prob: 0, distanceRate: 1 }
-                  - { workId: 385, prob: 0, distanceRate: 1 }
-                  - { workId: 386, prob: 0, distanceRate: 1 }
-                  - { workId: 387, prob: 0, distanceRate: 1 }
-                  - { workId: 388, prob: 0, distanceRate: 1 }
-                  - { workId: 392, prob: 0, distanceRate: 1 }
-                  - { workId: 393, prob: 0, distanceRate: 1 }
-                  - { workId: 394, prob: 0, distanceRate: 1 }
-                  - { workId: 395, prob: 0, distanceRate: 1 }
-                  - { workId: 396, prob: 0, distanceRate: 1 }
-              - id: 2
-                infos:
-                  - { workId: 201 }
-                  - { workId: 216, distanceRate: 1 }
-                  - { workId: 214, prob: 1, distanceRate: 1 }
-                  - { workId: 107, prob: 0.3, distanceRate: 1 }
-                  - { workId: 204 }
-                  - { workId: 106, prob: 0.5, distanceRate: 1 }
-                  - { workId: 210, prob: 0, distanceRate: 1 }
-                  - { workId: 209 }
-                  - { workId: 213 }
-                  - { workId: 234, prob: 0, distanceRate: 1 }
-                  - { workId: 222 }
-                  - { workId: 223 }
-                  - { workId: 251, prob: 0.3, distanceRate: 0 }
-                  - { workId: 224, prob: 0.3, distanceRate: 1 }
-                  - { workId: 225 }
-                  - { workId: 102, prob: 0, distanceRate: 1 }
-                  - { workId: 103, prob: 0.35, distanceRate: 1 }
-                  - { workId: 220, prob: 0, distanceRate: 1 }
-                  - { workId: 101, prob: 0.6, distanceRate: 1 }
-                  - { workId: 111, prob: 0, distanceRate: 1 }
-                  - { workId: 105, prob: 0.65, distanceRate: 1 }
-                  - { workId: 110, prob: 0.2, distanceRate: 1 }
-                  - { workId: 212, prob: 0.2, distanceRate: 1 }
-                  - { workId: 104, prob: 0, distanceRate: 1 }
-                  - { workId: 215, prob: 0, distanceRate: 0 }
-                  - { workId: 217, prob: 0, distanceRate: 0 }
-                  - { workId: 221, prob: 0, distanceRate: 0 }
-                  - { workId: 226, prob: 0, distanceRate: 0 }
-                  - { workId: 227, prob: 0, distanceRate: 0 }
-                  - { workId: 228, prob: 0, distanceRate: 0 }
-                  - { workId: 229, distanceRate: 0 }
-                  - { workId: 230, prob: 0, distanceRate: 0 }
-                  - { workId: 250, prob: 0, distanceRate: 0 }
-                  - { workId: 300, prob: 0, distanceRate: 0 }
-                  - { workId: 301, prob: 0, distanceRate: 0 }
-                  - { workId: 302, prob: 0, distanceRate: 0 }
-                  - { workId: 231, prob: 0, distanceRate: 0 }
-                  - { workId: 232, prob: 0, distanceRate: 0 }
-                  - { workId: 233, prob: 0, distanceRate: 0 }
-                  - { workId: 218, prob: 0, distanceRate: 1 }
-                  - { workId: 219, prob: 0, distanceRate: 1 }
-                  - { workId: 150, prob: 1, distanceRate: 1 }
-                  - { workId: 365, prob: 0, distanceRate: 1 }
-                  - { workId: 366, prob: 0, distanceRate: 1 }
-                  - { workId: 367, prob: 0, distanceRate: 1 }
-                  - { workId: 368, prob: 0, distanceRate: 1 }
-                  - { workId: 371, prob: 0, distanceRate: 1 }
-                  - { workId: 370, prob: 0, distanceRate: 1 }
-                  - { workId: 380, prob: 0, distanceRate: 1 }
-                  - { workId: 381, prob: 0, distanceRate: 1 }
-                  - { workId: 382, prob: 0, distanceRate: 1 }
-                  - { workId: 383, prob: 0, distanceRate: 1 }
-                  - { workId: 384, prob: 0, distanceRate: 1 }
-                  - { workId: 385, prob: 0, distanceRate: 1 }
-                  - { workId: 386, prob: 0, distanceRate: 1 }
-                  - { workId: 387, prob: 0, distanceRate: 1 }
-                  - { workId: 388, prob: 0, distanceRate: 1 }
-                  - { workId: 392, prob: 0, distanceRate: 1 }
-                  - { workId: 393, prob: 0, distanceRate: 1 }
-                  - { workId: 394, prob: 0, distanceRate: 1 }
-                  - { workId: 395, prob: 0, distanceRate: 1 }
-                  - { workId: 396, prob: 0, distanceRate: 1 }
-              - id: 3
-                infos:
-                  - { workId: 201, prob: 0, distanceRate: 1 }
-                  - { workId: 216, distanceRate: 1 }
-                  - { workId: 214, prob: 1, distanceRate: 1 }
-                  - { workId: 107, prob: 0.3, distanceRate: 1 }
-                  - { workId: 204, prob: 0, distanceRate: 1 }
-                  - { workId: 106, prob: 0.5, distanceRate: 1 }
-                  - { workId: 103, prob: 0.35, distanceRate: 1 }
-                  - { workId: 220, prob: 0, distanceRate: 1 }
-                  - { workId: 101, prob: 0.6, distanceRate: 1 }
-                  - { workId: 102, prob: 0.4, distanceRate: 1 }
-                  - { workId: 210, prob: 0, distanceRate: 1 }
-                  - { workId: 209, prob: 0, distanceRate: 1 }
-                  - { workId: 213, prob: 0.5, distanceRate: 1 }
-                  - { workId: 234, prob: 0.3, distanceRate: 1 }
-                  - { workId: 222, prob: 0.3, distanceRate: 1 }
-                  - { workId: 223, prob: 0.3, distanceRate: 1 }
-                  - { workId: 224, prob: 0.3, distanceRate: 1 }
-                  - { workId: 225 }
-                  - { workId: 111, prob: 0, distanceRate: 1 }
-                  - { workId: 105, prob: 0.65, distanceRate: 1 }
-                  - { workId: 110, prob: 0.2, distanceRate: 1 }
-                  - { workId: 212, prob: 0.2, distanceRate: 1 }
-                  - { workId: 104, prob: 0.75, distanceRate: 1 }
-                  - { workId: 215, prob: 0, distanceRate: 0 }
-                  - { workId: 217, prob: 0, distanceRate: 0 }
-                  - { workId: 221, prob: 0, distanceRate: 0 }
-                  - { workId: 226, prob: 0, distanceRate: 0 }
-                  - { workId: 227, prob: 0, distanceRate: 0 }
-                  - { workId: 228, prob: 0, distanceRate: 0 }
-                  - { workId: 229, distanceRate: 0 }
-                  - { workId: 230, prob: 0, distanceRate: 0 }
-                  - { workId: 250, prob: 0, distanceRate: 0 }
-                  - { workId: 300, prob: 0, distanceRate: 0 }
-                  - { workId: 301, prob: 0, distanceRate: 0 }
-                  - { workId: 302, prob: 0, distanceRate: 0 }
-                  - { workId: 231, prob: 0, distanceRate: 0 }
-                  - { workId: 232, prob: 0, distanceRate: 0 }
-                  - { workId: 233, prob: 0, distanceRate: 0 }
-                  - { workId: 251, prob: 0.3, distanceRate: 0 }
-                  - { workId: 218, prob: 0, distanceRate: 1 }
-                  - { workId: 219, prob: 0, distanceRate: 1 }
-                  - { workId: 150, prob: 1, distanceRate: 1 }
-                  - { workId: 365, prob: 0, distanceRate: 1 }
-                  - { workId: 366, prob: 0, distanceRate: 1 }
-                  - { workId: 367, prob: 0, distanceRate: 1 }
-                  - { workId: 368, prob: 0, distanceRate: 1 }
-                  - { workId: 371, prob: 0, distanceRate: 1 }
-                  - { workId: 370, prob: 0, distanceRate: 1 }
-                  - { workId: 380, prob: 0.3, distanceRate: 1 }
-                  - { workId: 381, prob: 0, distanceRate: 1 }
-                  - { workId: 382, prob: 0, distanceRate: 1 }
-                  - { workId: 383, prob: 0, distanceRate: 1 }
-                  - { workId: 384, prob: 0, distanceRate: 1 }
-                  - { workId: 385, prob: 0, distanceRate: 1 }
-                  - { workId: 386, prob: 0, distanceRate: 1 }
-                  - { workId: 387, prob: 0, distanceRate: 1 }
-                  - { workId: 388, prob: 0, distanceRate: 1 }
-                  - { workId: 392, prob: 0, distanceRate: 1 }
-                  - { workId: 393, prob: 0, distanceRate: 1 }
-                  - { workId: 394, prob: 0, distanceRate: 1 }
-                  - { workId: 395, prob: 0, distanceRate: 1 }
-                  - { workId: 396, prob: 0, distanceRate: 1 }
-              - id: 4
-                infos:
-                  - { workId: 201, prob: 0, distanceRate: 1 }
-                  - { workId: 216, distanceRate: 1 }
-                  - { workId: 214, prob: 1, distanceRate: 1 }
-                  - { workId: 107, prob: 0.3, distanceRate: 1 }
-                  - { workId: 204 }
-                  - { workId: 106, prob: 0.5, distanceRate: 1 }
-                  - { workId: 210, prob: 0, distanceRate: 1 }
-                  - { workId: 209 }
-                  - { workId: 213 }
-                  - { workId: 234, prob: 0, distanceRate: 1 }
-                  - { workId: 222 }
-                  - { workId: 223 }
-                  - { workId: 251, prob: 0.3, distanceRate: 1 }
-                  - { workId: 224, prob: 0.3, distanceRate: 1 }
-                  - { workId: 225 }
-                  - { workId: 102, prob: 0, distanceRate: 1 }
-                  - { workId: 103, prob: 0.35, distanceRate: 1 }
-                  - { workId: 220, prob: 0, distanceRate: 1 }
-                  - { workId: 101, prob: 0.6, distanceRate: 1 }
-                  - { workId: 111, prob: 0, distanceRate: 1 }
-                  - { workId: 105, prob: 0.65, distanceRate: 1 }
-                  - { workId: 110, prob: 0.2, distanceRate: 1 }
-                  - { workId: 212, prob: 0.2, distanceRate: 1 }
-                  - { workId: 104, prob: 0, distanceRate: 1 }
-                  - { workId: 215, prob: 0, distanceRate: 0 }
-                  - { workId: 217, prob: 0, distanceRate: 0 }
-                  - { workId: 221, prob: 0, distanceRate: 0 }
-                  - { workId: 226, prob: 0, distanceRate: 0 }
-                  - { workId: 227, prob: 0, distanceRate: 0 }
-                  - { workId: 228, prob: 0, distanceRate: 0 }
-                  - { workId: 229, distanceRate: 0 }
-                  - { workId: 230, prob: 0, distanceRate: 0 }
-                  - { workId: 250, prob: 0, distanceRate: 0 }
-                  - { workId: 300, prob: 0, distanceRate: 0 }
-                  - { workId: 301, prob: 0, distanceRate: 0 }
-                  - { workId: 302, prob: 0, distanceRate: 0 }
-                  - { workId: 231, prob: 0, distanceRate: 0 }
-                  - { workId: 232, prob: 0, distanceRate: 0 }
-                  - { workId: 233, prob: 0, distanceRate: 0 }
-                  - { workId: 218, prob: 0, distanceRate: 1 }
-                  - { workId: 219, prob: 0, distanceRate: 1 }
-                  - { workId: 150, prob: 1, distanceRate: 1 }
-                  - { workId: 365, prob: 0, distanceRate: 1 }
-                  - { workId: 366, prob: 0, distanceRate: 1 }
-                  - { workId: 367, prob: 0, distanceRate: 1 }
-                  - { workId: 368, prob: 0, distanceRate: 1 }
-                  - { workId: 371, prob: 0, distanceRate: 1 }
-                  - { workId: 370, prob: 0, distanceRate: 1 }
-                  - { workId: 380, prob: 0.3, distanceRate: 1 }
-                  - { workId: 381, prob: 0, distanceRate: 1 }
-                  - { workId: 382, prob: 0, distanceRate: 1 }
-                  - { workId: 383, prob: 0, distanceRate: 1 }
-                  - { workId: 384, prob: 0, distanceRate: 1 }
-                  - { workId: 385, prob: 0, distanceRate: 1 }
-                  - { workId: 386, prob: 0, distanceRate: 1 }
-                  - { workId: 387, prob: 0, distanceRate: 1 }
-                  - { workId: 388, prob: 0, distanceRate: 1 }
-                  - { workId: 392, prob: 0, distanceRate: 1 }
-                  - { workId: 393, prob: 0, distanceRate: 1 }
-                  - { workId: 394, prob: 0, distanceRate: 1 }
-                  - { workId: 395, prob: 0, distanceRate: 1 }
-                  - { workId: 396, prob: 0, distanceRate: 1 }
-          shorttermTarget:
-            stWorkList:
-              - id: 1
-                desc: "중형_원거리견제"
-                preProcess: "GetHpRatio() < 0.6 AND PcTargetBySkillCategoryUsedEx(1, 360, 1110, 1, 0.8, 23, 2)"
-                immediateAttackId: 102
-                coolTime: "25000"
-                showSTMark: true
-                msgImmediately: false
-              - id: 2
-                desc: "중형_주변 견제"
-                preProcess: "PcTargetByDirectionEx(180, 240, 1108, 1, 1, 0)"
-                immediateAttackId: 107
-                msgImmediately: false
-              - id: 5
-                desc: "중형_힐견제"
-                preProcess: "GetHpRatio() < 0.6 AND GetHpRatio() > 0.51 AND PcTargetBySkillCategoryUsed(1, 360, 0, 900, 31, 2)"
-                immediateAttackId: 392
-                coolTime: "60000"
-                showSTMark: true
-                msgImmediately: false
-              - id: 10
-                desc: "hp step 0.8"
-                preProcess: "GetHpRatio() <= 0.8 AND IsInAbnormality(49987) == 0"
-                immediateAttackId: 365
-                coolTime: "10000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 11
-                desc: "hp step 0.6"
-                preProcess: "GetHpRatio() <= 0.6 AND IsInAbnormality(49988) == 0"
-                immediateAttackId: 366
-                coolTime: "10000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 12
-                desc: "hp step 0.4"
-                preProcess: "GetHpRatio() <= 0.4 AND IsInAbnormality(49989) == 0"
-                immediateAttackId: 367
-                coolTime: "10000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 13
-                desc: "hp step 0.15"
-                preProcess: "GetHpRatio() <= 0.15 AND IsInAbnormality(49990) == 0"
-                immediateAttackId: 368
-                coolTime: "10000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 14
-                desc: "hp 5 opening"
-                preProcess: "GetHpRatio() <= 0.05"
-                immediateAttackId: 370
-                coolTime: "30000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 15
-                desc: "soft enrage, later stacks"
-                preProcess: "GetCombatTime() >= 480000"
-                immediateAttackId: 371
-                coolTime: "120000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 16
-                desc: "soft enrage, first stack at 6 minutes"
-                preProcess: "GetCombatTime() >= 360000 AND IsInAbnormality(49985) == 0"
-                immediateAttackId: 371
-                coolTime: "120000"
-                showSTMark: false
-                msgImmediately: true
-                msg: [6500301]
-                msgProb: 1
-              - id: 17
-                desc: "venom leap from 0.7 to 0.51"
-                preProcess: "GetHpRatio() <= 0.7 AND GetHpRatio() > 0.51 AND PcTargetByAreaRandom(1, 360, 0, 300)"
-                immediateAttackId: 381
-                coolTime: "60000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 18
-                desc: "egg sacs every 2 minutes from 0.5 to 0.21"
-                preProcess: "GetHpRatio() <= 0.5 AND GetHpRatio() > 0.21 AND IsInAbnormality(49982) == 0"
-                immediateAttackId: 382
-                coolTime: "10000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 19
-                desc: "devour a ripe egg sac in reach, defender a"
-                preProcess: "IsInAbnormality(49982) == 1 AND IsInAbnormality(49981) == 0 AND IsInAbnormality(49973) == 0 AND NpcTargetByAreaRandom(1, 360, 0, 250, 5004) AND GetTargetDistance() < 250"
-                immediateAttackId: 385
-                coolTime: "6000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 20
-                desc: "walk to an egg sac"
-                preProcess: "IsInAbnormality(49982) == 1 AND IsInAbnormality(49981) == 0 AND NpcTargetByAreaRandom(1, 360, 0, 1200, 5004)"
-                immediateAttackId: 384
-                coolTime: "3000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 21
-                desc: "brood every 2 minutes from 0.2"
-                preProcess: "GetHpRatio() <= 0.2 AND IsInAbnormality(49980) == 0"
-                immediateAttackId: 386
-                coolTime: "10000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 22
-                desc: "spiderlings keep coming below 0.1"
-                preProcess: "GetHpRatio() <= 0.1"
-                immediateAttackId: 388
-                coolTime: "15000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 23
-                desc: "punish a resurrect below 0.6"
-                preProcess: "GetHpRatio() < 0.6 AND PcTargetBySkillCategoryUsed(1, 360, 0, 1000, 33, 5)"
-                immediateAttackId: 102
-                coolTime: "90000"
-                showSTMark: true
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 24
-                desc: "venom ball at a far player below 0.6"
-                preProcess: "GetHpRatio() < 0.6 AND PcTargetByDirection(1, 360, 400, 900, 1)"
-                immediateAttackId: 393
-                coolTime: "40000"
-                showSTMark: true
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 25
-                desc: "venom ball at a healer below 0.51"
-                preProcess: "GetHpRatio() <= 0.51 AND PcTargetBySkillCategoryUsed(1, 360, 0, 900, 31, 2)"
-                immediateAttackId: 393
-                coolTime: "20000"
-                showSTMark: true
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 26
-                desc: "venom barrage while the egg sacs ripen"
-                preProcess: "IsInAbnormality(49981) == 1 AND GetDynamicSpawnCount() > 0 AND PcTargetByAreaRandom(1, 360, 0, 900)"
-                immediateAttackId: 393
-                coolTime: "3000"
-                showSTMark: true
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 27
-                desc: "devour a ripe egg sac in reach, defender b"
-                preProcess: "IsInAbnormality(49982) == 1 AND IsInAbnormality(49981) == 0 AND IsInAbnormality(49973) == 1 AND IsInAbnormality(49972) == 0 AND NpcTargetByAreaRandom(1, 360, 0, 250, 5004) AND GetTargetDistance() < 250"
-                immediateAttackId: 394
-                coolTime: "6000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 28
-                desc: "devour a ripe egg sac in reach, defender c"
-                preProcess: "IsInAbnormality(49982) == 1 AND IsInAbnormality(49981) == 0 AND IsInAbnormality(49973) == 1 AND IsInAbnormality(49972) == 1 AND IsInAbnormality(49971) == 0 AND NpcTargetByAreaRandom(1, 360, 0, 250, 5004) AND GetTargetDistance() < 250"
-                immediateAttackId: 395
-                coolTime: "6000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 29
-                desc: "devour a ripe egg sac in reach, defender d"
-                preProcess: "IsInAbnormality(49982) == 1 AND IsInAbnormality(49981) == 0 AND IsInAbnormality(49973) == 1 AND IsInAbnormality(49972) == 1 AND IsInAbnormality(49971) == 1 AND NpcTargetByAreaRandom(1, 360, 0, 250, 5004) AND GetTargetDistance() < 250"
-                immediateAttackId: 396
-                coolTime: "6000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 31
-                desc: "lay the sacs once the call has landed"
-                preProcess: "IsInAbnormality(49981) == 1"
-                immediateAttackId: 383
-                coolTime: "30000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 32
-                desc: "loose the brood once the call has landed"
-                preProcess: "IsInAbnormality(49980) == 1"
-                immediateAttackId: 387
-                coolTime: "125000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-            stTensionList:
-              - id: 1
-                stInfos:
-                  - { stWorkId: 31, prob: 1 }
-                  - { stWorkId: 32, prob: 1 }
-                  - { stWorkId: 27, prob: 1 }
-                  - { stWorkId: 28, prob: 1 }
-                  - { stWorkId: 29, prob: 1 }
-                  - { stWorkId: 10, prob: 1 }
-                  - { stWorkId: 11, prob: 1 }
-                  - { stWorkId: 12, prob: 1 }
-                  - { stWorkId: 13, prob: 1 }
-                  - { stWorkId: 14, prob: 1 }
-                  - { stWorkId: 15, prob: 1 }
-                  - { stWorkId: 16, prob: 1 }
-                  - { stWorkId: 17, prob: 1 }
-                  - { stWorkId: 18, prob: 1 }
-                  - { stWorkId: 19, prob: 1 }
-                  - { stWorkId: 20, prob: 1 }
-                  - { stWorkId: 21, prob: 1 }
-                  - { stWorkId: 22, prob: 1 }
-                  - { stWorkId: 23, prob: 1 }
-                  - { stWorkId: 24, prob: 1 }
-                  - { stWorkId: 25, prob: 1 }
-                  - { stWorkId: 26, prob: 1 }
-                  - { stWorkId: 1, prob: 1 }
-                  - { stWorkId: 5, prob: 1 }
-                  - { stWorkId: 2, prob: 0.015 }
+          # patternLists has no single-row key, so it is restated whole.
           patternLists:
             - patterns:
-              - default: true
-                normalMode:
-                  tension: { attackTension: 1, cooperationTension: 1, shorttermTargetTension: 1 }
-                  incline: { attackProb: 1, cooperationProb: 0, shorttermTargetProb: 1, avoidProb: 0, moveProb: 0, socialProb: 0 }
-                angerMode:
-                  tension: { attackTension: 2, cooperationTension: 1, shorttermTargetTension: 1 }
-                  incline: { attackProb: 1, cooperationProb: 0, shorttermTargetProb: 1, avoidProb: 0, moveProb: 0, socialProb: 0 }
-              - minHpRatio: 0
-                maxHpRatio: 0.15
-                normalMode:
-                  tension: { attackTension: 3, cooperationTension: 1, shorttermTargetTension: 1 }
-                  incline: { attackProb: 1, cooperationProb: 0, shorttermTargetProb: 1, avoidProb: 0, moveProb: 0, socialProb: 0 }
-                angerMode:
-                  tension: { attackTension: 4, cooperationTension: 1, shorttermTargetTension: 1 }
-                  incline: { attackProb: 1, cooperationProb: 0, shorttermTargetProb: 1, avoidProb: 0, moveProb: 0, socialProb: 0 }
+                - default: true
+                  normalMode:
+                    tension: {attackTension: 1, cooperationTension: 1, shorttermTargetTension: 1}
+                    incline:
+                      attackProb: 1
+                      cooperationProb: 0
+                      shorttermTargetProb: 1
+                      avoidProb: 0
+                      moveProb: 0
+                      socialProb: 0
+                  angerMode:
+                    tension: {attackTension: 2, cooperationTension: 1, shorttermTargetTension: 1}
+                    incline:
+                      attackProb: 1
+                      cooperationProb: 0
+                      shorttermTargetProb: 1
+                      avoidProb: 0
+                      moveProb: 0
+                      socialProb: 0
+                - minHpRatio: 0
+                  maxHpRatio: 0.15
+                  normalMode:
+                    tension: {attackTension: 3, cooperationTension: 1, shorttermTargetTension: 1}
+                    incline:
+                      attackProb: 1
+                      cooperationProb: 0
+                      shorttermTargetProb: 1
+                      avoidProb: 0
+                      moveProb: 0
+                      socialProb: 0
+                  angerMode:
+                    tension: {attackTension: 4, cooperationTension: 1, shorttermTargetTension: 1}
+                    incline:
+                      attackProb: 1
+                      cooperationProb: 0
+                      shorttermTargetProb: 1
+                      avoidProb: 0
+                      moveProb: 0
+                      socialProb: 0
     - huntingZoneId: 7
       id: 100
       changes:
+        upsertAttackWorks:
+          - id: 365
+            desc: hp step 0.8
+            normalBehaviorId: 9001
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9001
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 366
+            desc: hp step 0.6
+            normalBehaviorId: 9002
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9002
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 367
+            desc: hp step 0.4
+            normalBehaviorId: 9003
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9003
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 368
+            desc: hp step 0.15
+            normalBehaviorId: 9004
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9004
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 371
+            desc: soft enrage tick
+            normalBehaviorId: 9005
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 9005
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 370
+            desc: hp 5 opening
+            normalBehaviorId: 1201
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 1201
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: '1'
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 380
+            desc: heavy below 15
+            normalBehaviorId: 1203
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 2203
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: GetHpRatio() <= 0.15 AND IsInSkillAttackRange(1102, 1, 0.8)
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 10000
+            isDirectionRevision: true
+            nextAttackProb: 1
+            nextAttackId: 16
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+        updateAttackTensions:
+          - id: 1
+            replaceInfos:
+              - match: {workId: 14}
+                with: {workId: 14, prob: 0, distanceRate: 1}
+            addInfos:
+              - {workId: 365, prob: 0, distanceRate: 1}
+              - {workId: 366, prob: 0, distanceRate: 1}
+              - {workId: 367, prob: 0, distanceRate: 1}
+              - {workId: 368, prob: 0, distanceRate: 1}
+              - {workId: 371, prob: 0, distanceRate: 1}
+              - {workId: 370, prob: 0, distanceRate: 1}
+              - {workId: 380, prob: 0, distanceRate: 1}
+          - id: 2
+            addInfos:
+              - {workId: 365, prob: 0, distanceRate: 1}
+              - {workId: 366, prob: 0, distanceRate: 1}
+              - {workId: 367, prob: 0, distanceRate: 1}
+              - {workId: 368, prob: 0, distanceRate: 1}
+              - {workId: 371, prob: 0, distanceRate: 1}
+              - {workId: 370, prob: 0, distanceRate: 1}
+              - {workId: 380, prob: 0, distanceRate: 1}
+          - id: 3
+            replaceInfos:
+              - match: {workId: 27}
+                with: {workId: 27, prob: 0, distanceRate: 1}
+              - match: {workId: 30}
+                with: {workId: 30, prob: 0.3, distanceRate: 0}
+            addInfos:
+              - {workId: 365, prob: 0, distanceRate: 1}
+              - {workId: 366, prob: 0, distanceRate: 1}
+              - {workId: 367, prob: 0, distanceRate: 1}
+              - {workId: 368, prob: 0, distanceRate: 1}
+              - {workId: 371, prob: 0, distanceRate: 1}
+              - {workId: 370, prob: 0, distanceRate: 1}
+              - {workId: 380, prob: 0.3, distanceRate: 1}
+          - id: 4
+            replaceInfos:
+              - match: {workId: 14}
+                with: {workId: 14, prob: 0, distanceRate: 1}
+            addInfos:
+              - {workId: 365, prob: 0, distanceRate: 1}
+              - {workId: 366, prob: 0, distanceRate: 1}
+              - {workId: 367, prob: 0, distanceRate: 1}
+              - {workId: 368, prob: 0, distanceRate: 1}
+              - {workId: 371, prob: 0, distanceRate: 1}
+              - {workId: 370, prob: 0, distanceRate: 1}
+              - {workId: 380, prob: 0.3, distanceRate: 1}
+        upsertStWorks:
+          - id: 10
+            desc: hp step 0.8
+            preProcess: GetHpRatio() <= 0.8 AND IsInAbnormality(49987) == 0
+            immediateAttackId: 365
+            coolTime: '10000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 11
+            desc: hp step 0.6
+            preProcess: GetHpRatio() <= 0.6 AND IsInAbnormality(49988) == 0
+            immediateAttackId: 366
+            coolTime: '10000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 12
+            desc: hp step 0.4
+            preProcess: GetHpRatio() <= 0.4 AND IsInAbnormality(49989) == 0
+            immediateAttackId: 367
+            coolTime: '10000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 13
+            desc: hp step 0.15
+            preProcess: GetHpRatio() <= 0.15 AND IsInAbnormality(49990) == 0
+            immediateAttackId: 368
+            coolTime: '10000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 14
+            desc: hp 5 opening
+            preProcess: GetHpRatio() <= 0.05
+            immediateAttackId: 370
+            coolTime: '30000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 15
+            desc: soft enrage, later stacks
+            preProcess: GetCombatTime() >= 480000
+            immediateAttackId: 371
+            coolTime: '120000'
+            showSTMark: false
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+          - id: 16
+            desc: soft enrage, first stack at 6 minutes
+            preProcess: GetCombatTime() >= 360000 AND IsInAbnormality(49985) == 0
+            immediateAttackId: 371
+            coolTime: '120000'
+            showSTMark: false
+            msgImmediately: true
+            msg: [7010101]
+            msgProb: 1
+        updateStTensions:
+          - id: 1
+            upsertInfos:
+              - {stWorkId: 10, prob: 1, before: 5}
+              - {stWorkId: 11, prob: 1, before: 5}
+              - {stWorkId: 12, prob: 1, before: 5}
+              - {stWorkId: 13, prob: 1, before: 5}
+              - {stWorkId: 14, prob: 1, before: 5}
+              - {stWorkId: 15, prob: 1, before: 5}
+              - {stWorkId: 16, prob: 1, before: 5}
         combatState:
-          attack:
-            workList:
-              - id: 1
-                desc: "좌우 기본 공격"
-                normalBehaviorId: 1101
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2101
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1101, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: true
-                nextAttackProb: 0
-              - id: 2
-                desc: "데미지 딜링"
-                normalBehaviorId: 1110
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2110
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1110, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: true
-                nextAttackProb: 0
-              - id: 3
-                desc: "3연타 공격"
-                normalBehaviorId: 1103
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2103
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1103, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: true
-              - id: 4
-                desc: "손가락 탄환 발사"
-                normalBehaviorId: 1104
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2104
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1104, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: true
-                nextAttackProb: 0
-              - id: 5
-                desc: "브레스 뿜기"
-                normalBehaviorId: 1106
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2106
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1106, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 17
-              - id: 6
-                desc: "좌우 6연타 전진 공격"
-                normalBehaviorId: 1107
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2107
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1107, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 0
-              - id: 7
-                desc: "점프 리액션 공격 사전동작"
-                normalBehaviorId: 1203
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2203
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1106, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 16
-              - id: 8
-                desc: "우회전 공격"
-                normalBehaviorId: 1108
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2108
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetTargetDir() > 60 AND GetTargetDir() < 180 AND IsInSkillAttackRange(1108, 1, 1)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: false
-                nextAttackProb: 0
-              - id: 9
-                desc: "좌회전 공격"
-                normalBehaviorId: 1109
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2109
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetTargetDir() > 180 AND GetTargetDir() < 300 AND IsInSkillAttackRange(1109, 1,1)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: false
-                nextAttackProb: 0
-              - id: 12
-                desc: "점프 리액션 공격 사전동작+데미지 딜링 콤보"
-                normalBehaviorId: 1203
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2203
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetCombatTime() > 20000 AND IsInSkillAttackRange(1102, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 20000
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 16
-              - id: 14
-                desc: "HP없으면 헉헉"
-                normalBehaviorId: 1201
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 1201
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetHpRatio()<0.3"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 14000
-                isDirectionRevision: false
-                nextAttackProb: 0
-              - id: 16
-                desc: "점프 리액션 공격"
-                normalBehaviorId: 1102
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2102
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 37
-              - id: 17
-                desc: "어그로 체인지"
-                normalBehaviorId: 1204
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2204
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetDamagedCount(7) < 1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 15000
-                isDirectionRevision: true
-                nextAttackProb: 0
-                nextAttackId: 19
-              - id: 18
-                desc: "주변 대폭발(울트라 공격)"
-                normalBehaviorId: 1111
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2111
-                angerBehaviorType: "skill"
-                preProcess: "GetCombatTime() > 20000 AND IsInSkillAttackRange(1111, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: true
-              - id: 19
-                desc: "어그로 체인지 어택(반복용)"
-                normalBehaviorId: 1204
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2204
-                angerBehaviorType: "skill"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: false
-              - id: 20
-                desc: "백회피"
-                normalBehaviorId: 1212
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2212
-                angerBehaviorType: "skill"
-                preProcess: "IsInSkillAttackRange(1101, 1, 1) AND GetDamagedCount(10) > 5"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 60000
-                isDirectionRevision: true
-              - id: 21
-                desc: "태어난 곳을 향해 짧은 액티브 무브 1_1"
-                normalBehaviorId: 908
-                normalBehaviorType: "activeRotate"
-                angerBehaviorId: 909
-                angerBehaviorType: "activeRotate"
-                preProcess: "IsOutCombatSpace(1200) == 1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 120000
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 22
-              - id: 22
-                desc: "태어난 곳을 향해 짧은 액티브 무브 1_2"
-                normalBehaviorId: 7455
-                normalBehaviorType: "activeMove"
-                angerBehaviorId: 7456
-                angerBehaviorType: "activeMove"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 4
-              - id: 25
-                desc: "헛치기"
-                normalBehaviorId: 1101
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2101
-                angerBehaviorType: "skill"
-                preProcess: "IsInSkillAttackRange(1101, 1, 1.2) AND (GetDamagedCount(5) < 1 OR GetHpRatio() < 0.15)"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: true
-              - id: 26
-                desc: "패턴1_1 백 무브 후 브레스 공격"
-                normalBehaviorId: 1212
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2212
-                angerBehaviorType: "skill"
-                preProcess: "GetCombatTime() > 15000 AND IsInSkillAttackRange(1101, 1, 1)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 20000
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 5
-              - id: 27
-                desc: "체력 30% 이하시 도망1_1"
-                normalBehaviorId: 910
-                normalBehaviorType: "activeRotate"
-                angerBehaviorId: 911
-                angerBehaviorType: "activeRotate"
-                preProcess: "GetHpRatio() < 0.30"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 14000
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 28
-              - id: 28
-                desc: "체력 30% 이하시 도망1_2"
-                normalBehaviorId: 7457
-                normalBehaviorType: "activeMove"
-                angerBehaviorId: 7458
-                angerBehaviorType: "activeMove"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 14
-              - id: 29
-                desc: "사전 동작(미정)"
-                normalBehaviorId: 1
-                normalBehaviorType: "social"
-                angerBehaviorId: 1
-                angerBehaviorType: "social"
-                preProcess: "1"
-                distanceType: "1"
-                nextAttackProb: 1
-              - id: 30
-                desc: "6연타 공격 후 브레스 공격(분노용)"
-                normalBehaviorId: 1107
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2107
-                angerBehaviorType: "skill"
-                preProcess: "IsInSkillAttackRange(1107, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 20000
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 5
-              - id: 32
-                desc: "PC 근처로 추적"
-                normalBehaviorId: 7459
-                normalBehaviorType: "activeMove"
-                angerBehaviorId: 7460
-                angerBehaviorType: "activeMove"
-                preProcess: "IsInSkillAttackRange(1104, 0.5, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: true
-              - id: 33
-                desc: "직선 방향으로 이동"
-                normalBehaviorId: 7461
-                normalBehaviorType: "activeMove"
-                angerBehaviorId: 7462
-                angerBehaviorType: "activeMove"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: false
-              - id: 34
-                desc: "PC를 보고 회전"
-                normalBehaviorId: 912
-                normalBehaviorType: "activeRotate"
-                angerBehaviorId: 913
-                angerBehaviorType: "activeRotate"
-                preProcess: "GetTargetDir() > -60 AND GetTargetDir() < 60"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 33
-              - id: 35
-                desc: "좌로 30도 회전"
-                normalBehaviorId: 914
-                normalBehaviorType: "activeRotate"
-                angerBehaviorId: 915
-                angerBehaviorType: "activeRotate"
-                preProcess: "IsPrevAttack(1, 33) == 0 AND (GetTargetDir() > -60 AND GetTargetDir() < 60)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 33
-              - id: 36
-                desc: "우로 30도 회전"
-                normalBehaviorId: 916
-                normalBehaviorType: "activeRotate"
-                angerBehaviorId: 917
-                angerBehaviorType: "activeRotate"
-                preProcess: "IsPrevAttack(1, 33) == 0 AND (GetTargetDir() > -60 AND GetTargetDir() < 60)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 30000
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 33
-              - id: 37
-                desc: "리액션 공격(반복용)"
-                normalBehaviorId: 1102
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2102
-                angerBehaviorType: "skill"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 60
-              - id: 39
-                desc: "패턴1_2 백 무브 후 6연속 공격 2회 반복"
-                normalBehaviorId: 1107
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2107
-                angerBehaviorType: "skill"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 6
-              - id: 40
-                desc: "패턴2_2 3연속 박수 치기(분노용)"
-                normalBehaviorId: 1110
-                normalBehaviorType: "skill"
-                angerBehaviorId: 2110
-                angerBehaviorType: "skill"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                nextAttackProb: 1
-                nextAttackId: 2
-              - id: 50
-                desc: "1_1 pc를 보고 회전(원거리 어그로 체인지 공격용)"
-                normalBehaviorId: 918
-                normalBehaviorType: "activeRotate"
-                angerBehaviorId: 919
-                angerBehaviorType: "activeRotate"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 51
-              - id: 51
-                desc: "1_2 pc를 보고 회전(원거리 어그로 체인지 공격용)"
-                normalBehaviorId: 7463
-                normalBehaviorType: "activeMove"
-                angerBehaviorId: 7464
-                angerBehaviorType: "activeMove"
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 4
-              - id: 60
-                desc: "리액션 공격 2번 후 데미지 딜링 후 어그로 체인지"
-                normalBehaviorId: 1110
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2110
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "IsInSkillAttackRange(1110, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 6000
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 17
-              - id: 100
-                desc: "PC 근처로 추적(어그로 체인지_원거리)"
-                normalBehaviorId: 7465
-                normalBehaviorType: "activeMove"
-                angerBehaviorId: 7466
-                angerBehaviorType: "activeMove"
-                preProcess: "IsInSkillAttackRange(1104, 0.5, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                isDirectionRevision: false
-                nextAttackProb: 1
-                nextAttackId: 1
-              - id: 365
-                desc: "hp step 0.8"
-                normalBehaviorId: 9001
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9001
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 366
-                desc: "hp step 0.6"
-                normalBehaviorId: 9002
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9002
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 367
-                desc: "hp step 0.4"
-                normalBehaviorId: 9003
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9003
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 368
-                desc: "hp step 0.15"
-                normalBehaviorId: 9004
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9004
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 371
-                desc: "soft enrage tick"
-                normalBehaviorId: 9005
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 9005
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 370
-                desc: "hp 5 opening"
-                normalBehaviorId: 1201
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 1201
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "1"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 0
-                isDirectionRevision: false
-                nextAttackProb: 0
-                nextAttackId: 0
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 380
-                desc: "heavy below 15"
-                normalBehaviorId: 1203
-                normalBehaviorType: "skill"
-                offFlockOnNormalMode: true
-                angerBehaviorId: 2203
-                angerBehaviorType: "skill"
-                offFlockOnAngerMode: true
-                preProcess: "GetHpRatio() <= 0.15 AND IsInSkillAttackRange(1102, 1, 0.8)"
-                distanceType: "1"
-                distanceRate: 1
-                coolTime: 10000
-                isDirectionRevision: true
-                nextAttackProb: 1
-                nextAttackId: 16
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-            tensionList:
-              - id: 1
-                infos:
-                  - { workId: 14, prob: 0, distanceRate: 1 }
-                  - { workId: 27 }
-                  - { workId: 21, prob: 1, distanceRate: 1 }
-                  - { workId: 9, prob: 0.3, distanceRate: 1 }
-                  - { workId: 8, prob: 0.3, distanceRate: 1 }
-                  - { workId: 17, prob: 0, distanceRate: 1 }
-                  - { workId: 12, prob: 0.5, distanceRate: 1 }
-                  - { workId: 3, prob: 0.3, distanceRate: 1 }
-                  - { workId: 2, prob: 0.3, distanceRate: 1 }
-                  - { workId: 1, prob: 0.5, distanceRate: 1 }
-                  - { workId: 5, prob: 0.4 }
-                  - { workId: 20, prob: 0.2, distanceRate: 1 }
-                  - { workId: 25, prob: 0.3, distanceRate: 1 }
-                  - { workId: 26, prob: 0.3, distanceRate: 1 }
-                  - { workId: 6, prob: 0.25, distanceRate: 1 }
-                  - { workId: 34, prob: 0.15, distanceRate: 1 }
-                  - { workId: 18 }
-                  - { workId: 4, prob: 0.7, distanceRate: 1 }
-                  - { workId: 16 }
-                  - { workId: 19 }
-                  - { workId: 7 }
-                  - { workId: 22 }
-                  - { workId: 28 }
-                  - { workId: 29 }
-                  - { workId: 30 }
-                  - { workId: 33 }
-                  - { workId: 35, prob: 0.3, distanceRate: 1 }
-                  - { workId: 36, prob: 0.3, distanceRate: 1 }
-                  - { workId: 37 }
-                  - { workId: 39 }
-                  - { workId: 40 }
-                  - { workId: 50 }
-                  - { workId: 60 }
-                  - { workId: 100 }
-                  - { workId: 51 }
-                  - { workId: 32, prob: 1, distanceRate: 1 }
-                  - { workId: 365, prob: 0, distanceRate: 1 }
-                  - { workId: 366, prob: 0, distanceRate: 1 }
-                  - { workId: 367, prob: 0, distanceRate: 1 }
-                  - { workId: 368, prob: 0, distanceRate: 1 }
-                  - { workId: 371, prob: 0, distanceRate: 1 }
-                  - { workId: 370, prob: 0, distanceRate: 1 }
-                  - { workId: 380, prob: 0, distanceRate: 1 }
-              - id: 2
-                infos:
-                  - { workId: 14, distanceRate: 1 }
-                  - { workId: 27 }
-                  - { workId: 21, prob: 1, distanceRate: 1 }
-                  - { workId: 9, prob: 0.3, distanceRate: 1 }
-                  - { workId: 8, prob: 0.3, distanceRate: 1 }
-                  - { workId: 17 }
-                  - { workId: 12, prob: 0.5, distanceRate: 1 }
-                  - { workId: 30, prob: 0.3 }
-                  - { workId: 20 }
-                  - { workId: 25 }
-                  - { workId: 26, distanceRate: 1 }
-                  - { workId: 2, prob: 0.25, distanceRate: 1 }
-                  - { workId: 3, prob: 0.25, distanceRate: 1 }
-                  - { workId: 6, distanceRate: 1 }
-                  - { workId: 34, prob: 0.3, distanceRate: 1 }
-                  - { workId: 1, prob: 0.65, distanceRate: 1 }
-                  - { workId: 18 }
-                  - { workId: 5, prob: 0.3, distanceRate: 1 }
-                  - { workId: 4, prob: 0.7, distanceRate: 1 }
-                  - { workId: 16 }
-                  - { workId: 19 }
-                  - { workId: 7 }
-                  - { workId: 22 }
-                  - { workId: 28 }
-                  - { workId: 29 }
-                  - { workId: 33 }
-                  - { workId: 35, prob: 0.3, distanceRate: 1 }
-                  - { workId: 36, prob: 0.3, distanceRate: 1 }
-                  - { workId: 37 }
-                  - { workId: 39 }
-                  - { workId: 40 }
-                  - { workId: 50 }
-                  - { workId: 60 }
-                  - { workId: 100 }
-                  - { workId: 51 }
-                  - { workId: 32, prob: 1, distanceRate: 1 }
-                  - { workId: 365, prob: 0, distanceRate: 1 }
-                  - { workId: 366, prob: 0, distanceRate: 1 }
-                  - { workId: 367, prob: 0, distanceRate: 1 }
-                  - { workId: 368, prob: 0, distanceRate: 1 }
-                  - { workId: 371, prob: 0, distanceRate: 1 }
-                  - { workId: 370, prob: 0, distanceRate: 1 }
-                  - { workId: 380, prob: 0, distanceRate: 1 }
-              - id: 3
-                infos:
-                  - { workId: 14, prob: 0, distanceRate: 1 }
-                  - { workId: 27, prob: 0, distanceRate: 1 }
-                  - { workId: 21, prob: 1, distanceRate: 1 }
-                  - { workId: 9, prob: 0.3, distanceRate: 1 }
-                  - { workId: 8, prob: 0.3, distanceRate: 1 }
-                  - { workId: 17, prob: 0, distanceRate: 1 }
-                  - { workId: 12, prob: 0.5, distanceRate: 1 }
-                  - { workId: 3, prob: 0.3, distanceRate: 1 }
-                  - { workId: 2, prob: 0.3, distanceRate: 1 }
-                  - { workId: 1, prob: 0.5, distanceRate: 1 }
-                  - { workId: 5, prob: 0.4 }
-                  - { workId: 20, prob: 0.2, distanceRate: 1 }
-                  - { workId: 25, prob: 0.5, distanceRate: 1 }
-                  - { workId: 26, prob: 0.3, distanceRate: 1 }
-                  - { workId: 6, prob: 0.25, distanceRate: 1 }
-                  - { workId: 34, prob: 0.15, distanceRate: 1 }
-                  - { workId: 18 }
-                  - { workId: 4, prob: 0.7, distanceRate: 1 }
-                  - { workId: 16 }
-                  - { workId: 19 }
-                  - { workId: 7 }
-                  - { workId: 22 }
-                  - { workId: 28 }
-                  - { workId: 29 }
-                  - { workId: 30, prob: 0.3 }
-                  - { workId: 33 }
-                  - { workId: 35, prob: 0.3, distanceRate: 1 }
-                  - { workId: 36, prob: 0.3, distanceRate: 1 }
-                  - { workId: 37 }
-                  - { workId: 39 }
-                  - { workId: 40 }
-                  - { workId: 50 }
-                  - { workId: 60 }
-                  - { workId: 100 }
-                  - { workId: 51 }
-                  - { workId: 32, prob: 1, distanceRate: 1 }
-                  - { workId: 365, prob: 0, distanceRate: 1 }
-                  - { workId: 366, prob: 0, distanceRate: 1 }
-                  - { workId: 367, prob: 0, distanceRate: 1 }
-                  - { workId: 368, prob: 0, distanceRate: 1 }
-                  - { workId: 371, prob: 0, distanceRate: 1 }
-                  - { workId: 370, prob: 0, distanceRate: 1 }
-                  - { workId: 380, prob: 0.3, distanceRate: 1 }
-              - id: 4
-                infos:
-                  - { workId: 14, prob: 0, distanceRate: 1 }
-                  - { workId: 27 }
-                  - { workId: 21, prob: 1, distanceRate: 1 }
-                  - { workId: 9, prob: 0.3, distanceRate: 1 }
-                  - { workId: 8, prob: 0.3, distanceRate: 1 }
-                  - { workId: 17 }
-                  - { workId: 12, prob: 0.5, distanceRate: 1 }
-                  - { workId: 30, prob: 0.3 }
-                  - { workId: 20 }
-                  - { workId: 25 }
-                  - { workId: 26, distanceRate: 1 }
-                  - { workId: 2, prob: 0.25, distanceRate: 1 }
-                  - { workId: 3, prob: 0.25, distanceRate: 1 }
-                  - { workId: 6, distanceRate: 1 }
-                  - { workId: 34, prob: 0.3, distanceRate: 1 }
-                  - { workId: 1, prob: 0.65, distanceRate: 1 }
-                  - { workId: 18 }
-                  - { workId: 5, prob: 0.3, distanceRate: 1 }
-                  - { workId: 4, prob: 0.7, distanceRate: 1 }
-                  - { workId: 16 }
-                  - { workId: 19 }
-                  - { workId: 7 }
-                  - { workId: 22 }
-                  - { workId: 28 }
-                  - { workId: 29 }
-                  - { workId: 33 }
-                  - { workId: 35, prob: 0.3, distanceRate: 1 }
-                  - { workId: 36, prob: 0.3, distanceRate: 1 }
-                  - { workId: 37 }
-                  - { workId: 39 }
-                  - { workId: 40 }
-                  - { workId: 50 }
-                  - { workId: 60 }
-                  - { workId: 100 }
-                  - { workId: 51 }
-                  - { workId: 32, prob: 1, distanceRate: 1 }
-                  - { workId: 365, prob: 0, distanceRate: 1 }
-                  - { workId: 366, prob: 0, distanceRate: 1 }
-                  - { workId: 367, prob: 0, distanceRate: 1 }
-                  - { workId: 368, prob: 0, distanceRate: 1 }
-                  - { workId: 371, prob: 0, distanceRate: 1 }
-                  - { workId: 370, prob: 0, distanceRate: 1 }
-                  - { workId: 380, prob: 0.3, distanceRate: 1 }
-          shorttermTarget:
-            stWorkList:
-              - id: 2
-                desc: "뒤에서 많이 때리면 회전한다."
-                preProcess: "GetRangePcNumEx(1108, 1, 0.8, 180, 0, 180, 0) > 1"
-                immediateAttackId: 8
-              - id: 3
-                desc: "원거리 공격 견재용"
-                preProcess: "PcTargetBySkillCategoryUsedEx(1, 360, 1104, 1, 0.8, 23, 2)"
-                immediateAttackId: 50
-              - id: 4
-                desc: "원거리 힐 견재용"
-                preProcess: "PcTargetBySkillCategoryUsedEx(1, 360, 1104, 1, 0.8, 31, 2)"
-                immediateAttackId: 50
-              - id: 5
-                desc: "우회전 공격"
-                preProcess: "PcTargetByDirectionEx(90, 120, 1108, 1, 1, 0)"
-                immediateAttackId: 8
-              - id: 6
-                desc: "좌회전 공격"
-                preProcess: "PcTargetByDirectionEx(270, 120, 1109, 1, 1, 0)"
-                immediateAttackId: 9
-              - id: 10
-                desc: "hp step 0.8"
-                preProcess: "GetHpRatio() <= 0.8 AND IsInAbnormality(49987) == 0"
-                immediateAttackId: 365
-                coolTime: "10000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 11
-                desc: "hp step 0.6"
-                preProcess: "GetHpRatio() <= 0.6 AND IsInAbnormality(49988) == 0"
-                immediateAttackId: 366
-                coolTime: "10000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 12
-                desc: "hp step 0.4"
-                preProcess: "GetHpRatio() <= 0.4 AND IsInAbnormality(49989) == 0"
-                immediateAttackId: 367
-                coolTime: "10000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 13
-                desc: "hp step 0.15"
-                preProcess: "GetHpRatio() <= 0.15 AND IsInAbnormality(49990) == 0"
-                immediateAttackId: 368
-                coolTime: "10000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 14
-                desc: "hp 5 opening"
-                preProcess: "GetHpRatio() <= 0.05"
-                immediateAttackId: 370
-                coolTime: "30000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 15
-                desc: "soft enrage, later stacks"
-                preProcess: "GetCombatTime() >= 480000"
-                immediateAttackId: 371
-                coolTime: "120000"
-                showSTMark: false
-                msgImmediately: false
-                msg: [0]
-                msgProb: 0
-              - id: 16
-                desc: "soft enrage, first stack at 6 minutes"
-                preProcess: "GetCombatTime() >= 360000 AND IsInAbnormality(49985) == 0"
-                immediateAttackId: 371
-                coolTime: "120000"
-                showSTMark: false
-                msgImmediately: true
-                msg: [7010101]
-                msgProb: 1
-            stTensionList:
-              - id: 1
-                stInfos:
-                  - { stWorkId: 10, prob: 1 }
-                  - { stWorkId: 11, prob: 1 }
-                  - { stWorkId: 12, prob: 1 }
-                  - { stWorkId: 13, prob: 1 }
-                  - { stWorkId: 14, prob: 1 }
-                  - { stWorkId: 15, prob: 1 }
-                  - { stWorkId: 16, prob: 1 }
-                  - { stWorkId: 5, prob: 0.015 }
-                  - { stWorkId: 6, prob: 0.015 }
-                  - { stWorkId: 4, prob: 0 }
-                  - { stWorkId: 3, prob: 0 }
-                  - { stWorkId: 2, prob: 0 }
+          # patternLists has no single-row key, so it is restated whole.
           patternLists:
             - patterns:
-              - default: true
-                normalMode:
-                  tension: { attackTension: 1, cooperationTension: 1, shorttermTargetTension: 1 }
-                  incline: { attackProb: 1, cooperationProb: 0, shorttermTargetProb: 1, avoidProb: 0, moveProb: 0, socialProb: 0 }
-                angerMode:
-                  tension: { attackTension: 2, cooperationTension: 1, shorttermTargetTension: 1 }
-                  incline: { attackProb: 1, cooperationProb: 0, shorttermTargetProb: 1, avoidProb: 0, moveProb: 0, socialProb: 0 }
-              - minHpRatio: 0
-                maxHpRatio: 0.15
-                normalMode:
-                  tension: { attackTension: 3, cooperationTension: 1, shorttermTargetTension: 1 }
-                  incline: { attackProb: 1, cooperationProb: 0, shorttermTargetProb: 1, avoidProb: 0, moveProb: 0, socialProb: 0 }
-                angerMode:
-                  tension: { attackTension: 4, cooperationTension: 1, shorttermTargetTension: 1 }
-                  incline: { attackProb: 1, cooperationProb: 0, shorttermTargetProb: 1, avoidProb: 0, moveProb: 0, socialProb: 0 }
+                - default: true
+                  normalMode:
+                    tension: {attackTension: 1, cooperationTension: 1, shorttermTargetTension: 1}
+                    incline:
+                      attackProb: 1
+                      cooperationProb: 0
+                      shorttermTargetProb: 1
+                      avoidProb: 0
+                      moveProb: 0
+                      socialProb: 0
+                  angerMode:
+                    tension: {attackTension: 2, cooperationTension: 1, shorttermTargetTension: 1}
+                    incline:
+                      attackProb: 1
+                      cooperationProb: 0
+                      shorttermTargetProb: 1
+                      avoidProb: 0
+                      moveProb: 0
+                      socialProb: 0
+                - minHpRatio: 0
+                  maxHpRatio: 0.15
+                  normalMode:
+                    tension: {attackTension: 3, cooperationTension: 1, shorttermTargetTension: 1}
+                    incline:
+                      attackProb: 1
+                      cooperationProb: 0
+                      shorttermTargetProb: 1
+                      avoidProb: 0
+                      moveProb: 0
+                      socialProb: 0
+                  angerMode:
+                    tension: {attackTension: 4, cooperationTension: 1, shorttermTargetTension: 1}
+                    incline:
+                      attackProb: 1
+                      cooperationProb: 0
+                      shorttermTargetProb: 1
+                      avoidProb: 0
+                      moveProb: 0
+                      socialProb: 0
 
 monsterBehaviorStrings:
   upsert:
