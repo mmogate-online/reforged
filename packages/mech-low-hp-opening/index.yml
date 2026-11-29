@@ -1,0 +1,49 @@
+# An opening to finish a boss. Below a given HP ratio the boss casts a skill of its own that leaves
+# it exposed, at every period. The skill is one the boss already has, so no skill row is shared.
+
+spec:
+  version: '1.0'
+
+definitions:
+  LowHpOpeningWork:
+    $params:
+      - DESC
+      - SKILL
+    desc: $DESC
+    normalBehaviorId: $SKILL
+    normalBehaviorType: skill
+    offFlockOnNormalMode: true
+    angerBehaviorId: $SKILL
+    angerBehaviorType: skill
+    offFlockOnAngerMode: true
+    preProcess: '1'
+    distanceType: '1'
+    distanceRate: 1
+    coolTime: 0
+    isDirectionRevision: false
+    nextAttackProb: 0
+    nextAttackId: 0
+    msgImmediately: false
+    msg:
+      - 0
+    msgProb: 0
+  LowHpOpeningEntry:
+    $params:
+      - DESC
+      - HP
+      - PERIOD_MS
+      - WORK
+    desc: $DESC
+    preProcess: GetHpRatio() <= ${HP}
+    immediateAttackId: $WORK
+    coolTime: $PERIOD_MS
+    showSTMark: false
+    msgImmediately: false
+    msg:
+      - 0
+    msgProb: 0
+
+exports:
+  definitions:
+    - LowHpOpeningWork
+    - LowHpOpeningEntry

@@ -1,0 +1,38 @@
+# The rows every world boss shares: the hidden step markers, the phase buff and the enrage buff with
+# their icons. They land on their caster only, so one copy serves every boss, and a change here
+# changes every boss that casts them.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+imports:
+  - from: mech-hp-steps
+  - from: mech-soft-enrage
+
+abnormalities:
+  upsert:
+    - id: 99288001
+      $extends: mech-hp-steps.HpStepMarker
+      $with: { HP: "0.8", MARKER_KIND: 49987 }
+    - id: 99288002
+      $extends: mech-hp-steps.HpStepMarker
+      $with: { HP: "0.6", MARKER_KIND: 49988 }
+    - id: 99288003
+      $extends: mech-hp-steps.HpStepMarker
+      $with: { HP: "0.4", MARKER_KIND: 49989 }
+    - id: 99288004
+      $extends: mech-hp-steps.HpStepMarker
+      $with: { HP: "0.15", MARKER_KIND: 49990 }
+    - id: 99288010
+      $extends: mech-hp-steps.HpStepPhaseBuff
+    - id: 99288011
+      $extends: mech-soft-enrage.SoftEnrageBuff
+
+abnormalityIconData:
+  upsert:
+    - abnormalityId: 99288010
+      $extends: mech-hp-steps.HpStepPhaseBuffIcon
+    - abnormalityId: 99288011
+      $extends: mech-soft-enrage.SoftEnrageBuffIcon

@@ -1,0 +1,267 @@
+# Barraq fights as a world boss, on the mech-* packages: HP phases at 80, 60, 40 and 15%, a timed soft
+# enrage, and an opening from 5%. From 15% his enraged combos join his calm mode.
+# His base attack is set so his heaviest move kills only once the enrage has stacked twice, and his
+# health so that a party, not one player, brings him down.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+imports:
+  - from: mech-hp-steps
+  - from: mech-soft-enrage
+  - from: mech-low-hp-opening
+
+variables:
+  BARRAQ_ANIM_SET: LesserElementalBlue_ANI.Anim.LesserElementalBlue_Anim
+
+npcs:
+  update:
+    - huntingZoneId: 7
+      id: 101
+      changes:
+        stat:
+          maxHp: { multiply: 3, round: nearest }
+          atk: 5700
+
+ai:
+  update:
+    - huntingZoneId: 7
+      id: 100
+      changes:
+        upsertAttackWorks:
+          - id: 365
+            $extends: mech-hp-steps.HpStepWork
+            $with: { HP: "0.8", SKILL: 9001 }
+          - id: 366
+            $extends: mech-hp-steps.HpStepWork
+            $with: { HP: "0.6", SKILL: 9002 }
+          - id: 367
+            $extends: mech-hp-steps.HpStepWork
+            $with: { HP: "0.4", SKILL: 9003 }
+          - id: 368
+            $extends: mech-hp-steps.HpStepWork
+            $with: { HP: "0.15", SKILL: 9004 }
+          - id: 371
+            $extends: mech-soft-enrage.SoftEnrageWork
+            $with: { SKILL: 9005 }
+          - id: 370
+            $extends: mech-low-hp-opening.LowHpOpeningWork
+            $with: { DESC: "hp 5 opening", SKILL: 1201 }
+          - id: 380
+            desc: heavy below 15
+            normalBehaviorId: 1203
+            normalBehaviorType: skill
+            offFlockOnNormalMode: true
+            angerBehaviorId: 2203
+            angerBehaviorType: skill
+            offFlockOnAngerMode: true
+            preProcess: GetHpRatio() <= 0.15 AND IsInSkillAttackRange(1102, 1, 0.8)
+            distanceType: '1'
+            distanceRate: 1
+            coolTime: 10000
+            isDirectionRevision: true
+            nextAttackProb: 1
+            nextAttackId: 16
+            msgImmediately: false
+            msg: [0]
+            msgProb: 0
+        updateAttackTensions:
+          - id: 1
+            replaceInfos:
+              - match: {workId: 14}
+                with: {workId: 14, prob: 0, distanceRate: 1}
+            addInfos:
+              - {workId: 365, prob: 0, distanceRate: 1}
+              - {workId: 366, prob: 0, distanceRate: 1}
+              - {workId: 367, prob: 0, distanceRate: 1}
+              - {workId: 368, prob: 0, distanceRate: 1}
+              - {workId: 371, prob: 0, distanceRate: 1}
+              - {workId: 370, prob: 0, distanceRate: 1}
+              - {workId: 380, prob: 0, distanceRate: 1}
+          - id: 2
+            addInfos:
+              - {workId: 365, prob: 0, distanceRate: 1}
+              - {workId: 366, prob: 0, distanceRate: 1}
+              - {workId: 367, prob: 0, distanceRate: 1}
+              - {workId: 368, prob: 0, distanceRate: 1}
+              - {workId: 371, prob: 0, distanceRate: 1}
+              - {workId: 370, prob: 0, distanceRate: 1}
+              - {workId: 380, prob: 0, distanceRate: 1}
+          - id: 3
+            replaceInfos:
+              - match: {workId: 27}
+                with: {workId: 27, prob: 0, distanceRate: 1}
+              - match: {workId: 30}
+                with: {workId: 30, prob: 0.3, distanceRate: 0}
+            addInfos:
+              - {workId: 365, prob: 0, distanceRate: 1}
+              - {workId: 366, prob: 0, distanceRate: 1}
+              - {workId: 367, prob: 0, distanceRate: 1}
+              - {workId: 368, prob: 0, distanceRate: 1}
+              - {workId: 371, prob: 0, distanceRate: 1}
+              - {workId: 370, prob: 0, distanceRate: 1}
+              - {workId: 380, prob: 0.3, distanceRate: 1}
+          - id: 4
+            replaceInfos:
+              - match: {workId: 14}
+                with: {workId: 14, prob: 0, distanceRate: 1}
+            addInfos:
+              - {workId: 365, prob: 0, distanceRate: 1}
+              - {workId: 366, prob: 0, distanceRate: 1}
+              - {workId: 367, prob: 0, distanceRate: 1}
+              - {workId: 368, prob: 0, distanceRate: 1}
+              - {workId: 371, prob: 0, distanceRate: 1}
+              - {workId: 370, prob: 0, distanceRate: 1}
+              - {workId: 380, prob: 0.3, distanceRate: 1}
+        upsertStWorks:
+          - id: 10
+            $extends: mech-hp-steps.HpStepEntry
+            $with: { HP: "0.8", MARKER_KIND: 49987, WORK: 365 }
+          - id: 11
+            $extends: mech-hp-steps.HpStepEntry
+            $with: { HP: "0.6", MARKER_KIND: 49988, WORK: 366 }
+          - id: 12
+            $extends: mech-hp-steps.HpStepEntry
+            $with: { HP: "0.4", MARKER_KIND: 49989, WORK: 367 }
+          - id: 13
+            $extends: mech-hp-steps.HpStepEntry
+            $with: { HP: "0.15", MARKER_KIND: 49990, WORK: 368 }
+          - id: 14
+            $extends: mech-low-hp-opening.LowHpOpeningEntry
+            $with: { DESC: "hp 5 opening", HP: "0.05", PERIOD_MS: "30000", WORK: 370 }
+          - id: 15
+            $extends: mech-soft-enrage.SoftEnrageLaterEntry
+            $with: { FROM_MS: 480000, PERIOD_MS: "120000", WORK: 371 }
+          - id: 16
+            $extends: mech-soft-enrage.SoftEnrageFirstEntry
+            $with: { DESC: "soft enrage, first stack at 6 minutes", FROM_MS: 360000, PERIOD_MS: "120000", WORK: 371, MSG: [7010101] }
+        updateStTensions:
+          - id: 1
+            upsertInfos:
+              - {stWorkId: 10, prob: 1, before: 5}
+              - {stWorkId: 11, prob: 1, before: 5}
+              - {stWorkId: 12, prob: 1, before: 5}
+              - {stWorkId: 13, prob: 1, before: 5}
+              - {stWorkId: 14, prob: 1, before: 5}
+              - {stWorkId: 15, prob: 1, before: 5}
+              - {stWorkId: 16, prob: 1, before: 5}
+        combatState:
+          # patternLists has no single-row key, so it is restated whole.
+          patternLists:
+            - patterns:
+                - default: true
+                  normalMode:
+                    tension: {attackTension: 1, cooperationTension: 1, shorttermTargetTension: 1}
+                    incline:
+                      attackProb: 1
+                      cooperationProb: 0
+                      shorttermTargetProb: 1
+                      avoidProb: 0
+                      moveProb: 0
+                      socialProb: 0
+                  angerMode:
+                    tension: {attackTension: 2, cooperationTension: 1, shorttermTargetTension: 1}
+                    incline:
+                      attackProb: 1
+                      cooperationProb: 0
+                      shorttermTargetProb: 1
+                      avoidProb: 0
+                      moveProb: 0
+                      socialProb: 0
+                - minHpRatio: 0
+                  maxHpRatio: 0.15
+                  normalMode:
+                    tension: {attackTension: 3, cooperationTension: 1, shorttermTargetTension: 1}
+                    incline:
+                      attackProb: 1
+                      cooperationProb: 0
+                      shorttermTargetProb: 1
+                      avoidProb: 0
+                      moveProb: 0
+                      socialProb: 0
+                  angerMode:
+                    tension: {attackTension: 4, cooperationTension: 1, shorttermTargetTension: 1}
+                    incline:
+                      attackProb: 1
+                      cooperationProb: 0
+                      shorttermTargetProb: 1
+                      avoidProb: 0
+                      moveProb: 0
+                      socialProb: 0
+
+monsterBehaviorStrings:
+  upsert:
+    - { id: 7010101, msg: "Barraq's wrath knows no bounds!", styleId: 37, msgOnScreen: 1 }
+
+npcSkills:
+  upsert:
+    - huntingZoneId: 7
+      templateId: 101
+      skillId: 9001
+      $extends: mech-hp-steps.HpStepSkill
+      $with:
+        HP: "0.8"
+        MARKER_ID: 99288001
+        PARENT_ID: 30067000
+        TIME_RATE: 0.742553191489362
+        RETURN_ANIM_SET: $BARRAQ_ANIM_SET
+        STAGE_ANIM_SET: $BARRAQ_ANIM_SET
+        SUCCESS_ANIM_SET: $BARRAQ_ANIM_SET
+        READ_ONLY_DURATION: 5700.0
+        HIT_TIME: 1995
+    - huntingZoneId: 7
+      templateId: 101
+      skillId: 9002
+      $extends: mech-hp-steps.HpStepSkill
+      $with:
+        HP: "0.6"
+        MARKER_ID: 99288002
+        PARENT_ID: 30067000
+        TIME_RATE: 0.742553191489362
+        RETURN_ANIM_SET: $BARRAQ_ANIM_SET
+        STAGE_ANIM_SET: $BARRAQ_ANIM_SET
+        SUCCESS_ANIM_SET: $BARRAQ_ANIM_SET
+        READ_ONLY_DURATION: 5700.0
+        HIT_TIME: 1995
+    - huntingZoneId: 7
+      templateId: 101
+      skillId: 9003
+      $extends: mech-hp-steps.HpStepSkill
+      $with:
+        HP: "0.4"
+        MARKER_ID: 99288003
+        PARENT_ID: 30067000
+        TIME_RATE: 0.742553191489362
+        RETURN_ANIM_SET: $BARRAQ_ANIM_SET
+        STAGE_ANIM_SET: $BARRAQ_ANIM_SET
+        SUCCESS_ANIM_SET: $BARRAQ_ANIM_SET
+        READ_ONLY_DURATION: 5700.0
+        HIT_TIME: 1995
+    - huntingZoneId: 7
+      templateId: 101
+      skillId: 9004
+      $extends: mech-hp-steps.HpStepSkill
+      $with:
+        HP: "0.15"
+        MARKER_ID: 99288004
+        PARENT_ID: 30067000
+        TIME_RATE: 0.742553191489362
+        RETURN_ANIM_SET: $BARRAQ_ANIM_SET
+        STAGE_ANIM_SET: $BARRAQ_ANIM_SET
+        SUCCESS_ANIM_SET: $BARRAQ_ANIM_SET
+        READ_ONLY_DURATION: 5700.0
+        HIT_TIME: 1995
+    - huntingZoneId: 7
+      templateId: 101
+      skillId: 9005
+      $extends: mech-soft-enrage.SoftEnrageSkill
+      $with:
+        PARENT_ID: 30067000
+        TIME_RATE: 0.742553191489362
+        RETURN_ANIM_SET: $BARRAQ_ANIM_SET
+        STAGE_ANIM_SET: $BARRAQ_ANIM_SET
+        SUCCESS_ANIM_SET: $BARRAQ_ANIM_SET
+        READ_ONLY_DURATION: 5700.0
+        HIT_TIME: 1995

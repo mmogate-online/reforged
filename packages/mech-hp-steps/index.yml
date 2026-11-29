@@ -1,0 +1,387 @@
+# HP phases for a boss. At each HP step the boss casts one skill on itself, which adds a stack of
+# the phase buff and sets that step's hidden marker. A step fires while its own marker is absent,
+# so a step that burst damage skipped still lands. Each step needs a short-term entry, a Work, a
+# skill row, and weights in the boss's AI; a step's marker and the phase buff are written once.
+# The skill rows take everything bound to the boss's model as parameters.
+
+spec:
+  version: '1.0'
+
+variables:
+  PHASE_BUFF_ID: 99288010
+
+definitions:
+  HpStepMarker:
+    $params:
+      - HP
+      - MARKER_KIND
+    name: group_boss_step_flag_${HP}
+    kind: $MARKER_KIND
+    level: 99
+    property: 4
+    category: '4'
+    time: 3600000
+    cancelCondition: 0
+    cancelConditionValue: 0
+    cancelConditionProb: 1
+    mobSize: all
+    bySkillCategory: 0
+    priority: 8
+    maxStackCount: 1
+    isBuff: true
+    isShow: 'False'
+    notCareBattleField: true
+    effects:
+      - type: 3
+        method: 3
+        value: '1'
+        tickInterval: 0
+        variation: 0
+        min: 0
+        max: 0
+  HpStepPhaseBuff:
+    name: group_boss_phase
+    kind: 49986
+    level: 99
+    property: 4
+    category: '4'
+    time: 3600000
+    cancelCondition: 0
+    cancelConditionValue: 0
+    cancelConditionProb: 1
+    mobSize: all
+    bySkillCategory: 0
+    priority: 8
+    maxStackCount: 4
+    isBuff: true
+    isShow: 'True'
+    notCareBattleField: true
+    effects:
+      - type: 3
+        method: 3
+        value: '1.05'
+        tickInterval: 0
+        variation: 0
+        min: 0
+        max: 0
+      - type: 24
+        method: 3
+        value: '1.05'
+        tickInterval: 0
+        variation: 0
+        min: 0
+        max: 0
+      - type: 5
+        method: 3
+        value: '1.05'
+        tickInterval: 0
+        variation: 0
+        min: 0
+        max: 0
+    abnormalityStrings:
+      name: Mounting Fury
+      tooltip: Increases Power, Attack Speed and Movement Speed. Stacks up to 4 times.
+  HpStepPhaseBuffIcon:
+    iconName: Icon_Status.DarkRiftAreaRage_Tex
+  HpStepSkill:
+    $params:
+      - HP
+      - MARKER_ID
+      - PARENT_ID
+      - TIME_RATE
+      - RETURN_ANIM_SET
+      - STAGE_ANIM_SET
+      - SUCCESS_ANIM_SET
+      - READ_ONLY_DURATION
+      - HIT_TIME
+    name: group_boss_step_${HP}
+    timeRate: $TIME_RATE
+    actions:
+      - stages:
+          - animSeqs:
+              - animName: modealarm
+                blendInTime: 200
+                readOnlyDuration: $READ_ONLY_DURATION
+                animSet: $STAGE_ANIM_SET
+                duration: 0
+                animRate: 1.0
+                bAnimLooping: false
+                rootMotionXYRate: 1.0
+                rootMotionZRate: 1.0
+                loopingRate: 1.0
+                animMotionId: 0
+            changeDirToTarget: false
+            movable: false
+            scriptId: 0
+            changeDirToTargetMax: 0
+            property:
+              animControlType: normal
+              adjustAnimToTarget: false
+        cancel:
+          frontCancelEndTime: 0
+          rearCancelStartTime: 0
+          moveCancelStartTime: -1
+        hitInvincible:
+          startTime: 0
+          endTime: 0
+          exceptionalSkillCategory: 0
+        moveInvincible:
+          startTime: 0
+          endTime: 0
+        noReaction:
+          startTime: 0
+          endTime: 0
+        pending:
+          startTime: -1
+        cameraType:
+          type: none
+          startTime: 0.0
+          duration: 2000.0
+          prepareStageId: 0
+          startStageId: 0
+          weight: 2.0
+        changeDir:
+          changeDirMethod: dir
+          changeDirMaxAngle: 100
+    defence:
+      successAnimSet: $SUCCESS_ANIM_SET
+      rootMotion: false
+      damageApplyRate: 0.0
+      damageReduceValue: 0
+      perfectDefenceForAllies: false
+    targetingLists:
+      - targetings:
+          - time: $HIT_TIME
+            areas:
+              - type: me
+                maxRadius: 50.0
+                maxHeight: 60.0
+                crosshairRadius: 3.0
+                effect:
+                  atk: 0
+                  abnormalityOnCommon:
+                    id: $MARKER_ID
+                    abnormalityRate: 1.0
+                    timeOverrideLarge: 1
+                    timeOverrideMedium: 1
+                    timeOverrideSmall: 1
+                    timeOverrideUser: 1
+                  aggroDiff:
+                    value: 0.0
+                  angerDiff:
+                    value: 0
+                  hpDiff:
+                    value: 0
+                  mpDiff:
+                    value: 0
+                  rebirth:
+                    hpRecoveryRate: 0.0
+                    mpRecoveryRate: 0.0
+                minRadius: 0.0
+                rangeAngle: 360.0
+                offsetDistance: 0.0
+                offsetAngle: 0.0
+                rotateAngle: 0.0
+                minHeight: 0.0
+                setRangeHeightToGround: false
+                selectMethod: dist
+                maxCount: 10
+                aggroWhenNonOffensiveSkillHit: 0
+                pierceDepth: 1
+                purpose: byType
+                crosshairRadius2: 3.0
+                hitEffects:
+                  - type: animationDamage
+                reaction:
+                  miniRate: 0
+                  miniMotionId: 1
+                  basicRate: 0
+                  basicMotionId: 2
+                  basicIncValue: 0
+                  adjForGrade: 0
+                targetCondition:
+                  abnormalityKind: 0
+                  levelOver: 0
+                  levelUnder: 0
+              - type: me
+                maxRadius: 50.0
+                maxHeight: 60.0
+                crosshairRadius: 3.0
+                effect:
+                  atk: 0
+                  abnormalityOnCommon:
+                    id: $PHASE_BUFF_ID
+                    abnormalityRate: 1.0
+                    timeOverrideLarge: 1
+                    timeOverrideMedium: 1
+                    timeOverrideSmall: 1
+                    timeOverrideUser: 1
+                  aggroDiff:
+                    value: 0.0
+                  angerDiff:
+                    value: 0
+                  hpDiff:
+                    value: 0
+                  mpDiff:
+                    value: 0
+                  rebirth:
+                    hpRecoveryRate: 0.0
+                    mpRecoveryRate: 0.0
+                minRadius: 0.0
+                rangeAngle: 360.0
+                offsetDistance: 0.0
+                offsetAngle: 0.0
+                rotateAngle: 0.0
+                minHeight: 0.0
+                setRangeHeightToGround: false
+                selectMethod: dist
+                maxCount: 10
+                aggroWhenNonOffensiveSkillHit: 0
+                pierceDepth: 1
+                purpose: byType
+                crosshairRadius2: 3.0
+                hitEffects:
+                  - type: animationDamage
+                reaction:
+                  miniRate: 0
+                  miniMotionId: 1
+                  basicRate: 0
+                  basicMotionId: 2
+                  basicIncValue: 0
+                  adjForGrade: 0
+                targetCondition:
+                  abnormalityKind: 0
+                  levelOver: 0
+                  levelUnder: 0
+            interval: 0
+            until: 0
+            mpBonusTypeB: 0
+            id: -1
+            type: none
+            startTime: 0
+            endTime: 0
+            method: normal
+            cost:
+              hp: 0
+              mp: 0
+              anger: 0
+        adjustTargetingPos: notUse
+    property:
+      toCenterWhenNoMove: false
+      movingWithAbnormalId: 0
+      defence: false
+      skillPendingType: normal
+      reactionPendingType: normal
+      weaponStatus: out
+      abnormalMultiHitAdjustId: 0
+    type: normal
+    pushtarget: stop
+    changeDirToCenter: false
+    attackRange: 100.0
+    changeDirOnSkillEnd: false
+    changeDirMethodOnSkillEnd: dir
+    returnAnimSet: $RETURN_ANIM_SET
+    nextSkill: 0
+    switchInfo: 0
+    autoUse: false
+    canUseOnCombatMode: true
+    ignoreDefence: false
+    totalAtk: 0
+    aiRotateThreshold: 0
+    allDirectionDefence: false
+    adjAtkByNpcHp: false
+    attackRangeMin: 0.0
+    attackRangeMax: 0.0
+    needWeapon: true
+    parentId: $PARENT_ID
+    bullet:
+      startSkill: -1
+      shotSkill: 0
+      createTime: 0.0
+      detachTime: 0.0
+      flyingDuration: 1000.0
+    aggro:
+      offensiveSkill: true
+      aggroWhenStart: 0.0
+    anger:
+      attackUpRate: 0.0
+    drain:
+      maxDrainGauge: 0
+      drainGaugeExpireTime: 0
+      backSkillId: 0
+    drainBack:
+      gaugeToMpRate: 1
+    precondition:
+      coolTime: 0
+      modeNo: 0
+      modeChangeMethod: 2
+      cost:
+        hp: 0
+        mp: 0
+        anger: 0
+    projectile:
+      lifeTime: 0
+      destroyWhenHit: true
+      areaBoxSizeX: 0
+      areaBoxSizeY: 0
+      areaBoxSizeZ: 0
+      loopingTime: 0
+    resistance:
+      startTime: 0
+      endTime: 0
+      miniRes: 100.0
+      basicRes: 100.0
+      basicIncRes: 0
+      damageRes: 1.0
+    teleport:
+      istrue: false
+      type: BONFIRE
+      range: 0
+      distRange: 0
+    balanceRef:
+      isAngerSkill: false
+  HpStepWork:
+    $params:
+      - HP
+      - SKILL
+    desc: hp step ${HP}
+    normalBehaviorId: $SKILL
+    normalBehaviorType: skill
+    offFlockOnNormalMode: true
+    angerBehaviorId: $SKILL
+    angerBehaviorType: skill
+    offFlockOnAngerMode: true
+    preProcess: '1'
+    distanceType: '1'
+    distanceRate: 1
+    coolTime: 0
+    isDirectionRevision: false
+    nextAttackProb: 0
+    nextAttackId: 0
+    msgImmediately: false
+    msg:
+      - 0
+    msgProb: 0
+  HpStepEntry:
+    $params:
+      - HP
+      - MARKER_KIND
+      - WORK
+    desc: hp step ${HP}
+    preProcess: GetHpRatio() <= ${HP} AND IsInAbnormality(${MARKER_KIND}) == 0
+    immediateAttackId: $WORK
+    coolTime: '10000'
+    showSTMark: false
+    msgImmediately: false
+    msg:
+      - 0
+    msgProb: 0
+
+exports:
+  definitions:
+    - HpStepMarker
+    - HpStepPhaseBuff
+    - HpStepPhaseBuffIcon
+    - HpStepSkill
+    - HpStepWork
+    - HpStepEntry
