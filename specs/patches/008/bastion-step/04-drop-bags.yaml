@@ -1,0 +1,76 @@
+# Nightshimmer to Bastion drops: each source monster gains the bags of its material, each bag its own
+# ground pile, so a party shares a kill without splitting a stack. A field source rolls one
+# guaranteed bag and two at half chance; each big monster pays half a set's count in guaranteed,
+# locked bags. The rows already repeat bag ids, so each new bag carries a name of its own for the
+# next spec to select it by.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+eCompensations:
+  update:
+    - huntingZoneId: 3
+      npcTemplateId: 3
+      changes:
+        addItemBags:
+          - { id: 120, bagName: "Ghilliedhu Scrollcuff-1", probability: 1.0 }
+          - { id: 121, bagName: "Ghilliedhu Scrollcuff-2", probability: 0.5 }
+          - { id: 122, bagName: "Ghilliedhu Scrollcuff-3", probability: 0.5 }
+    - huntingZoneId: 3
+      npcTemplateId: 300811
+      changes:
+        addItemBags:
+          - { id: 120, bagName: "Basilisk Crestplate-1", probability: 1.0, lockProbAndAmount: true }
+          - { id: 121, bagName: "Basilisk Crestplate-2", probability: 1.0, lockProbAndAmount: true }
+          - { id: 122, bagName: "Basilisk Crestplate-3", probability: 1.0, lockProbAndAmount: true }
+          - { id: 123, bagName: "Basilisk Crestplate-4", probability: 1.0, lockProbAndAmount: true }
+    - huntingZoneId: 6
+      npcTemplateId: [1041, 1061, 2051]
+      changes:
+        addItemBags:
+          - { id: 120, bagName: "Gutrend Spiralstone-1", probability: 1.0 }
+          - { id: 121, bagName: "Gutrend Spiralstone-2", probability: 0.5 }
+          - { id: 122, bagName: "Gutrend Spiralstone-3", probability: 0.5 }
+    - huntingZoneId: 6
+      npcTemplateId: [2031, 2041]
+      changes:
+        addItemBags:
+          - { id: 120, bagName: "Valley Bear Claw-1", probability: 1.0 }
+          - { id: 121, bagName: "Valley Bear Claw-2", probability: 0.5 }
+          - { id: 122, bagName: "Valley Bear Claw-3", probability: 0.5 }
+    - huntingZoneId: 6
+      npcTemplateId: 3011
+      changes:
+        addItemBags:
+          - { id: 120, bagName: "Justicar Pearlboss-1", probability: 1.0 }
+          - { id: 121, bagName: "Justicar Pearlboss-2", probability: 0.5 }
+          - { id: 122, bagName: "Justicar Pearlboss-3", probability: 0.5 }
+    - huntingZoneId: 6
+      npcTemplateId: [3021, 3032, 3042]
+      changes:
+        addItemBags:
+          - { id: 120, bagName: "Lokian Fretblade-1", probability: 1.0 }
+          - { id: 121, bagName: "Lokian Fretblade-2", probability: 0.5 }
+          - { id: 122, bagName: "Lokian Fretblade-3", probability: 0.5 }
+    - huntingZoneId: 7
+      npcTemplateId: 1
+      changes:
+        addItemBags:
+          - { id: 120, bagName: "Naga Bladegem-1", probability: 1.0, lockProbAndAmount: true }
+          - { id: 121, bagName: "Naga Bladegem-2", probability: 1.0, lockProbAndAmount: true }
+    - huntingZoneId: 7
+      npcTemplateId: [3, 4]
+      changes:
+        addItemBags:
+          - { id: 120, bagName: "Kumas Horntip-1", probability: 1.0, lockProbAndAmount: true }
+          - { id: 121, bagName: "Kumas Horntip-2", probability: 1.0, lockProbAndAmount: true }
+          - { id: 122, bagName: "Kumas Horntip-3", probability: 1.0, lockProbAndAmount: true }
+    - huntingZoneId: 7
+      npcTemplateId: 5
+      changes:
+        addItemBags:
+          - { id: 120, bagName: "Red Fang Beltplate-1", probability: 1.0 }
+          - { id: 121, bagName: "Red Fang Beltplate-2", probability: 0.5 }
+          - { id: 122, bagName: "Red Fang Beltplate-3", probability: 0.5 }

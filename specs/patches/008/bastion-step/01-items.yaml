@@ -1,0 +1,123 @@
+# Nightshimmer to Bastion items: the step's field materials, its raw materials and gathered ore, its
+# two gear parts, the two designs that craft the parts, and one design per Bastion piece. Every
+# design sells for faction points, so it is worth nothing to a vendor.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+imports:
+  - from: lane-step-items
+    use:
+      definitions:
+        - LaneMaterial
+        - LaneHideMaterial
+        - LaneMetalMaterial
+        - LaneDesign
+
+definitions:
+  _GearDesign:
+    $extends: LaneDesign
+    buyPrice: 50000
+    sellPrice: 0
+
+items:
+  upsert:
+    - { $extends: LaneHideMaterial, id: 920002, name: evo_gutrend_spiralstone, icon: Icon_Items.evo_va_gutrend_spiralstone_Tex }
+    - { $extends: LaneMetalMaterial, id: 920257, name: evo_lokian_fretblade, icon: Icon_Items.evo_va_lokian_fretblade_Tex }
+    - { $extends: LaneHideMaterial, id: 920313, name: evo_ghilliedhu_scrollcuff, icon: Icon_Items.evo_va_ghilliedhu_scrollcuff_Tex }
+    - { $extends: LaneMetalMaterial, id: 920314, name: evo_red_fang_beltplate, icon: Icon_Items.evo_va_red_fang_beltplate_Tex }
+    - { $extends: LaneHideMaterial, id: 920297, name: evo_bastion_heartstone, icon: Icon_Items.evo_va_bastion_heartstone_Tex }
+    - { $extends: LaneHideMaterial, id: 920299, name: evo_bastion_clasp, icon: Icon_Items.evo_va_bastion_clasp_Tex }
+    - { $extends: LaneHideMaterial, id: 920315, name: evo_basilisk_crestplate, icon: Icon_Items.evo_va_basilisk_crestplate_Tex }
+    - { $extends: LaneHideMaterial, id: 920316, name: evo_naga_bladegem, icon: Icon_Items.evo_va_naga_bladegem_Tex }
+    - { $extends: LaneHideMaterial, id: 920317, name: evo_kumas_horntip, icon: Icon_Items.evo_va_kumas_horntip_Tex }
+    - { $extends: LaneHideMaterial, id: 920318, name: evo_justicar_pearlboss, icon: Icon_Items.evo_va_justicar_pearlboss_Tex }
+    - { $extends: LaneHideMaterial, id: 920258, name: evo_valley_bear_claw, icon: Icon_Items.evo_va_valley_bear_claw_Tex }
+    - { $extends: LaneMetalMaterial, id: 920319, name: evo_tuwangi_bog_ore, icon: Icon_Items.evo_va_tuwangi_bog_ore_Tex }
+    - { $extends: LaneDesign, id: 920302, name: evo_recipe_bastion_heartstone, icon: Icon_Items.evo_recipe_bastion_heartstone_Tex }
+    - { $extends: LaneDesign, id: 920303, name: evo_recipe_bastion_clasp, icon: Icon_Items.evo_recipe_bastion_clasp_Tex }
+    - { $extends: _GearDesign, id: 921063, name: evo_design_blood_gore, icon: Icon_Items.recipeweapon_dual_Tex }
+    - { $extends: _GearDesign, id: 921064, name: evo_design_bloodstrike, icon: Icon_Items.recipeweapon_lance_Tex }
+    - { $extends: _GearDesign, id: 921065, name: evo_design_cruelblade, icon: Icon_Items.recipeweapon_twohand_Tex }
+    - { $extends: _GearDesign, id: 921066, name: evo_design_bloodshatter, icon: Icon_Items.recipeweapon_axe_Tex }
+    - { $extends: _GearDesign, id: 921067, name: evo_design_heartcoil, icon: Icon_Items.recipeweapon_circle_Tex }
+    - { $extends: _GearDesign, id: 921068, name: evo_design_airheart, icon: Icon_Items.recipeweapon_bow_Tex }
+    - { $extends: _GearDesign, id: 921069, name: evo_design_tuskrender, icon: Icon_Items.recipeweapon_staff_Tex }
+    - { $extends: _GearDesign, id: 921070, name: evo_design_bloodhorn, icon: Icon_Items.recipeweapon_rod_Tex }
+    - { $extends: _GearDesign, id: 921080, name: evo_design_hemoblaster, icon: Icon_Items.recipeweapon_blaster_Tex }
+    - { $extends: _GearDesign, id: 921081, name: evo_design_hemobloom, icon: Icon_Items.recipeweapon_shuriken_Tex }
+    - { $extends: _GearDesign, id: 921082, name: evo_design_truncuspear, icon: Icon_Items.recipeweapon_glaiver_Tex }
+    - { $extends: _GearDesign, id: 921083, name: evo_design_bloody_knuckles, icon: Icon_Items.recipeweapon_gauntlet_Tex }
+    - { $extends: _GearDesign, id: 921071, name: evo_design_brutal_breastplate, icon: Icon_Items.recipearmor_bodymail_Tex }
+    - { $extends: _GearDesign, id: 921072, name: evo_design_tuskbreaker_gauntlets, icon: Icon_Items.recipearmor_handmail_Tex }
+    - { $extends: _GearDesign, id: 921073, name: evo_design_grisly_greaves, icon: Icon_Items.recipearmor_feetmail_Tex }
+    - { $extends: _GearDesign, id: 921074, name: evo_design_sanguine_cuirass, icon: Icon_Items.recipearmor_bodyleather_Tex }
+    - { $extends: _GearDesign, id: 921075, name: evo_design_gloves_of_the_vulcan, icon: Icon_Items.recipearmor_handleather_Tex }
+    - { $extends: _GearDesign, id: 921076, name: evo_design_vulcanite_boots, icon: Icon_Items.recipearmor_feetleather_Tex }
+    - { $extends: _GearDesign, id: 921077, name: evo_design_vulcanite_raiment, icon: Icon_Items.recipearmor_bodyrobe_Tex }
+    - { $extends: _GearDesign, id: 921078, name: evo_design_bloodbound_sleeves, icon: Icon_Items.recipearmor_handrobe_Tex }
+    - { $extends: _GearDesign, id: 921079, name: evo_design_cruelhide_shoes, icon: Icon_Items.recipearmor_feetrobe_Tex }
+
+itemStrings:
+  upsert:
+    - id: 920002
+      name: "Gutrend Spiralstone"
+      toolTip: "<font color = '#2478FF'>[Dropped Material]</font> Taken from the Gutrend Kulkari, Gutrend Brigands and Gutrend Reapers of the Valley of Titans. Spent to evolve Nightshimmer gear into Bastion."
+    - id: 920257
+      name: "Lokian Fretblade"
+      toolTip: "<font color = '#2478FF'>[Dropped Material]</font> Taken from the Lokian Mystics, Battleragers and Reapmasters of the Valley of Titans. Spent to evolve gear into Bastion and into Flawless Bastion."
+    - id: 920313
+      name: "Ghilliedhu Scrollcuff"
+      toolTip: "<font color = '#2478FF'>[Dropped Material]</font> Taken from the Mossy Ghilliedhu of the Bestial Vale. Spent to evolve Nightshimmer gear into Bastion."
+    - id: 920314
+      name: "Red Fang Beltplate"
+      toolTip: "<font color = '#2478FF'>[Dropped Material]</font> Taken from the Red Fang Orcan of the Celestial Hills. Spent to evolve Nightshimmer gear into Bastion."
+    - id: 920297
+      name: "Bastion Heartstone"
+      toolTip: "<font color = '#2478FF'>[Processed Material]</font> Made by weaponsmiths from Basilisk Crestplate, Naga Bladegem, Justicar Pearlboss and Tuwangi Bog Ore. Spent to evolve a weapon into Bastion or Flawless Bastion."
+    - id: 920299
+      name: "Bastion Clasp"
+      toolTip: "<font color = '#2478FF'>[Processed Material]</font> Made by armorsmiths from Basilisk Crestplate, Kumas Horntip, Valley Bear Claw and Tuwangi Bog Ore. Spent to evolve armor into Bastion or Flawless Bastion."
+    - id: 920315
+      name: "Basilisk Crestplate"
+      toolTip: "<font color = '#2478FF'>[Dropped Material]</font> Taken from the Basilisks of the Bestial Vale. Weaponsmiths use it for a Bastion Heartstone, armorsmiths for a Bastion Clasp."
+    - id: 920316
+      name: "Naga Bladegem"
+      toolTip: "<font color = '#2478FF'>[Dropped Material]</font> Taken from the Naga Mercenaries of the Celestial Hills. Weaponsmiths set it into a Bastion Heartstone."
+    - id: 920317
+      name: "Kumas Horntip"
+      toolTip: "<font color = '#2478FF'>[Dropped Material]</font> Taken from the Indolent and Torpid Kumases of the Celestial Hills. Armorsmiths carve it into a Bastion Clasp."
+    - id: 920318
+      name: "Justicar Pearlboss"
+      toolTip: "<font color = '#2478FF'>[Dropped Material]</font> Taken from the Scion Justicars of Valselok Shrine. Weaponsmiths set it into a Bastion Heartstone."
+    - id: 920258
+      name: "Valley Bear Claw"
+      toolTip: "<font color = '#2478FF'>[Dropped Material]</font> Taken from the Scavenging and Ravenous Bears of the Valley of Titans. Armorsmiths carve it into a Bastion Clasp."
+    - id: 920319
+      name: "Tuwangi Bog Ore"
+      toolTip: "<font color = '#2478FF'>[Gathered Material]</font> Gathered from the Linmetal Ore of Tuwangi Mire. Weaponsmiths use it for a Bastion Heartstone, armorsmiths for a Bastion Clasp."
+    - { id: 920302, name: "Recipe: Bastion Heartstone", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 920303, name: "Recipe: Bastion Clasp", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921063, name: "Design: Blood & Gore", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921064, name: "Design: Bloodstrike", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921065, name: "Design: Cruelblade", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921066, name: "Design: Bloodshatter", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921067, name: "Design: Heartcoil", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921068, name: "Design: Airheart", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921069, name: "Design: Tuskrender", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921070, name: "Design: Bloodhorn", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921080, name: "Design: Hemoblaster", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921081, name: "Design: Hemobloom", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921082, name: "Design: Truncuspear", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921083, name: "Design: Bloody Knuckles", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921071, name: "Design: Brutal Breastplate", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921072, name: "Design: Tuskbreaker Gauntlets", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921073, name: "Design: Grisly Greaves", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921074, name: "Design: Sanguine Cuirass", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921075, name: "Design: Gloves of the Vulcan", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921076, name: "Design: Vulcanite Boots", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921077, name: "Design: Vulcanite Raiment", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921078, name: "Design: Bloodbound Sleeves", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921079, name: "Design: Cruelhide Shoes", toolTip: "Use this design to learn the corresponding crafting skill." }

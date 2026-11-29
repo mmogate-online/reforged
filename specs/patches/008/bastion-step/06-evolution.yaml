@@ -1,0 +1,67 @@
+# Nightshimmer to Bastion evolution: Nightshimmer +9 to +12 evolves into its Bastion piece for the
+# step's four field materials and the gear part of its slot, instead of runes. Weapon, body, hands
+# and feet ask 4 : 3 : 2 : 2 of every count. A stated materials list replaces the condition's own.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+imports:
+  - from: evolution-base
+    use:
+      definitions:
+        - _EvolutionPathBase
+        - EvolutionItem
+
+definitions:
+  BastionWeaponPath:
+    $extends: _EvolutionPathBase
+    materials:
+      - { id: 920002, amount: 16, type: item }   # Gutrend Spiralstone
+      - { id: 920257, amount: 12, type: item }   # Lokian Fretblade
+      - { id: 920297, amount: 4, type: item }   # Bastion Heartstone
+      - { id: 920313, amount: 8, type: item }   # Ghilliedhu Scrollcuff
+      - { id: 920314, amount: 8, type: item }   # Red Fang Beltplate
+
+  BastionBodyPath:
+    $extends: _EvolutionPathBase
+    materials:
+      - { id: 920002, amount: 12, type: item }   # Gutrend Spiralstone
+      - { id: 920257, amount: 9, type: item }   # Lokian Fretblade
+      - { id: 920299, amount: 3, type: item }   # Bastion Clasp
+      - { id: 920313, amount: 6, type: item }   # Ghilliedhu Scrollcuff
+      - { id: 920314, amount: 6, type: item }   # Red Fang Beltplate
+
+  BastionHandFeetPath:
+    $extends: _EvolutionPathBase
+    materials:
+      - { id: 920002, amount: 8, type: item }   # Gutrend Spiralstone
+      - { id: 920257, amount: 6, type: item }   # Lokian Fretblade
+      - { id: 920299, amount: 2, type: item }   # Bastion Clasp
+      - { id: 920313, amount: 4, type: item }   # Ghilliedhu Scrollcuff
+      - { id: 920314, amount: 4, type: item }   # Red Fang Beltplate
+
+evolutionPaths:
+  upsert:
+    - { $extends: EvolutionItem, $with: { SOURCE: 10121, TARGET: 12265, PATH_DEF: BastionWeaponPath } }   # Pathfinder Pair
+    - { $extends: EvolutionItem, $with: { SOURCE: 10122, TARGET: 12266, PATH_DEF: BastionWeaponPath } }   # Duty's Lance
+    - { $extends: EvolutionItem, $with: { SOURCE: 10123, TARGET: 12267, PATH_DEF: BastionWeaponPath } }   # Pathsweeper
+    - { $extends: EvolutionItem, $with: { SOURCE: 10124, TARGET: 12268, PATH_DEF: BastionWeaponPath } }   # Chopper
+    - { $extends: EvolutionItem, $with: { SOURCE: 10125, TARGET: 12269, PATH_DEF: BastionWeaponPath } }   # Harvest Focus
+    - { $extends: EvolutionItem, $with: { SOURCE: 10126, TARGET: 12270, PATH_DEF: BastionWeaponPath } }   # Arrowsvine
+    - { $extends: EvolutionItem, $with: { SOURCE: 10127, TARGET: 12271, PATH_DEF: BastionWeaponPath } }   # Staff of Redemption
+    - { $extends: EvolutionItem, $with: { SOURCE: 10128, TARGET: 12272, PATH_DEF: BastionWeaponPath } }   # Wand of the Frond
+    - { $extends: EvolutionItem, $with: { SOURCE: 55020, TARGET: 55288, PATH_DEF: BastionWeaponPath } }   # Nobleshot
+    - { $extends: EvolutionItem, $with: { SOURCE: 58186, TARGET: 58439, PATH_DEF: BastionWeaponPath } }   # Trailcover
+    - { $extends: EvolutionItem, $with: { SOURCE: 59068, TARGET: 59336, PATH_DEF: BastionWeaponPath } }   # Pathdancer
+    - { $extends: EvolutionItem, $with: { SOURCE: 82020, TARGET: 82288, PATH_DEF: BastionWeaponPath } }   # Warfists
+    - { $extends: EvolutionItem, $with: { SOURCE: 15136, TARGET: 17557, PATH_DEF: BastionBodyPath } }   # Nightshimmer Chestplate
+    - { $extends: EvolutionItem, $with: { SOURCE: 15139, TARGET: 17560, PATH_DEF: BastionBodyPath } }   # Moonrise Vest
+    - { $extends: EvolutionItem, $with: { SOURCE: 15142, TARGET: 17563, PATH_DEF: BastionBodyPath } }   # Nightswift Gown
+    - { $extends: EvolutionItem, $with: { SOURCE: 15137, TARGET: 17558, PATH_DEF: BastionHandFeetPath } }   # Duskweaver Gauntlets
+    - { $extends: EvolutionItem, $with: { SOURCE: 15140, TARGET: 17561, PATH_DEF: BastionHandFeetPath } }   # Nightfists
+    - { $extends: EvolutionItem, $with: { SOURCE: 15143, TARGET: 17564, PATH_DEF: BastionHandFeetPath } }   # Somnus Sleeves
+    - { $extends: EvolutionItem, $with: { SOURCE: 15138, TARGET: 17559, PATH_DEF: BastionHandFeetPath } }   # Hit Kickers
+    - { $extends: EvolutionItem, $with: { SOURCE: 15141, TARGET: 17562, PATH_DEF: BastionHandFeetPath } }   # Tenebral Boots
+    - { $extends: EvolutionItem, $with: { SOURCE: 15144, TARGET: 17565, PATH_DEF: BastionHandFeetPath } }   # Umbral Slippers

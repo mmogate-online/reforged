@@ -1,0 +1,22 @@
+# Tuwangi Bog Ore on the Linmetal Ore of Tuwangi Mire (gift table 104): every gather pays its
+# ordinary yield and, from a bag of its own, a fixed amount of bog ore. Inside one bag a gather pays
+# a single item chosen by weight, so the ore cannot join the node's existing bag without turning a
+# guaranteed yield into a chance. Gift table 104 is paid by no other territory.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+variables:
+  BOG_ORE: 920319                # Tuwangi Bog Ore
+
+collectionGifts:
+  update:
+    - giftNum: 104
+      changes:
+        dropBags:
+          - containing: $BOG_ORE
+            dropRate: 1
+            dropItems:
+              - { itemTemplateId: $BOG_ORE, dropRate: 1, minNum: 2, maxNum: 2 }

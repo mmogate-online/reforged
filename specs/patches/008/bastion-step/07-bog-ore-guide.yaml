@@ -1,0 +1,119 @@
+# Batooni's one-time quest Metal from the Mire (507) in Crescentia: it names what Bastion gear is
+# evolved and crafted from and where each piece of it is taken, then points at the Linmetal Ore of
+# Tuwangi Mire, the only ore that carries Tuwangi Bog Ore. The quest asks for one gather's worth and
+# pays it back, so it costs the player nothing but the walk. The ore nodes need level 20.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+variables:
+  BOG_ORE: 920319                # Tuwangi Bog Ore
+
+quests:
+  upsert:
+    - id: 507
+      header:
+        questNumber: 507
+        linkedQuest: 101
+        recommendedPartySize: 1
+        recommendedLevel: 20
+        questDialogue: 2
+        startTaskId: 1
+        summaryInfo: 100
+        questTitle: "@quest:507001"
+        designersNote: ""
+        startPopup: "@quest:507002"
+        endPopup: "@quest:507003"
+        questType: "General"
+        repeatType: "OneTime"
+        cancellable: "Allowed"
+        giverNpc:
+          huntingZone: 59
+          templateId: 1099       # Batooni, Crescentia
+      requirements:
+        minLevel: 20
+      tasks:
+        - taskId: 1
+          type: "CollectTask"
+          nextTaskId: 0
+          journalScript: 2
+          journalText: "@quest:507005"
+          journalText2: "@quest:507006"
+          hasReward: true
+          cinematicId: 0
+          timeLimitSetting: [0, 0]
+          body:
+            itemId: 104            # Linmetal Ore, Tuwangi Mire
+            deliveryItems:
+              - itemId: $BOG_ORE
+                quantity: 2
+            targetNpc:
+              huntingZone: 59
+              templateId: 1099
+            completionDialogue: 3
+            incompleteDialogue: 4
+            completionButtonText: "@quest:507004"
+
+questStrings:
+  upsert:
+    - { id: 507001, string: "Metal from the Mire" }
+    - { id: 507002, string: "Look for Linmetal Ore in Tuwangi Mire." }
+    - { id: 507003, string: "Keep the ore for your Bastion gear." }
+    - { id: 507004, string: '"Thank you, Batooni."' }
+    - { id: 507005, string: "Gather Tuwangi Bog Ore from {@Collection:104} in Tuwangi Mire." }
+    - { id: 507006, string: "Bring Tuwangi Bog Ore to Batooni in Crescentia." }
+
+questDialogs:
+  upsert:
+    - huntingZoneId: 5
+      id: 7
+      voiceTypeId: 0
+      texts:
+        - id: 1
+          pages: []
+        # Text 100 is the quest log summary panel.
+        - id: 100
+          npcZoneId: 59
+          prevId: 0
+          villagerId: 1099
+          pages:
+            - social: 0
+              content: "Batooni told you what turns Nightshimmer gear into Bastion gear and asked for a piece of Tuwangi Bog Ore, dug from the Linmetal Ore of Tuwangi Mire."
+        - id: 2
+          npcZoneId: 59
+          prevId: 0
+          villagerId: 1099
+          pages:
+            - social: 0
+              content: "Nightshimmer gear can become Bastion gear. Every slot needs Gutrend Spiralstone and Lokian Fretblade from Valley of Titans.<BR><BR>You also need Ghilliedhu Scrollcuff from Bestial Vale and Red Fang Beltplate from Celestial Hills. Every slot needs a part, too.<BR><BR>Weaponsmiths make Bastion Heartstone for weapons. Armorsmiths make Bastion Clasp for armor. Please listen about the materials for those parts."
+            - social: 0
+              content: "Both parts need Basilisk Crestplate from Bestial Vale and Tuwangi Bog Ore from Tuwangi Mire. Bastion Heartstone also needs Naga Bladegem from Celestial Hills and Justicar Pearlboss from Valselok Shrine.<BR><BR>Bastion Clasp also needs Kumas Horntip from Celestial Hills and Valley Bear Claw from Valley of Titans.<BR><BR>I fled the mire when the tuwangis changed. Linmetal Ore there holds Tuwangi Bog Ore. I can send you to the Marshlands; please gather Tuwangi Bog Ore and bring it to me."
+        - id: 3
+          npcZoneId: 59
+          prevId: 2
+          villagerId: 1099
+          pages:
+            - social: 0
+              content: "Yes, this is Tuwangi Bog Ore. Batooni gives it back to you.<BR><BR>Both Bastion Heartstone and Bastion Clasp need this ore. Take it to a weaponsmith or armorsmith."
+        - id: 4
+          npcZoneId: 59
+          villagerId: 1099
+          pages:
+            - social: 0
+              content: "Look for Linmetal Ore in Tuwangi Mire. Please bring the Tuwangi Bog Ore to me."
+
+questCompensations:
+  upsert:
+    - questId: 507
+      huntingZoneId: 5
+      compensations:
+        - compensationId: 1
+          type: "normal"
+          exp: 0
+          gold: 0
+          itemBag: "allpay"
+          items:
+            - templateId: $BOG_ORE
+              quantity: 2
