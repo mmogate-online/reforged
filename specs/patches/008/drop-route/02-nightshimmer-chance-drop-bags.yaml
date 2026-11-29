@@ -1,0 +1,57 @@
+# Nightshimmer drop route. Each chance source of the set's zones gains one bag per gear slot, rolled
+# once per kill at the slot's own chance. Each rare boss gains bags of its whole pool,
+# each rolled once per kill at its own chance. The rows
+# already repeat bag ids, so each new bag carries a name of its own for the next spec to select
+# it by. A mob that has no loot row at all gets its whole row here, bags filled in place, since
+# an update matches nothing.
+# Generated, do not hand-edit.
+# provenance: policy
+spec:
+  version: "1.0"
+  schema: v92
+
+eCompensations:
+  update:
+    - huntingZoneId: 3
+      npcTemplateId: 14
+      changes:
+        addItemBags:
+          - { id: 115, bagName: "nightshimmer-drop-weapon", probability: 0.00667762 }
+          - { id: 116, bagName: "nightshimmer-drop-body", probability: 0.00222587 }
+          - { id: 117, bagName: "nightshimmer-drop-hand", probability: 0.00333881 }
+          - { id: 118, bagName: "nightshimmer-drop-feet", probability: 0.00333881 }
+    - huntingZoneId: 3
+      npcTemplateId: 15
+      changes:
+        addItemBags:
+          - { id: 115, bagName: "nightshimmer-drop-weapon", probability: 0.00667762 }
+          - { id: 116, bagName: "nightshimmer-drop-body", probability: 0.00222587 }
+          - { id: 117, bagName: "nightshimmer-drop-hand", probability: 0.00333881 }
+          - { id: 118, bagName: "nightshimmer-drop-feet", probability: 0.00333881 }
+    - huntingZoneId: 3
+      npcTemplateId: 300141
+      changes:
+        addItemBags:
+          - { id: 115, bagName: "nightshimmer-drop-weapon", probability: 0.00667762 }
+          - { id: 116, bagName: "nightshimmer-drop-body", probability: 0.00222587 }
+          - { id: 117, bagName: "nightshimmer-drop-hand", probability: 0.00333881 }
+          - { id: 118, bagName: "nightshimmer-drop-feet", probability: 0.00333881 }
+    - huntingZoneId: 6
+      npcTemplateId: 3011
+      changes:
+        addItemBags:
+          - { id: 115, bagName: "nightshimmer-drop-weapon", probability: 0.01163804 }
+          - { id: 116, bagName: "nightshimmer-drop-body", probability: 0.00387935 }
+          - { id: 117, bagName: "nightshimmer-drop-hand", probability: 0.00581902 }
+          - { id: 118, bagName: "nightshimmer-drop-feet", probability: 0.00581902 }
+    - huntingZoneId: 3
+      npcTemplateId: 21
+      changes:
+        addItemBags:
+          - { id: 115, bagName: "nightshimmer-armor-1", probability: 1.0 }
+          - { id: 116, bagName: "nightshimmer-armor-2", probability: 0.22222222 }
+    - huntingZoneId: 6
+      npcTemplateId: 5002
+      changes:
+        addItemBags:
+          - { id: 115, bagName: "nightshimmer-weapon-1", probability: 0.91666667 }
