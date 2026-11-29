@@ -1,0 +1,81 @@
+# Unlocked to Flawless Bastion items: the Bonestring, the hard dungeon's two materials, and one design
+# per Flawless piece. The designs drop and no store sells them, so none is gated by a store grade.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+imports:
+  - from: lane-step-items
+    use:
+      definitions:
+        - LaneMaterial
+        - LaneHideMaterial
+        - LaneMetalMaterial
+        - LaneDesign
+
+definitions:
+  _DroppedDesign:
+    $extends: LaneDesign
+    isReputation: false
+
+items:
+  upsert:
+    - { $extends: LaneHideMaterial, id: 920006, name: evo_gutrend_seer_bonestring, icon: Icon_Items.evo_va_gutrend_seer_bonestring_Tex }
+    - { $extends: LaneMetalMaterial, id: 920309, name: evo_akaad_armory_ingot, icon: Icon_Items.evo_va_akaad_armory_ingot_Tex }
+    - { $extends: LaneMetalMaterial, id: 920271, name: evo_vulcan_bloodshackle, icon: Icon_Items.evo_va_vulcan_bloodshackle_Tex, tradable: false, guildWarehouseStorable: false }
+    - { $extends: _DroppedDesign, id: 921105, name: evo_design_flawless_blood_gore, icon: Icon_Items.recipeweapon_dual_Tex }
+    - { $extends: _DroppedDesign, id: 921106, name: evo_design_flawless_bloodstrike, icon: Icon_Items.recipeweapon_lance_Tex }
+    - { $extends: _DroppedDesign, id: 921107, name: evo_design_flawless_cruelblade, icon: Icon_Items.recipeweapon_twohand_Tex }
+    - { $extends: _DroppedDesign, id: 921108, name: evo_design_flawless_bloodshatter, icon: Icon_Items.recipeweapon_axe_Tex }
+    - { $extends: _DroppedDesign, id: 921109, name: evo_design_flawless_heartcoil, icon: Icon_Items.recipeweapon_circle_Tex }
+    - { $extends: _DroppedDesign, id: 921110, name: evo_design_flawless_airheart, icon: Icon_Items.recipeweapon_bow_Tex }
+    - { $extends: _DroppedDesign, id: 921111, name: evo_design_flawless_tuskrender, icon: Icon_Items.recipeweapon_staff_Tex }
+    - { $extends: _DroppedDesign, id: 921112, name: evo_design_flawless_bloodhorn, icon: Icon_Items.recipeweapon_rod_Tex }
+    - { $extends: _DroppedDesign, id: 921116, name: evo_design_flawless_hemoblaster, icon: Icon_Items.recipeweapon_blaster_Tex }
+    - { $extends: _DroppedDesign, id: 921117, name: evo_design_flawless_hemobloom, icon: Icon_Items.recipeweapon_shuriken_Tex }
+    - { $extends: _DroppedDesign, id: 921118, name: evo_design_flawless_truncuspear, icon: Icon_Items.recipeweapon_glaiver_Tex }
+    - { $extends: _DroppedDesign, id: 921119, name: evo_design_flawless_bloody_knuckles, icon: Icon_Items.recipeweapon_gauntlet_Tex }
+    - { $extends: _DroppedDesign, id: 921113, name: evo_design_flawless_grisly_greaves, icon: Icon_Items.recipearmor_feetmail_Tex }
+    - { $extends: _DroppedDesign, id: 921114, name: evo_design_flawless_vulcanite_boots, icon: Icon_Items.recipearmor_feetleather_Tex }
+    - { $extends: _DroppedDesign, id: 921115, name: evo_design_flawless_cruelhide_shoes, icon: Icon_Items.recipearmor_feetrobe_Tex }
+    - { $extends: _DroppedDesign, id: 921120, name: evo_design_flawless_brutal_breastplate, icon: Icon_Items.recipearmor_bodymail_Tex }
+    - { $extends: _DroppedDesign, id: 921121, name: evo_design_flawless_tuskbreaker_gauntlets, icon: Icon_Items.recipearmor_handmail_Tex }
+    - { $extends: _DroppedDesign, id: 921122, name: evo_design_flawless_sanguine_cuirass, icon: Icon_Items.recipearmor_bodyleather_Tex }
+    - { $extends: _DroppedDesign, id: 921123, name: evo_design_flawless_gloves_of_the_vulcan, icon: Icon_Items.recipearmor_handleather_Tex }
+    - { $extends: _DroppedDesign, id: 921124, name: evo_design_flawless_vulcanite_raiment, icon: Icon_Items.recipearmor_bodyrobe_Tex }
+    - { $extends: _DroppedDesign, id: 921125, name: evo_design_flawless_bloodbound_sleeves, icon: Icon_Items.recipearmor_handrobe_Tex }
+
+itemStrings:
+  upsert:
+    - id: 920006
+      name: "Gutrend Seer Bonestring"
+      toolTip: "<font color = '#2478FF'>[Dropped Material]</font> Taken from the Gutrend Seers of the Valley of Titans. Spent to evolve Unlocked Bastion gear into Flawless Bastion."
+    - id: 920309
+      name: "Akaad Armory Ingot"
+      toolTip: "<font color = '#2478FF'>[Dropped Material]</font> Taken from every boss of Bastion of Lok (Hard). Spent to evolve Unlocked Bastion gear into Flawless Bastion."
+    - id: 920271
+      name: "Vulcan Bloodshackle"
+      toolTip: "<font color = '#2478FF'>[Dropped Material]</font> Taken from the Bloodbound Vulcan, the last boss of Bastion of Lok (Hard). Spent to evolve an Unlocked Bastion weapon into Flawless Bastion."
+    - { id: 921105, name: "Design: Flawless Blood & Gore", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921106, name: "Design: Flawless Bloodstrike", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921107, name: "Design: Flawless Cruelblade", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921108, name: "Design: Flawless Bloodshatter", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921109, name: "Design: Flawless Heartcoil", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921110, name: "Design: Flawless Airheart", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921111, name: "Design: Flawless Tuskrender", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921112, name: "Design: Flawless Bloodhorn", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921116, name: "Design: Flawless Hemoblaster", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921117, name: "Design: Flawless Hemobloom", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921118, name: "Design: Flawless Truncuspear", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921119, name: "Design: Flawless Bloody Knuckles", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921113, name: "Design: Flawless Grisly Greaves", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921114, name: "Design: Flawless Vulcanite Boots", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921115, name: "Design: Flawless Cruelhide Shoes", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921120, name: "Design: Flawless Brutal Breastplate", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921121, name: "Design: Flawless Tuskbreaker Gauntlets", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921122, name: "Design: Flawless Sanguine Cuirass", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921123, name: "Design: Flawless Gloves of the Vulcan", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921124, name: "Design: Flawless Vulcanite Raiment", toolTip: "Use this design to learn the corresponding crafting skill." }
+    - { id: 921125, name: "Design: Flawless Bloodbound Sleeves", toolTip: "Use this design to learn the corresponding crafting skill." }

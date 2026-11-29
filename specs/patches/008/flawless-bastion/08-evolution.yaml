@@ -1,0 +1,170 @@
+# Unlocked to Flawless Bastion evolution: +9 to +12 carries the same enchant, for Lokian Fretblades,
+# Bonestrings, Ingots, the Bastion part of the slot and, on a weapon, one Bloodshackle, instead of
+# runes. The shared path set carries a lower enchant, so every path is written out.
+# A stated materials list replaces the condition's own.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+imports:
+  - from: evolution-base
+    use:
+      definitions:
+        - _EvolutionPathBase
+
+definitions:
+  FlawlessWeaponPath:
+    $extends: _EvolutionPathBase
+    materials:
+      - { id: 920006, amount: 12, type: item }   # Gutrend Seer Bonestring
+      - { id: 920257, amount: 12, type: item }   # Lokian Fretblade
+      - { id: 920271, amount: 1, type: item }   # Vulcan Bloodshackle
+      - { id: 920297, amount: 4, type: item }   # Bastion Heartstone
+      - { id: 920309, amount: 12, type: item }   # Akaad Armory Ingot
+
+  FlawlessBodyPath:
+    $extends: _EvolutionPathBase
+    materials:
+      - { id: 920006, amount: 9, type: item }   # Gutrend Seer Bonestring
+      - { id: 920257, amount: 9, type: item }   # Lokian Fretblade
+      - { id: 920299, amount: 3, type: item }   # Bastion Clasp
+      - { id: 920309, amount: 9, type: item }   # Akaad Armory Ingot
+
+  FlawlessHandFeetPath:
+    $extends: _EvolutionPathBase
+    materials:
+      - { id: 920006, amount: 6, type: item }   # Gutrend Seer Bonestring
+      - { id: 920257, amount: 6, type: item }   # Lokian Fretblade
+      - { id: 920299, amount: 2, type: item }   # Bastion Clasp
+      - { id: 920309, amount: 6, type: item }   # Akaad Armory Ingot
+
+evolutionPaths:
+  upsert:
+    - targetTemplateId: 280000   # Unlocked Blood & Gore
+      paths:
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 9, resultTemplateId: 13549, resultEnchantStep: 9 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 10, resultTemplateId: 13549, resultEnchantStep: 10 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 11, resultTemplateId: 13549, resultEnchantStep: 11 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 12, resultTemplateId: 13549, resultEnchantStep: 12 }
+    - targetTemplateId: 280001   # Unlocked Bloodstrike
+      paths:
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 9, resultTemplateId: 13550, resultEnchantStep: 9 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 10, resultTemplateId: 13550, resultEnchantStep: 10 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 11, resultTemplateId: 13550, resultEnchantStep: 11 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 12, resultTemplateId: 13550, resultEnchantStep: 12 }
+    - targetTemplateId: 280002   # Unlocked Cruelblade
+      paths:
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 9, resultTemplateId: 13551, resultEnchantStep: 9 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 10, resultTemplateId: 13551, resultEnchantStep: 10 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 11, resultTemplateId: 13551, resultEnchantStep: 11 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 12, resultTemplateId: 13551, resultEnchantStep: 12 }
+    - targetTemplateId: 280003   # Unlocked Bloodshatter
+      paths:
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 9, resultTemplateId: 13552, resultEnchantStep: 9 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 10, resultTemplateId: 13552, resultEnchantStep: 10 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 11, resultTemplateId: 13552, resultEnchantStep: 11 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 12, resultTemplateId: 13552, resultEnchantStep: 12 }
+    - targetTemplateId: 280004   # Unlocked Heartcoil
+      paths:
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 9, resultTemplateId: 13553, resultEnchantStep: 9 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 10, resultTemplateId: 13553, resultEnchantStep: 10 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 11, resultTemplateId: 13553, resultEnchantStep: 11 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 12, resultTemplateId: 13553, resultEnchantStep: 12 }
+    - targetTemplateId: 280005   # Unlocked Airheart
+      paths:
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 9, resultTemplateId: 13554, resultEnchantStep: 9 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 10, resultTemplateId: 13554, resultEnchantStep: 10 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 11, resultTemplateId: 13554, resultEnchantStep: 11 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 12, resultTemplateId: 13554, resultEnchantStep: 12 }
+    - targetTemplateId: 280006   # Unlocked Tuskrender
+      paths:
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 9, resultTemplateId: 13555, resultEnchantStep: 9 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 10, resultTemplateId: 13555, resultEnchantStep: 10 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 11, resultTemplateId: 13555, resultEnchantStep: 11 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 12, resultTemplateId: 13555, resultEnchantStep: 12 }
+    - targetTemplateId: 280007   # Unlocked Bloodhorn
+      paths:
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 9, resultTemplateId: 13556, resultEnchantStep: 9 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 10, resultTemplateId: 13556, resultEnchantStep: 10 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 11, resultTemplateId: 13556, resultEnchantStep: 11 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 12, resultTemplateId: 13556, resultEnchantStep: 12 }
+    - targetTemplateId: 280051   # Unlocked Hemoblaster
+      paths:
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 9, resultTemplateId: 55415, resultEnchantStep: 9 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 10, resultTemplateId: 55415, resultEnchantStep: 10 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 11, resultTemplateId: 55415, resultEnchantStep: 11 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 12, resultTemplateId: 55415, resultEnchantStep: 12 }
+    - targetTemplateId: 280054   # Unlocked Hemobloom
+      paths:
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 9, resultTemplateId: 58473, resultEnchantStep: 9 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 10, resultTemplateId: 58473, resultEnchantStep: 10 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 11, resultTemplateId: 58473, resultEnchantStep: 11 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 12, resultTemplateId: 58473, resultEnchantStep: 12 }
+    - targetTemplateId: 280057   # Unlocked Truncuspear
+      paths:
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 9, resultTemplateId: 59463, resultEnchantStep: 9 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 10, resultTemplateId: 59463, resultEnchantStep: 10 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 11, resultTemplateId: 59463, resultEnchantStep: 11 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 12, resultTemplateId: 59463, resultEnchantStep: 12 }
+    - targetTemplateId: 280060   # Unlocked Bloody Knuckles
+      paths:
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 9, resultTemplateId: 82414, resultEnchantStep: 9 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 10, resultTemplateId: 82414, resultEnchantStep: 10 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 11, resultTemplateId: 82414, resultEnchantStep: 11 }
+        - { $extends: FlawlessWeaponPath, targetEnchantStep: 12, resultTemplateId: 82414, resultEnchantStep: 12 }
+    - targetTemplateId: 923000   # Unlocked Brutal Breastplate
+      paths:
+        - { $extends: FlawlessBodyPath, targetEnchantStep: 9, resultTemplateId: 923001, resultEnchantStep: 9 }
+        - { $extends: FlawlessBodyPath, targetEnchantStep: 10, resultTemplateId: 923001, resultEnchantStep: 10 }
+        - { $extends: FlawlessBodyPath, targetEnchantStep: 11, resultTemplateId: 923001, resultEnchantStep: 11 }
+        - { $extends: FlawlessBodyPath, targetEnchantStep: 12, resultTemplateId: 923001, resultEnchantStep: 12 }
+    - targetTemplateId: 923004   # Unlocked Sanguine Cuirass
+      paths:
+        - { $extends: FlawlessBodyPath, targetEnchantStep: 9, resultTemplateId: 923005, resultEnchantStep: 9 }
+        - { $extends: FlawlessBodyPath, targetEnchantStep: 10, resultTemplateId: 923005, resultEnchantStep: 10 }
+        - { $extends: FlawlessBodyPath, targetEnchantStep: 11, resultTemplateId: 923005, resultEnchantStep: 11 }
+        - { $extends: FlawlessBodyPath, targetEnchantStep: 12, resultTemplateId: 923005, resultEnchantStep: 12 }
+    - targetTemplateId: 923008   # Unlocked Vulcanite Raiment
+      paths:
+        - { $extends: FlawlessBodyPath, targetEnchantStep: 9, resultTemplateId: 923009, resultEnchantStep: 9 }
+        - { $extends: FlawlessBodyPath, targetEnchantStep: 10, resultTemplateId: 923009, resultEnchantStep: 10 }
+        - { $extends: FlawlessBodyPath, targetEnchantStep: 11, resultTemplateId: 923009, resultEnchantStep: 11 }
+        - { $extends: FlawlessBodyPath, targetEnchantStep: 12, resultTemplateId: 923009, resultEnchantStep: 12 }
+    - targetTemplateId: 923002   # Unlocked Tuskbreaker Gauntlets
+      paths:
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 9, resultTemplateId: 923003, resultEnchantStep: 9 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 10, resultTemplateId: 923003, resultEnchantStep: 10 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 11, resultTemplateId: 923003, resultEnchantStep: 11 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 12, resultTemplateId: 923003, resultEnchantStep: 12 }
+    - targetTemplateId: 923006   # Unlocked Gloves of the Vulcan
+      paths:
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 9, resultTemplateId: 923007, resultEnchantStep: 9 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 10, resultTemplateId: 923007, resultEnchantStep: 10 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 11, resultTemplateId: 923007, resultEnchantStep: 11 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 12, resultTemplateId: 923007, resultEnchantStep: 12 }
+    - targetTemplateId: 923010   # Unlocked Bloodbound Sleeves
+      paths:
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 9, resultTemplateId: 923011, resultEnchantStep: 9 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 10, resultTemplateId: 923011, resultEnchantStep: 10 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 11, resultTemplateId: 923011, resultEnchantStep: 11 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 12, resultTemplateId: 923011, resultEnchantStep: 12 }
+    - targetTemplateId: 280016   # Unlocked Grisly Greaves
+      paths:
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 9, resultTemplateId: 13557, resultEnchantStep: 9 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 10, resultTemplateId: 13557, resultEnchantStep: 10 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 11, resultTemplateId: 13557, resultEnchantStep: 11 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 12, resultTemplateId: 13557, resultEnchantStep: 12 }
+    - targetTemplateId: 280017   # Unlocked Vulcanite Boots
+      paths:
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 9, resultTemplateId: 13558, resultEnchantStep: 9 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 10, resultTemplateId: 13558, resultEnchantStep: 10 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 11, resultTemplateId: 13558, resultEnchantStep: 11 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 12, resultTemplateId: 13558, resultEnchantStep: 12 }
+    - targetTemplateId: 280018   # Unlocked Cruelhide Shoes
+      paths:
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 9, resultTemplateId: 13559, resultEnchantStep: 9 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 10, resultTemplateId: 13559, resultEnchantStep: 10 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 11, resultTemplateId: 13559, resultEnchantStep: 11 }
+        - { $extends: FlawlessHandFeetPath, targetEnchantStep: 12, resultTemplateId: 13559, resultEnchantStep: 12 }

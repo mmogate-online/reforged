@@ -1,0 +1,72 @@
+# Flawless Bastion drops: the Bonestring bags of the Gutrend Seer, the Ingot bags of every boss of the
+# hard dungeon, the Vulcan's one Bloodshackle, and the bag that holds every Flawless design equally,
+# rare on the big monsters and less rare on the world bosses. The hard dungeon's bags are guaranteed
+# and locked; a world boss pays each party its own loot, so nothing on one is locked.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+eCompensations:
+  update:
+    - huntingZoneId: 6
+      npcTemplateId: 2081
+      changes:
+        addItemBags:
+          - { id: 120, bagName: "Gutrend Seer Bonestring-1", probability: 1.0 }
+          - { id: 121, bagName: "Gutrend Seer Bonestring-2", probability: 0.5 }
+          - { id: 122, bagName: "Gutrend Seer Bonestring-3", probability: 0.5 }
+    - huntingZoneId: 487
+      npcTemplateId: [101, 1006]
+      changes:
+        addItemBags:
+          - { id: 120, bagName: "Akaad Armory Ingot-1", probability: 1.0, lockProbAndAmount: true }
+          - { id: 121, bagName: "Akaad Armory Ingot-2", probability: 1.0, lockProbAndAmount: true }
+          - { id: 122, bagName: "Akaad Armory Ingot-3", probability: 1.0, lockProbAndAmount: true }
+          - { id: 123, bagName: "Akaad Armory Ingot-4", probability: 1.0, lockProbAndAmount: true }
+          - { id: 124, bagName: "Akaad Armory Ingot-5", probability: 1.0, lockProbAndAmount: true }
+    - huntingZoneId: 487
+      npcTemplateId: 1005
+      changes:
+        addItemBags:
+          - { id: 120, bagName: "Akaad Armory Ingot-1", probability: 1.0, lockProbAndAmount: true }
+          - { id: 121, bagName: "Akaad Armory Ingot-2", probability: 1.0, lockProbAndAmount: true }
+          - { id: 122, bagName: "Akaad Armory Ingot-3", probability: 1.0, lockProbAndAmount: true }
+          - { id: 123, bagName: "Akaad Armory Ingot-4", probability: 1.0, lockProbAndAmount: true }
+          - { id: 124, bagName: "Akaad Armory Ingot-5", probability: 1.0, lockProbAndAmount: true }
+    - huntingZoneId: 487
+      npcTemplateId: 3006
+      changes:
+        addItemBags:
+          - { id: 120, bagName: "Akaad Armory Ingot-1", probability: 1.0, lockProbAndAmount: true }
+          - { id: 121, bagName: "Akaad Armory Ingot-2", probability: 1.0, lockProbAndAmount: true }
+          - { id: 122, bagName: "Akaad Armory Ingot-3", probability: 1.0, lockProbAndAmount: true }
+          - { id: 123, bagName: "Akaad Armory Ingot-4", probability: 1.0, lockProbAndAmount: true }
+          - { id: 124, bagName: "Akaad Armory Ingot-5", probability: 1.0, lockProbAndAmount: true }
+          - { id: 125, bagName: "Vulcan Bloodshackle-1", probability: 1.0, lockProbAndAmount: true }
+    - huntingZoneId: 3
+      npcTemplateId: 300811
+      changes:
+        addItemBags:
+          - { id: 130, bagName: "Flawless Bastion Designs", probability: 0.01 }
+    - huntingZoneId: 7
+      npcTemplateId: [1, 3, 4]
+      changes:
+        addItemBags:
+          - { id: 130, bagName: "Flawless Bastion Designs", probability: 0.01 }
+    - huntingZoneId: 3
+      npcTemplateId: 22
+      changes:
+        addItemBags:
+          - { id: 130, bagName: "Flawless Bastion Designs", probability: 0.1 }
+    - huntingZoneId: 6
+      npcTemplateId: 5003
+      changes:
+        addItemBags:
+          - { id: 130, bagName: "Flawless Bastion Designs", probability: 0.1 }
+    - huntingZoneId: 7
+      npcTemplateId: 101
+      changes:
+        addItemBags:
+          - { id: 130, bagName: "Flawless Bastion Designs", probability: 0.1 }
