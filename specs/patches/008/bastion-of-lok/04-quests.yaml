@@ -1,6 +1,7 @@
 # Bastion of Lok: the story, zone and repeatable quests are done in the normal mode, so every giver,
-# visit and hunt target they name moves from zone 487 to zone 887, and so does each speaker of their
-# dialogs. The quests' own identity stays 487. A targets list is replaced whole.
+# visit and hunt target they name moves from zone 487 to zone 887, and so does each speaker and
+# creature link of their dialogs. The journal lines carry the modes' names; the dailies are hard.
+# The quests' own identity stays 487. A targets list is replaced whole.
 # provenance: policy
 
 spec:
@@ -212,7 +213,45 @@ questDialogs:
       id: 1
       texts:
         update:
-          - { id: 5, npcZoneId: 887 }
+          - id: 2
+            pages:
+              - social: 4
+                content: "Our scouts gave up their lives for this information.<BR><BR>The report revealed the location of the <FONT COLOR='#0080FF'><A href=\"markmap:loc=7001#119975,25514,2814&type=1&name=Bastion Entrance\">bastion entrance</A></FONT> and gave us the name of their commander: {@LinkCreature:887#101}.<BR><BR>Get your final briefing from {@LinkCreature:203#1006} in {@Rgn:3005}, and then get in there."
+          - id: 3
+            pages:
+              - social: 4
+                content: "Centurion {@LinkCreature:203#1007} sent you? Good.<BR><BR>One of our scouts, {@LinkCreature:203#1033}, is in place outside the bastion. He'll point out the entrance. Once you're inside, find {@LinkCreature:887#1111}.<BR><BR>Let's take the fight to the Scions!"
+          - id: 5
+            npcZoneId: 887
+            pages:
+              - social: 4
+                content: "The Scions are amassing weapons and power. I don't know the whole plan, but Murdranak thinks he's going to govern Arcadia in the name of someone else.<BR><BR>How did things get so bad?<NEXTPAGEBUTTON>\"Why do they amass this power?\"</NEXTPAGEBUTTON>"
+              - social: 0
+                content: "I've heard too many stories to say for certain, but the most credible ones talk about a ritual, an apotheosis.<BR><BR>Beware, <PCNAME>. {@LinkCreature:887#101#Murdranak} commands a {@LinkCreature:887#3006#bloodbound vulcan}.<BR><BR>You'll need to kill the golem {@LinkCreature:887#1006#Soulcrusher} blocking the way first."
+    - huntingZoneId: 487
+      id: 2
+      texts:
+        update:
+          - id: 2
+            pages:
+              - social: 4
+                content: "It isn't enough to cut off the head to this insidious threat. We must remove their means to threaten us in the future.<BR><BR>Use this explosive to destroy any {@LinkCreature:887#102#weapon chests} in the bastion."
+    - huntingZoneId: 487
+      id: 91
+      texts:
+        update:
+          - id: 2
+            pages:
+              - social: 5
+                content: "We're still mopping up Scions down in the bastion and could use some help, <PCNAME>.<BR><BR>Head into the bastion and kill {@LinkCreature:887#1001#devan assassins}, {@LinkCreature:887#1002#shamans}, {@LinkCreature:887#1003#butchers}, and {@LinkCreature:887#1004#bodyguards}.<BR><BR>Report back to me when you're done."
+    - huntingZoneId: 487
+      id: 92
+      texts:
+        update:
+          - id: 2
+            pages:
+              - social: 5
+                content: "Some of the Scion heavy hitters still lurk in the bastion. Until we've secured those tunnels, Oblivion Woods isn't safe.<BR><BR>Take out {@LinkCreature:887#2002#bastion mystics}, {@LinkCreature:887#2003#sorcerers}, {@LinkCreature:887#2004#reapers}, {@LinkCreature:887#3001#lancers}, and {@LinkCreature:887#3002#slayers}.<BR><BR>Report back to me when you've sent 'em all back to the Dream."
     - huntingZoneId: 487
       id: 27
       texts:
@@ -226,3 +265,13 @@ questDialogs:
         update:
           - { id: 100, npcZoneId: 887 }
           - { id: 2, npcZoneId: 887 }
+
+questStrings:
+  upsert:
+    - { id: 48701015, string: "Defeat Tetra Aniask (Bastion of Lok)" }
+    - { id: 48701017, string: "Defeat Soulcrusher (Bastion of Lok)." }
+    - { id: 48701020, string: "Eliminate Demonbinder Murdranak (Bastion of Lok)" }
+    - { id: 800001001, string: "Complete the Bastion of Lok (Hard)!" }
+    - { id: 800001002, string: "[Bastion of Lok (Hard)] Defeat Murdranak!" }
+    - { id: 810001001, string: "Complete the Bastion of Lok (Hard)" }
+    - { id: 810001002, string: "[Bastion of Lok (Hard)] Eliminate Murdranak!" }
