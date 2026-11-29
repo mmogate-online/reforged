@@ -1,0 +1,664 @@
+# Bastion of Lok, normal mode: the quest objects the story and zone quests ask for. The hard mode
+# places them and the normal mode had only their templates, so each spawn, talk condition and line
+# is the hard mode's own, moved to zone 887.
+#
+# A weapon crate takes damage only from the skill its template names, and that skill hits only the
+# hard mode's crate, so the normal mode's crate drops the restriction and any attack breaks it.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+imports:
+  - from: reforged-villagers
+    use:
+      definitions:
+        - VillagerSpawn
+        - VillagerTerritory
+
+npcs:
+  update:
+    - huntingZoneId: 887
+      id: 102
+      changes:
+        onlyBeShotByThisSkill:
+          skills: []
+
+territories:
+  upsert:
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700210
+      $extends: VillagerTerritory
+      desc: "Grapine"
+      addMaxZ: 50
+      subtractMinZ: 100
+      fences:
+        - [76245.7266, 390.004, 304.054]
+        - [76489.4844, 480.1621, 347.8717]
+        - [76452.25, 968.8636, 304.0755]
+        - [76248.0781, 901.6765, 306.2119]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700211
+      $extends: VillagerTerritory
+      desc: "Encrypted Book"
+      addMaxZ: 100
+      subtractMinZ: 100
+      fences:
+        - [63788.8867, 7502.5801, -41.2155]
+        - [63888.9805, 7412.8286, -1.9665]
+        - [64168.8086, 7551.0308, -16.64]
+        - [63893.3164, 7582.52, -41.7263]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700212
+      $extends: VillagerTerritory
+      desc: "Old Bookcase"
+      addMaxZ: 100
+      subtractMinZ: 100
+      fences:
+        - [68156.8438, 8495.3682, -39.6882]
+        - [67977.75, 8684.1934, -39.6879]
+        - [67839.9766, 8557.5586, -39.6636]
+        - [68014.3906, 8363.6738, -39.6636]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700213
+      $extends: VillagerTerritory
+      desc: "Strange Rock"
+      addMaxZ: 100
+      subtractMinZ: 100
+      fences:
+        - [65058.3086, 10728.708, -40.4767]
+        - [64942.4883, 10573.3291, -40.4711]
+        - [65114.7852, 10394.6045, -40.4495]
+        - [65208.6523, 10536.6748, -40.4579]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700214
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [74461.75, 857.3227, -171.0227]
+        - [74564.4219, 875.1111, -170.9837]
+        - [74548.2031, 993.6422, -170.9938]
+        - [74429.9766, 997.4557, -171.0338]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700215
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [74723.4844, 724.3657, -171.0181]
+        - [74730.1406, 783.7862, -170.9959]
+        - [74616.9297, 828.7313, -170.9997]
+        - [74577.9531, 735.2637, -171.0335]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700216
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [72832.4844, 1614.5372, -173.68]
+        - [72897.6719, 1743.9309, -173.6267]
+        - [72810.8359, 1825.6416, -173.6252]
+        - [72697.3828, 1732.7722, -173.6787]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700217
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [73278.2422, 2817.7227, -173.631]
+        - [73257.1797, 2714.6558, -173.597]
+        - [73386.25, 2617.4521, -173.6084]
+        - [73476.5313, 2702.5198, -173.6454]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700218
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [72403.9375, 2013.8595, -172.5651]
+        - [72480.8594, 2052.1917, -173.6151]
+        - [72457.75, 2228.3987, -173.6573]
+        - [72386.5547, 2264.0208, -171.4901]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700219
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [72358.5938, 4995.3066, -171.6234]
+        - [72461.625, 4953.9824, -173.5723]
+        - [72580.2813, 5112.4536, -173.5863]
+        - [72476.7266, 5194.1196, -173.5957]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700220
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [73600.6328, 4863.9551, -173.6598]
+        - [73490.4375, 4919.7061, -173.6301]
+        - [73430.4922, 4878.9111, -173.6209]
+        - [73437.2109, 4770.7993, -173.6409]
+        - [73547.0625, 4713.2251, -173.6673]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700221
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [73219.2188, 5654.5947, -173.6687]
+        - [73158.6328, 5446.8735, -173.6293]
+        - [73333.75, 5316.0884, -173.6286]
+        - [73453.0156, 5493.7363, -173.6677]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700222
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [74571.1797, 5932.9043, 68.9216]
+        - [74595.7188, 5798.145, 68.9673]
+        - [74718.9688, 5810.4727, 68.9617]
+        - [74718.1484, 6004.5439, 68.9074]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700223
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [73210.2656, 8127.3398, -170.8762]
+        - [73074.2734, 8088.1216, -170.841]
+        - [73075.9531, 7938.8589, -170.8416]
+        - [73218.75, 7923.3491, -170.8769]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700224
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [70574.7578, 6180.4673, -173.6364]
+        - [70447.1641, 6215.6226, -173.5987]
+        - [70368.9219, 6068.7856, -173.6036]
+        - [70470.1719, 6018.3208, -173.6333]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700225
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [71114.7734, 11657.5781, -44.5869]
+        - [71218.9297, 11666.1211, -44.567]
+        - [71207.0078, 11874.084, -44.5708]
+        - [71091.1953, 11873.127, -44.5921]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700226
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [70897.3125, 13209.9346, 198.0076]
+        - [70907.1094, 13281.4541, 198.0351]
+        - [70788.375, 13285.6006, 198.0135]
+        - [70778.4688, 13195.249, 197.9863]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700227
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [66116.9844, 13687.5371, 197.9878]
+        - [66142.875, 13597.9053, 198.0222]
+        - [66295.0078, 13626.1836, 197.996]
+        - [66284.7031, 13728.0234, 197.968]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700228
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [62754.8047, 11877.751, -39.6545]
+        - [62900.125, 11759.666, -39.6161]
+        - [63035.4375, 11962.2813, -39.6298]
+        - [62886.3438, 12060.6162, -39.6597]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700229
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [63998.4219, 10389.7227, -37.011]
+        - [63965.0469, 10296.0703, -36.969]
+        - [64118.7617, 10183.6719, -36.9737]
+        - [64183.3633, 10231.0234, -37.0068]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700230
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [63293.8086, 7723.3179, -39.6458]
+        - [63383.7461, 7812.9336, -39.5832]
+        - [63304.8672, 7913.0654, -39.6036]
+        - [63170.1836, 7861.1743, -39.6631]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700231
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [63270.3203, 8537.0469, -39.6523]
+        - [63215.6328, 8443.2109, -39.6496]
+        - [63328.3711, 8372.7412, -39.6076]
+        - [63449.0039, 8533.4961, -39.6222]
+        - [63409.8867, 8616.1123, -39.6501]
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700232
+      $extends: VillagerTerritory
+      desc: "Weapon Crate"
+      addMaxZ: 50
+      subtractMinZ: 0
+      fences:
+        - [67972.8984, 7498.1343, -39.6265]
+        - [67907.0781, 7727.6797, -39.5892]
+        - [67691.9922, 7654.4526, -39.5903]
+        - [67722.5391, 7493.2974, -39.6167]
+
+territorySpawns:
+  upsert:
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700210
+      npcInstanceId: 88701900
+      npcTemplateId: 1111
+      $extends: VillagerSpawn
+      desc: "Grapine"
+      ai: 100
+      respawnTime: 90000
+      respawnRandomTime: 20000
+      pos: [76265.2891, 755.234, 312.4136]
+      dir: 0
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700211
+      npcInstanceId: 88701901
+      npcTemplateId: 1113
+      $extends: VillagerSpawn
+      desc: "Encrypted Book"
+      ai: 100
+      respawnTime: 90000
+      respawnRandomTime: 20000
+      pos: [63887.9844, 7477.3286, -17.4722]
+      dir: 280
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700212
+      npcInstanceId: 88701902
+      npcTemplateId: 1112
+      $extends: VillagerSpawn
+      desc: "Old Bookcase"
+      ai: 100
+      respawnTime: 90000
+      respawnRandomTime: 20000
+      pos: [68058.1875, 8566.209, -39.6379]
+      dir: 220
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700213
+      npcInstanceId: 88701903
+      npcTemplateId: 1114
+      $extends: VillagerSpawn
+      desc: "Strange Rock"
+      ai: 100
+      respawnTime: 90000
+      respawnRandomTime: 20000
+      pos: [65047.9414, 10578.0645, -40.4072]
+      dir: 310
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700214
+      npcInstanceId: 88701904
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 6000000
+      respawnRandomTime: 20000
+      pos: [74482.8125, 932.7007, -171.0138]
+      dir: 0
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700215
+      npcInstanceId: 88701905
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 6000000
+      respawnRandomTime: 20000
+      pos: [74632.9922, 750.3839, -171.0202]
+      dir: 43
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700216
+      npcInstanceId: 88701906
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 6000000
+      respawnRandomTime: 20000
+      pos: [72778.9297, 1715.5992, -173.6637]
+      dir: 51
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700217
+      npcInstanceId: 88701907
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 600000
+      respawnRandomTime: 20000
+      pos: [73367.7734, 2720.0742, -173.621]
+      dir: 248
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700218
+      npcInstanceId: 88701908
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 6000000
+      respawnRandomTime: 20000
+      pos: [72410.4922, 2130.4014, -173.649]
+      dir: 0
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700219
+      npcInstanceId: 88701909
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 6000000
+      respawnRandomTime: 20000
+      pos: [72467.4375, 5089.7617, -173.5935]
+      dir: 323
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700220
+      npcInstanceId: 88701910
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 6000000
+      respawnRandomTime: 20000
+      pos: [73520.8828, 4811.4717, -173.65]
+      dir: 154
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700221
+      npcInstanceId: 88701911
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 6000000
+      respawnRandomTime: 20000
+      pos: [73314.5234, 5489.9209, -173.6515]
+      dir: 254
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700222
+      npcInstanceId: 88701912
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 6000000
+      respawnRandomTime: 20000
+      pos: [74658.2656, 5915.5269, 68.9282]
+      dir: 266
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700223
+      npcInstanceId: 88701913
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 6000000
+      respawnRandomTime: 20000
+      pos: [73163.9922, 8015.0464, -170.8625]
+      dir: 160
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700224
+      npcInstanceId: 88701914
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 6000000
+      respawnRandomTime: 20000
+      pos: [70486.5703, 6114.0771, -173.6211]
+      dir: 168
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700225
+      npcInstanceId: 88701915
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 6000000
+      respawnRandomTime: 20000
+      pos: [71156.1484, 11766.0195, -44.5733]
+      dir: 0
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700226
+      npcInstanceId: 88701916
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 6000000
+      respawnRandomTime: 20000
+      pos: [70836.3516, 13230.7295, 198.0075]
+      dir: 93
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700227
+      npcInstanceId: 88701917
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 6000000
+      respawnRandomTime: 20000
+      pos: [66211.2109, 13674.4619, 197.9917]
+      dir: 308
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700228
+      npcInstanceId: 88701918
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 6000000
+      respawnRandomTime: 20000
+      pos: [62891.6875, 11925.9463, -39.64]
+      dir: 308
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700229
+      npcInstanceId: 88701919
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 6000000
+      respawnRandomTime: 20000
+      pos: [64077.8945, 10272.3506, -36.9742]
+      dir: 209
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700230
+      npcInstanceId: 88701920
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 6000000
+      respawnRandomTime: 20000
+      pos: [63280.1836, 7819.1362, -39.6239]
+      dir: 73
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700231
+      npcInstanceId: 88701921
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 600000
+      respawnRandomTime: 20000
+      pos: [63332.8711, 8508.8428, -39.6337]
+      dir: 315
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700232
+      npcInstanceId: 88701922
+      npcTemplateId: 102
+      $extends: VillagerSpawn
+      desc: "Weapon Crate"
+      ai: 121
+      respawnTime: 600000
+      respawnRandomTime: 20000
+      pos: [67816.6875, 7518.4009, -39.616]
+      dir: 128
+
+speechConditions:
+  upsert:
+    - huntingZoneId: 887
+      templateId: 1111
+      note: "Grapine"
+      normal:
+        - { id: 1, paramType: random }
+      popup: []
+    - huntingZoneId: 887
+      templateId: 1112
+      note: "Old Bookcase"
+      normal:
+        - { id: 1, paramType: random }
+      popup: []
+    - huntingZoneId: 887
+      templateId: 1113
+      note: "Encrypted Book"
+      normal:
+        - { id: 1, paramType: random }
+      popup: []
+    - huntingZoneId: 887
+      templateId: 1114
+      note: "Strange Rock"
+      normal:
+        - { id: 1, paramType: random }
+      popup: []
+
+villagerDialogs:
+  upsert:
+    - huntingZoneId: 887
+      id: 1111
+      voiceTypeId: 87
+      texts:
+        - id: 1
+          huntingZoneId: 887
+          villagerId: 1111
+          prevId: 0
+          endSocial: 0
+          pages:
+            - social: 0
+              text: "Hello.<BR><BR>Watch your step. This is not a safe place."
+    - huntingZoneId: 887
+      id: 1112
+      voiceTypeId: 0
+      texts:
+        - id: 1
+          huntingZoneId: 887
+          villagerId: 1112
+          prevId: 0
+          endSocial: 0
+          pages:
+            - social: 0
+              text: "This sturdy, yet old bookshelf is neatly arranged with books unlike other Lokian furnishings that look messy and unorganized."
+    - huntingZoneId: 887
+      id: 1113
+      voiceTypeId: 0
+      texts:
+        - id: 1
+          huntingZoneId: 887
+          villagerId: 1113
+          prevId: 0
+          endSocial: 0
+          pages:
+            - social: 0
+              text: "This book is written in a language that only the Lokians can read."
+    - huntingZoneId: 887
+      id: 1114
+      voiceTypeId: 0
+      texts:
+        - id: 1
+          huntingZoneId: 887
+          villagerId: 1114
+          prevId: 0
+          endSocial: 0
+          pages:
+            - social: 0
+              text: "It's a stone, but there's no way of knowing what it's used for."

@@ -1,0 +1,110 @@
+# Bastion of Lok (zone 887) NPC template ids.
+#
+# Roster: every template the zone's classic territory set places. Flags and levels
+# come from the live template row, display names from the live client sheet.
+# Categories follow the package README; WORLD_BOSSES is a manual list.
+# 27 templates: 3 friendly npcs, 20 normal monsters, 2 boss monsters, 2 objects.
+# 2 templates have no display name and are named by id.
+
+spec:
+  version: "1.0"
+
+variables:
+  BLN_MURDRANAK:           101      # Murdranak (lv20)
+  BLN_DEVAN_ASSASSIN:      1001     # Devan Assassin (lv20)
+  BLN_DEVAN_SHAMAN:        1002     # Devan Shaman (lv20)
+  BLN_DEVAN_BUTCHER:       1003     # Devan Butcher (lv20)
+  BLN_DEVAN_BODYGUARD:     1004     # Devan Bodyguard (lv20)
+  BLN_TETRA_ANIASK:        1005     # Tetra Aniask (lv20)
+  BLN_SOULCRUSHER:         1006     # Soulcrusher (lv20)
+  BLN_EXIT_TELEPORTAL_1:   1101     # Exit Teleportal (lv40)
+  BLN_EXIT_TELEPORTAL_2:   1109     # Exit Teleportal (lv40)
+  BLN_EXIT_TELEPORTAL_3:   1110     # Exit Teleportal (lv40)
+  BLN_DARK_IMP_1:          2001     # Dark Imp (lv20)
+  BLN_BASTION_MYSTIC:      2002     # Bastion Mystic (lv20)
+  BLN_BASTION_SORCERER:    2003     # Bastion Sorcerer (lv20)
+  BLN_BASTION_REAPER:      2004     # Bastion Reaper (lv20)
+  BLN_BASTION_LANCER:      3001     # Bastion Lancer (lv20)
+  BLN_BASTION_SLAYER:      3002     # Bastion Slayer (lv20)
+  BLN_DARK_PRIEST:         3003     # Dark Priest (lv20)
+  BLN_TARNOS:              3004     # Tarnos (lv20)
+  BLN_NEPHIR:              3005     # Nephir (lv20)
+  BLN_BLOODBOUND_VULCAN:   3006     # Bloodbound Vulcan (lv21)
+  BLN_DARK_IMP_2:          3007     # Dark Imp (lv20)
+  BLN_HYENA_SENTRY:        4001     # Hyena Sentry (lv20)
+  BLN_BROKEN_ZUULHOUND:    4002     # Broken Zuulhound (lv20)
+  BLN_MERCURIAL_EBON_IMP:  4003     # Mercurial Ebon Imp (lv20)
+  BLN_VOLATILE_EBON_IMP:   4004     # Volatile Ebon Imp (lv20)
+  BLN_UNNAMED_5001:        5001     # 폭발하는 오크통 (lv1)
+  BLN_UNNAMED_5002:        5002     # 7단 바리게이트 (lv21)
+
+  # Category groups reference the scalars above so each id has one home.
+  BLN_FRIENDLY_NPCS:
+    - $BLN_EXIT_TELEPORTAL_1
+    - $BLN_EXIT_TELEPORTAL_2
+    - $BLN_EXIT_TELEPORTAL_3
+  BLN_NORMAL_MONSTERS:
+    - $BLN_MURDRANAK
+    - $BLN_DEVAN_ASSASSIN
+    - $BLN_DEVAN_SHAMAN
+    - $BLN_DEVAN_BUTCHER
+    - $BLN_DEVAN_BODYGUARD
+    - $BLN_TETRA_ANIASK
+    - $BLN_DARK_IMP_1
+    - $BLN_BASTION_MYSTIC
+    - $BLN_BASTION_SORCERER
+    - $BLN_BASTION_REAPER
+    - $BLN_BASTION_LANCER
+    - $BLN_BASTION_SLAYER
+    - $BLN_DARK_PRIEST
+    - $BLN_TARNOS
+    - $BLN_NEPHIR
+    - $BLN_DARK_IMP_2
+    - $BLN_HYENA_SENTRY
+    - $BLN_BROKEN_ZUULHOUND
+    - $BLN_MERCURIAL_EBON_IMP
+    - $BLN_VOLATILE_EBON_IMP
+  BLN_ELITE_MONSTERS: []
+  BLN_BOSS_MONSTERS:
+    - $BLN_SOULCRUSHER
+    - $BLN_BLOODBOUND_VULCAN
+  BLN_WORLD_BOSSES: []
+  BLN_OBJECTS:
+    - $BLN_UNNAMED_5001
+    - $BLN_UNNAMED_5002
+
+exports:
+  variables:
+    - BLN_MURDRANAK
+    - BLN_DEVAN_ASSASSIN
+    - BLN_DEVAN_SHAMAN
+    - BLN_DEVAN_BUTCHER
+    - BLN_DEVAN_BODYGUARD
+    - BLN_TETRA_ANIASK
+    - BLN_SOULCRUSHER
+    - BLN_EXIT_TELEPORTAL_1
+    - BLN_EXIT_TELEPORTAL_2
+    - BLN_EXIT_TELEPORTAL_3
+    - BLN_DARK_IMP_1
+    - BLN_BASTION_MYSTIC
+    - BLN_BASTION_SORCERER
+    - BLN_BASTION_REAPER
+    - BLN_BASTION_LANCER
+    - BLN_BASTION_SLAYER
+    - BLN_DARK_PRIEST
+    - BLN_TARNOS
+    - BLN_NEPHIR
+    - BLN_BLOODBOUND_VULCAN
+    - BLN_DARK_IMP_2
+    - BLN_HYENA_SENTRY
+    - BLN_BROKEN_ZUULHOUND
+    - BLN_MERCURIAL_EBON_IMP
+    - BLN_VOLATILE_EBON_IMP
+    - BLN_UNNAMED_5001
+    - BLN_UNNAMED_5002
+    - BLN_FRIENDLY_NPCS
+    - BLN_NORMAL_MONSTERS
+    - BLN_ELITE_MONSTERS
+    - BLN_BOSS_MONSTERS
+    - BLN_WORLD_BOSSES
+    - BLN_OBJECTS

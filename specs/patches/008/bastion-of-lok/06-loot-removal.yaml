@@ -1,0 +1,302 @@
+# Bastion of Lok: no finished Bastion piece, [Legacy] weapon or enchantable uncommon piece drops here
+# outside the lane's own bags, in either mode. The rows repeat bag ids, so a bag is selected by id and
+# name; a bag that also holds other items loses only those pieces.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+eCompensations:
+  update:
+    - huntingZoneId: 487
+      npcTemplateId: [1001, 1003, 1004, 2004, 3001, 3002, 3004, 3005]
+      changes:
+        updateItemBags:
+          - id: 5
+            bagName: "무기_1"
+            expect: 1
+            removeItems:
+              - templateId: 10276
+              - templateId: 10273
+              - templateId: 10274
+              - templateId: 10275
+              - templateId: 55039
+          - id: 7
+            bagName: "상의_1"
+            expect: 1
+            removeItems:
+              - templateId: 15310
+              - templateId: 15307
+          - id: 9
+            bagName: "장갑_1"
+            expect: 1
+            removeItems:
+              - templateId: 15311
+              - templateId: 15308
+          - id: 11
+            bagName: "신발_1"
+            expect: 1
+            removeItems:
+              - templateId: 15312
+              - templateId: 15309
+    - huntingZoneId: 487
+      npcTemplateId: [1002, 2002, 2003, 3003]
+      changes:
+        updateItemBags:
+          - id: 5
+            bagName: "무기_1"
+            expect: 1
+            removeItems:
+              - templateId: 10278
+              - templateId: 10277
+              - templateId: 10280
+              - templateId: 10279
+              - templateId: 55039
+          - id: 7
+            bagName: "상의_1"
+            expect: 1
+            removeItems:
+              - templateId: 15313
+          - id: 9
+            bagName: "장갑_1"
+            expect: 1
+            removeItems:
+              - templateId: 15314
+          - id: 11
+            bagName: "신발_1"
+            expect: 1
+            removeItems:
+              - templateId: 15315
+    - huntingZoneId: 487
+      npcTemplateId: 3006
+      changes:
+        removeItemBags:
+          - { id: 5, bagName: "네임드_무기1_2", expect: 1 }
+          - { id: 7, bagName: "네임드_무기2_2", expect: 1 }
+          - { id: 7, bagName: "네임드_무기2_마공사", expect: 1 }
+          - { id: 5, bagName: "네임드_방어구1_2", expect: 1 }
+          - { id: 4, bagName: "네임드_방어구2_2", expect: 1 }
+          - { id: 7, bagName: "네임드_방어구1_2", expect: 1 }
+          - { id: 8, bagName: "네임드_방어구2_2", expect: 1 }
+          - { id: 8, bagName: "이스렌 유물 무기", expect: 1 }
+    - huntingZoneId: 487
+      npcTemplateId: 4002
+      changes:
+        updateItemBags:
+          - id: 5
+            bagName: "무기_1"
+            expect: 1
+            removeItems:
+              - templateId: 10276
+              - templateId: 10278
+              - templateId: 10277
+              - templateId: 10273
+              - templateId: 10274
+              - templateId: 10280
+              - templateId: 10279
+              - templateId: 10275
+              - templateId: 55039
+          - id: 7
+            bagName: "상의_1"
+            expect: 1
+            removeItems:
+              - templateId: 15310
+              - templateId: 15307
+              - templateId: 15313
+          - id: 9
+            bagName: "장갑_1"
+            expect: 1
+            removeItems:
+              - templateId: 15311
+              - templateId: 15308
+              - templateId: 15314
+          - id: 11
+            bagName: "신발_1"
+            expect: 1
+            removeItems:
+              - templateId: 15312
+              - templateId: 15309
+              - templateId: 15315
+    - huntingZoneId: 887
+      npcTemplateId: [1001, 1003, 1004, 3001, 3002, 3004, 3005, 2004]
+      changes:
+        updateItemBags:
+          - id: 5
+            bagName: "무기_1"
+            expect: 1
+            removeItems:
+              - templateId: 10276
+              - templateId: 10273
+              - templateId: 10274
+              - templateId: 10275
+              - templateId: 55039
+              - templateId: 82039
+          - id: 7
+            bagName: "상의_1"
+            expect: 1
+            removeItems:
+              - templateId: 15310
+              - templateId: 15307
+          - id: 9
+            bagName: "장갑_1"
+            expect: 1
+            removeItems:
+              - templateId: 15311
+              - templateId: 15308
+          - id: 11
+            bagName: "신발_1"
+            expect: 1
+            removeItems:
+              - templateId: 15312
+              - templateId: 15309
+    - huntingZoneId: 887
+      npcTemplateId: [1002, 3003, 2002, 2003]
+      changes:
+        updateItemBags:
+          - id: 5
+            bagName: "무기_1"
+            expect: 1
+            removeItems:
+              - templateId: 10278
+              - templateId: 10277
+              - templateId: 10280
+              - templateId: 10279
+              - templateId: 55039
+              - templateId: 82039
+              - templateId: 58205
+          - id: 7
+            bagName: "상의_1"
+            expect: 1
+            removeItems:
+              - templateId: 15313
+          - id: 9
+            bagName: "장갑_1"
+            expect: 1
+            removeItems:
+              - templateId: 15314
+          - id: 11
+            bagName: "신발_1"
+            expect: 1
+            removeItems:
+              - templateId: 15315
+    - huntingZoneId: 887
+      npcTemplateId: 3006
+      changes:
+        removeItemBags:
+          - { id: 5, bagName: "네임드_무기1_2", expect: 1 }
+          - { id: 7, bagName: "네임드_무기2_2", expect: 1 }
+          - { id: 7, bagName: "네임드_무기2_마공사", expect: 1 }
+          - { id: 4, bagName: "네임드_방어구2_2", expect: 1 }
+        updateItemBags:
+          - id: 13
+            bagName: "무기_1"
+            expect: 1
+            removeItems:
+              - templateId: 10278
+              - templateId: 10277
+              - templateId: 10280
+              - templateId: 10279
+              - templateId: 55039
+              - templateId: 82039
+              - templateId: 58205
+          - id: 15
+            bagName: "상의_1"
+            expect: 1
+            removeItems:
+              - templateId: 15313
+          - id: 17
+            bagName: "장갑_1"
+            expect: 1
+            removeItems:
+              - templateId: 15314
+          - id: 19
+            bagName: "신발_1"
+            expect: 1
+            removeItems:
+              - templateId: 15315
+    - huntingZoneId: 887
+      npcTemplateId: 1006
+      changes:
+        removeItemBags:
+          - { id: 7, bagName: "네임드_방어구1_2", expect: 1 }
+          - { id: 8, bagName: "네임드_방어구2_2", expect: 1 }
+        updateItemBags:
+          - id: 13
+            bagName: "무기_1"
+            expect: 1
+            removeItems:
+              - templateId: 10278
+              - templateId: 10277
+              - templateId: 10280
+              - templateId: 10279
+              - templateId: 55039
+              - templateId: 82039
+              - templateId: 58205
+          - id: 15
+            bagName: "상의_1"
+            expect: 1
+            removeItems:
+              - templateId: 15313
+          - id: 17
+            bagName: "장갑_1"
+            expect: 1
+            removeItems:
+              - templateId: 15314
+          - id: 19
+            bagName: "신발_1"
+            expect: 1
+            removeItems:
+              - templateId: 15315
+    - huntingZoneId: 887
+      npcTemplateId: 4002
+      changes:
+        updateItemBags:
+          - id: 5
+            bagName: "무기_1"
+            expect: 1
+            removeItems:
+              - templateId: 10276
+              - templateId: 10278
+              - templateId: 10277
+              - templateId: 10273
+              - templateId: 10274
+              - templateId: 10280
+              - templateId: 10279
+              - templateId: 10275
+              - templateId: 55039
+              - templateId: 82039
+              - templateId: 58205
+          - id: 7
+            bagName: "상의_1"
+            expect: 1
+            removeItems:
+              - templateId: 15310
+              - templateId: 15307
+              - templateId: 15313
+          - id: 9
+            bagName: "장갑_1"
+            expect: 1
+            removeItems:
+              - templateId: 15311
+              - templateId: 15308
+              - templateId: 15314
+          - id: 11
+            bagName: "신발_1"
+            expect: 1
+            removeItems:
+              - templateId: 15312
+              - templateId: 15309
+              - templateId: 15315
+
+iCompensations:
+  update:
+    - huntingZoneId: 487
+      npcTemplateId: 3006
+      changes:
+        itemBags:
+          - id: 5
+            bagName: "네임드_악세사리_2"
+            probability: 0.25
+            items:
+              - { templateId: 20409, name: "휘어진 뿔 귀걸이", min: 1, max: 1, probability: 1 }

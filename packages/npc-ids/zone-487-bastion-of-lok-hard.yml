@@ -1,0 +1,125 @@
+# Bastion of Lok (Hard) (zone 487) NPC template ids.
+#
+# Roster: every template the zone's classic territory set places. Flags and levels
+# come from the live template row, display names from the live client sheet.
+# Categories follow the package README; WORLD_BOSSES is a manual list.
+# 32 templates: 7 friendly npcs, 20 elite monsters, 2 boss monsters, 3 objects.
+# 2 templates have no display name and are named by id.
+
+spec:
+  version: "1.0"
+
+variables:
+  BLH_MURDRANAK:           101      # Murdranak (lv21)
+  BLH_WEAPON_CRATE:        102      # Weapon Crate (lv22)
+  BLH_DEVAN_ASSASSIN:      1001     # Devan Assassin (lv20)
+  BLH_DEVAN_SHAMAN:        1002     # Devan Shaman (lv20)
+  BLH_DEVAN_BUTCHER:       1003     # Devan Butcher (lv20)
+  BLH_DEVAN_BODYGUARD:     1004     # Devan Bodyguard (lv20)
+  BLH_TETRA_ANIASK:        1005     # Tetra Aniask (lv21)
+  BLH_SOULCRUSHER:         1006     # Soulcrusher (lv21)
+  BLH_EXIT_TELEPORTAL_1:   1101     # Exit Teleportal (lv40)
+  BLH_EXIT_TELEPORTAL_2:   1109     # Exit Teleportal (lv40)
+  BLH_GRAPINE:             1111     # Grapine (lv40)
+  BLH_OLD_BOOKCASE:        1112     # Old Bookcase (lv40)
+  BLH_ENCRYPTED_BOOK:      1113     # Encrypted Book (lv40)
+  BLH_STRANGE_ROCK:        1114     # Strange Rock (lv40)
+  BLH_LOYAL_DARK_IMP:      2001     # Loyal Dark Imp (lv20)
+  BLH_BASTION_MYSTIC:      2002     # Bastion Mystic (lv20)
+  BLH_BASTION_SORCERER:    2003     # Bastion Sorcerer (lv20)
+  BLH_BASTION_REAPER:      2004     # Bastion Reaper (lv20)
+  BLH_BASTION_LANCER:      3001     # Bastion Lancer (lv20)
+  BLH_BASTION_SLAYER:      3002     # Bastion Slayer (lv20)
+  BLH_BASTION_PRIEST:      3003     # Bastion Priest (lv20)
+  BLH_TARNOS:              3004     # Tarnos (lv20)
+  BLH_NEPHIR:              3005     # Nephir (lv20)
+  BLH_BLOODBOUND_VULCAN:   3006     # Bloodbound Vulcan (lv21)
+  BLH_ZEALOUS_AURIC_IMP:   3007     # Zealous Auric Imp (lv20)
+  BLH_HYENA_SENTRY:        4001     # Hyena Sentry (lv20)
+  BLH_BROKEN_ZUULHOUND:    4002     # Broken Zuulhound (lv20)
+  BLH_MERCURIAL_EBON_IMP:  4003     # Mercurial Ebon Imp (lv20)
+  BLH_VOLATILE_EBON_IMP:   4004     # Volatile Ebon Imp (lv20)
+  BLH_UNNAMED_5001:        5001     # 폭발하는 오크통 (lv1)
+  BLH_UNNAMED_5002:        5002     # 7단 바리게이트 (lv21)
+  BLH_CHERFA:              11111    # Cherfa (lv40)
+
+  # Category groups reference the scalars above so each id has one home.
+  BLH_FRIENDLY_NPCS:
+    - $BLH_EXIT_TELEPORTAL_1
+    - $BLH_EXIT_TELEPORTAL_2
+    - $BLH_GRAPINE
+    - $BLH_OLD_BOOKCASE
+    - $BLH_ENCRYPTED_BOOK
+    - $BLH_STRANGE_ROCK
+    - $BLH_CHERFA
+  BLH_NORMAL_MONSTERS: []
+  BLH_ELITE_MONSTERS:
+    - $BLH_MURDRANAK
+    - $BLH_DEVAN_ASSASSIN
+    - $BLH_DEVAN_SHAMAN
+    - $BLH_DEVAN_BUTCHER
+    - $BLH_DEVAN_BODYGUARD
+    - $BLH_TETRA_ANIASK
+    - $BLH_LOYAL_DARK_IMP
+    - $BLH_BASTION_MYSTIC
+    - $BLH_BASTION_SORCERER
+    - $BLH_BASTION_REAPER
+    - $BLH_BASTION_LANCER
+    - $BLH_BASTION_SLAYER
+    - $BLH_BASTION_PRIEST
+    - $BLH_TARNOS
+    - $BLH_NEPHIR
+    - $BLH_ZEALOUS_AURIC_IMP
+    - $BLH_HYENA_SENTRY
+    - $BLH_BROKEN_ZUULHOUND
+    - $BLH_MERCURIAL_EBON_IMP
+    - $BLH_VOLATILE_EBON_IMP
+  BLH_BOSS_MONSTERS:
+    - $BLH_SOULCRUSHER
+    - $BLH_BLOODBOUND_VULCAN
+  BLH_WORLD_BOSSES: []
+  BLH_OBJECTS:
+    - $BLH_WEAPON_CRATE
+    - $BLH_UNNAMED_5001
+    - $BLH_UNNAMED_5002
+
+exports:
+  variables:
+    - BLH_MURDRANAK
+    - BLH_WEAPON_CRATE
+    - BLH_DEVAN_ASSASSIN
+    - BLH_DEVAN_SHAMAN
+    - BLH_DEVAN_BUTCHER
+    - BLH_DEVAN_BODYGUARD
+    - BLH_TETRA_ANIASK
+    - BLH_SOULCRUSHER
+    - BLH_EXIT_TELEPORTAL_1
+    - BLH_EXIT_TELEPORTAL_2
+    - BLH_GRAPINE
+    - BLH_OLD_BOOKCASE
+    - BLH_ENCRYPTED_BOOK
+    - BLH_STRANGE_ROCK
+    - BLH_LOYAL_DARK_IMP
+    - BLH_BASTION_MYSTIC
+    - BLH_BASTION_SORCERER
+    - BLH_BASTION_REAPER
+    - BLH_BASTION_LANCER
+    - BLH_BASTION_SLAYER
+    - BLH_BASTION_PRIEST
+    - BLH_TARNOS
+    - BLH_NEPHIR
+    - BLH_BLOODBOUND_VULCAN
+    - BLH_ZEALOUS_AURIC_IMP
+    - BLH_HYENA_SENTRY
+    - BLH_BROKEN_ZUULHOUND
+    - BLH_MERCURIAL_EBON_IMP
+    - BLH_VOLATILE_EBON_IMP
+    - BLH_UNNAMED_5001
+    - BLH_UNNAMED_5002
+    - BLH_CHERFA
+    - BLH_FRIENDLY_NPCS
+    - BLH_NORMAL_MONSTERS
+    - BLH_ELITE_MONSTERS
+    - BLH_BOSS_MONSTERS
+    - BLH_WORLD_BOSSES
+    - BLH_OBJECTS

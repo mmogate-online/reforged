@@ -1,0 +1,228 @@
+# Bastion of Lok: the story, zone and repeatable quests are done in the normal mode, so every giver,
+# visit and hunt target they name moves from zone 487 to zone 887, and so does each speaker of their
+# dialogs. The quests' own identity stays 487. A targets list is replaced whole.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+quests:
+  update:
+    - id: 48701
+      changes:
+        tasks:
+          - taskId: 3
+            type: VisitTask
+            body:
+              npcId:
+                huntingZone: 887
+                templateId: 1111
+          - taskId: 5
+            type: HuntTask
+            body:
+              targets:
+                - npc:
+                    huntingZone: 887
+                    templateId: 1006
+                  killCount: 1
+          - taskId: 6
+            type: HuntTask
+            body:
+              targets:
+                - npc:
+                    huntingZone: 887
+                    templateId: 3006
+                  killCount: 1
+                - npc:
+                    huntingZone: 887
+                    templateId: 101
+                  killCount: 1
+    - id: 48702
+      changes:
+        tasks:
+          - taskId: 1
+            type: HuntTask
+            body:
+              targets:
+                - npc:
+                    huntingZone: 887
+                    templateId: 102
+                  killCount: 10
+    - id: 48721
+      changes:
+        tasks:
+          - taskId: 1
+            type: HuntAndDeliverTask
+            body:
+              targets:
+                - npc:
+                    huntingZone: 887
+                    templateId: 2002
+                  grantRate: 90
+                - npc:
+                    huntingZone: 887
+                    templateId: 2003
+                  grantRate: 90
+                - npc:
+                    huntingZone: 887
+                    templateId: 2004
+                  grantRate: 90
+                - npc:
+                    huntingZone: 887
+                    templateId: 3001
+                  grantRate: 90
+                - npc:
+                    huntingZone: 887
+                    templateId: 3002
+                  grantRate: 90
+                - npc:
+                    huntingZone: 887
+                    templateId: 3003
+                  grantRate: 90
+    - id: 48722
+      changes:
+        tasks:
+          - taskId: 1
+            type: HuntAndDeliverTask
+            body:
+              targets:
+                - npc:
+                    huntingZone: 887
+                    templateId: 1001
+                  grantRate: 80
+                - npc:
+                    huntingZone: 887
+                    templateId: 1002
+                  grantRate: 80
+                - npc:
+                    huntingZone: 887
+                    templateId: 1003
+                  grantRate: 80
+                - npc:
+                    huntingZone: 887
+                    templateId: 1004
+                  grantRate: 80
+    - id: 48723
+      changes:
+        tasks:
+          - taskId: 1
+            type: HuntTask
+            body:
+              targets:
+                - npc:
+                    huntingZone: 887
+                    templateId: 2001
+                  killCount: 40
+    - id: 48724
+      changes:
+        tasks:
+          - taskId: 1
+            type: HuntAndDeliverTask
+            body:
+              targets:
+                - npc:
+                    huntingZone: 887
+                    templateId: 4001
+                  grantRate: 100
+    - id: 48725
+      changes:
+        tasks:
+          - taskId: 1
+            type: HuntAndDeliverTask
+            body:
+              targets:
+                - npc:
+                    huntingZone: 887
+                    templateId: 4002
+                  grantRate: 100
+    - id: 48727
+      changes:
+        header:
+          giverNpc:
+            huntingZone: 887
+            templateId: 1112
+        tasks:
+          - taskId: 1
+            type: VisitTask
+            body:
+              npcId:
+                huntingZone: 887
+                templateId: 1114
+    - id: 48728
+      changes:
+        header:
+          giverNpc:
+            huntingZone: 887
+            templateId: 1113
+    - id: 48791
+      changes:
+        tasks:
+          - taskId: 1
+            type: RepeatTask
+            body:
+              targets:
+                - npc:
+                    huntingZone: 887
+                    templateId: 1001
+                  grantRate: 80
+                - npc:
+                    huntingZone: 887
+                    templateId: 1002
+                  grantRate: 80
+                - npc:
+                    huntingZone: 887
+                    templateId: 1003
+                  grantRate: 80
+                - npc:
+                    huntingZone: 887
+                    templateId: 1004
+                  grantRate: 80
+    - id: 48792
+      changes:
+        tasks:
+          - taskId: 1
+            type: RepeatTask
+            body:
+              targets:
+                - npc:
+                    huntingZone: 887
+                    templateId: 2002
+                  grantRate: 100
+                - npc:
+                    huntingZone: 887
+                    templateId: 2003
+                  grantRate: 100
+                - npc:
+                    huntingZone: 887
+                    templateId: 2004
+                  grantRate: 100
+                - npc:
+                    huntingZone: 887
+                    templateId: 3001
+                  grantRate: 66
+                - npc:
+                    huntingZone: 887
+                    templateId: 3002
+                  grantRate: 66
+
+questDialogs:
+  update:
+    - huntingZoneId: 487
+      id: 1
+      texts:
+        update:
+          - { id: 5, npcZoneId: 887 }
+    - huntingZoneId: 487
+      id: 27
+      texts:
+        update:
+          - { id: 100, npcZoneId: 887 }
+          - { id: 2, npcZoneId: 887 }
+          - { id: 3, npcZoneId: 887 }
+    - huntingZoneId: 487
+      id: 28
+      texts:
+        update:
+          - { id: 100, npcZoneId: 887 }
+          - { id: 2, npcZoneId: 887 }
