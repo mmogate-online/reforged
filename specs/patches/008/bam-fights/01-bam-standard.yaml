@@ -1,0 +1,48 @@
+# The rows every big monster with HP phases shares: the hidden markers of its 60% and 30% steps and
+# the visible buff each step stacks. They land on their caster only, so one copy serves every big
+# monster. The buff is their own: the world bosses' one is tuned for a party fight.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+imports:
+  - from: mech-hp-steps
+
+abnormalities:
+  upsert:
+    - id: 99288060
+      $extends: mech-hp-steps.HpStepMarker
+      $with: { HP: "0.6", MARKER_KIND: 49991 }
+    - id: 99288061
+      $extends: mech-hp-steps.HpStepMarker
+      $with: { HP: "0.3", MARKER_KIND: 49992 }
+    - id: 99288062
+      $extends: mech-hp-steps.HpStepPhaseBuff
+      name: big_monster_phase
+      kind: 49993
+      maxStackCount: 2
+      effects:
+        - type: 3
+          method: 3
+          value: '1.1'
+          tickInterval: 0
+          variation: 0
+          min: 0
+          max: 0
+        - type: 24
+          method: 3
+          value: '1.1'
+          tickInterval: 0
+          variation: 0
+          min: 0
+          max: 0
+      abnormalityStrings:
+        name: Mounting Fury
+        tooltip: Increases Power and Attack Speed. Stacks up to 2 times.
+
+abnormalityIconData:
+  upsert:
+    - abnormalityId: 99288062
+      $extends: mech-hp-steps.HpStepPhaseBuffIcon

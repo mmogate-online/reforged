@@ -99,11 +99,22 @@ balanceProfiles:
       huntingZoneId: 3
       id:
         - $OW_MOSSY_GHILLIEDHU
-        - $OW_BASILISK
     npc:
       stat:
         maxHp: { multiply: 10 }
         atk:   { multiply: 7 }
+
+  # The Basilisk's quick attacks reach a full health bar at the zone's attack factor, so it takes a
+  # smaller one. Its health keeps the Valley of Beasts factor.
+  - name: OblivionWoodsBasilisk
+    npcFilter:
+      huntingZoneId: 3
+      id:
+        - $OW_BASILISK
+    npc:
+      stat:
+        maxHp: { multiply: 10 }
+        atk:   { multiply: 4 }
 
   # Kulsilva's authored attack is thirteen times the Devan Arcanist's on the same model, and
   # Basenius's skill rows are authored several times above the other captains', so the zone's

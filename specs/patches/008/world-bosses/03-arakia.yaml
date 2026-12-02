@@ -910,6 +910,8 @@ ai:
             msgProb: 0
         updateAttackTensions:
           - id: 1
+            removeInfos:
+              - {workId: 150}
             replaceInfos:
               - match: {workId: 201}
                 with: {workId: 201, prob: 0, distanceRate: 1}
@@ -934,7 +936,11 @@ ai:
               - {workId: 394, prob: 0, distanceRate: 1}
               - {workId: 395, prob: 0, distanceRate: 1}
               - {workId: 396, prob: 0, distanceRate: 1}
+              # The default action stays last: the AI runs it when no attack qualifies.
+              - {workId: 150, prob: 1, distanceRate: 1}
           - id: 2
+            removeInfos:
+              - {workId: 150}
             addInfos:
               - {workId: 365, prob: 0, distanceRate: 1}
               - {workId: 366, prob: 0, distanceRate: 1}
@@ -956,7 +962,11 @@ ai:
               - {workId: 394, prob: 0, distanceRate: 1}
               - {workId: 395, prob: 0, distanceRate: 1}
               - {workId: 396, prob: 0, distanceRate: 1}
+              # The default action stays last: the AI runs it when no attack qualifies.
+              - {workId: 150, prob: 1, distanceRate: 1}
           - id: 3
+            removeInfos:
+              - {workId: 150}
             replaceInfos:
               - match: {workId: 201}
                 with: {workId: 201, prob: 0, distanceRate: 1}
@@ -985,7 +995,11 @@ ai:
               - {workId: 394, prob: 0, distanceRate: 1}
               - {workId: 395, prob: 0, distanceRate: 1}
               - {workId: 396, prob: 0, distanceRate: 1}
+              # The default action stays last: the AI runs it when no attack qualifies.
+              - {workId: 150, prob: 1, distanceRate: 1}
           - id: 4
+            removeInfos:
+              - {workId: 150}
             replaceInfos:
               - match: {workId: 201}
                 with: {workId: 201, prob: 0, distanceRate: 1}
@@ -1010,6 +1024,8 @@ ai:
               - {workId: 394, prob: 0, distanceRate: 1}
               - {workId: 395, prob: 0, distanceRate: 1}
               - {workId: 396, prob: 0, distanceRate: 1}
+              # The default action stays last: the AI runs it when no attack qualifies.
+              - {workId: 150, prob: 1, distanceRate: 1}
         upsertStWorks:
           - id: 1
             desc: 중형_원거리견제

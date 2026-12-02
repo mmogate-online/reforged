@@ -1,0 +1,244 @@
+# The Basilisk of the Valley of Beasts fights with a readable pattern and HP phases at 60 and 30%.
+# Its frontal attacks and its wind-up take cooldowns, the frontal that answered a player who stopped
+# hitting is out, and it spins on its flanks, hops back into its wind-up and, below 60% health,
+# slams in place. Its heavy always leaves it panting. Its leap, its charges and its ultimate stay
+# unused, for the basilisks of later regions.
+#
+# The rage gauge is a fixed amount the fight fills, not a share of health, so it is set to a quarter
+# of the health its zone's balance spec gives it. A change to that health changes this value too.
+#
+# AI 12 is this monster's alone, so it is changed in place.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+imports:
+  - from: mech-hp-steps
+
+variables:
+  BASILISK_ANIM_SET: Basilisk_ANI.Anim.Basilisk_Anim
+
+definitions:
+  # The approach move is the AI's default: it runs when no attack qualifies, so it stays last.
+  AttackWeights:
+    removeInfos:
+      - { workId: 33 }
+    replaceInfos:
+      - match: { workId: 16 }
+        with: { workId: 16, prob: 0, distanceRate: 1 }
+      - match: { workId: 8 }
+        with: { workId: 8, prob: 0.3, distanceRate: 1 }
+      - match: { workId: 7 }
+        with: { workId: 7, prob: 0.3, distanceRate: 1 }
+      - match: { workId: 6 }
+        with: { workId: 6, prob: 0.5, distanceRate: 1 }
+      - match: { workId: 34 }
+        with: { workId: 34, prob: 0, distanceRate: 0 }
+      - match: { workId: 23 }
+        with: { workId: 23, prob: 0.5, distanceRate: 1 }
+      - match: { workId: 35 }
+        with: { workId: 35, prob: 0, distanceRate: 1 }
+      - match: { workId: 20 }
+        with: { workId: 20, prob: 0, distanceRate: 0 }
+    addInfos:
+      - { workId: 60, prob: 0, distanceRate: 1 }
+      - { workId: 61, prob: 0, distanceRate: 1 }
+      - { workId: 62, prob: 0, distanceRate: 1 }
+      - { workId: 63, prob: 0, distanceRate: 1 }
+      - { workId: 33, prob: 1, distanceRate: 1 }
+  ChainedWork:
+    normalBehaviorType: skill
+    offFlockOnNormalMode: true
+    angerBehaviorType: skill
+    offFlockOnAngerMode: true
+    preProcess: '1'
+    distanceType: '1'
+    distanceRate: 1
+    coolTime: 0
+    msgImmediately: false
+    msg: [0]
+    msgProb: 0
+  StepWork:
+    normalBehaviorType: skill
+    offFlockOnNormalMode: true
+    angerBehaviorType: skill
+    offFlockOnAngerMode: true
+    distanceType: '1'
+    distanceRate: 1
+    isDirectionRevision: false
+    nextAttackProb: 0
+    nextAttackId: 0
+    nextShorttermTargetProb: 0
+    nextShorttermTargetId: 0
+    noCancelNextAttackByAggroChanged: true
+    msgImmediately: false
+    msg: [0]
+    msgProb: 0
+  StepCut:
+    defenceCount: 0
+    minCombatTime: 0
+    maxCombatTime: 0
+    coolTime: 10000000
+  Incline:
+    attackProb: 1
+    cooperationProb: 0
+    shorttermTargetProb: 1
+    avoidProb: 0
+    moveProb: 0
+    socialProb: 0
+
+npcs:
+  update:
+    - huntingZoneId: 3
+      id: 300811
+      changes:
+        anger:
+          gaugeSize: 351040
+
+ai:
+  update:
+    - huntingZoneId: 3
+      id: 12
+      changes:
+        upsertAttackWorks:
+          # Frontal attacks.
+          - { id: 1, coolTime: 4000 }
+          - { id: 2, coolTime: 8000 }
+          # Wind-up, heavy, panting.
+          - { id: 3, coolTime: 35000 }
+          - { id: 18, nextAttackProb: 1, nextAttackId: 61 }
+          # Slam in place, flank spins, hop back.
+          - { id: 6, preProcess: "GetHpRatio() <= 0.6 AND IsInSkillAttackRange(1105, 1, 0.8)" }
+          # The spins reach a target directly behind it.
+          - { id: 7, coolTime: 15000, preProcess: "GetTargetDir() > 60 AND GetTargetDir() <= 180 AND IsInSkillAttackRange(1106, 1, 1)" }
+          - { id: 8, coolTime: 15000 }
+          - { id: 23, coolTime: 30000, nextAttackProb: 1, nextAttackId: 60 }
+          - id: 60
+            $extends: ChainedWork
+            desc: wind-up after the hop back
+            normalBehaviorId: 1203
+            angerBehaviorId: 2203
+            isDirectionRevision: true
+            nextAttackProb: 1
+            nextAttackId: 18
+          - id: 61
+            $extends: ChainedWork
+            desc: panting after the heavy
+            normalBehaviorId: 1201
+            angerBehaviorId: 1201
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+          - id: 62
+            $extends: mech-hp-steps.HpStepWork
+            $with: { HP: "0.6", SKILL: 9001 }
+          - id: 63
+            $extends: mech-hp-steps.HpStepWork
+            $with: { HP: "0.3", SKILL: 9002 }
+        updateAttackTensions:
+          - { id: 1, $extends: AttackWeights }
+          - { id: 2, $extends: AttackWeights }
+          - { id: 3, $extends: AttackWeights }
+          - { id: 4, $extends: AttackWeights }
+        upsertStWorks:
+          - id: 10
+            $extends: mech-hp-steps.HpStepEntry
+            $with: { HP: "0.6", MARKER_KIND: 49991, WORK: 62 }
+          - id: 11
+            $extends: mech-hp-steps.HpStepEntry
+            $with: { HP: "0.3", MARKER_KIND: 49992, WORK: 63 }
+        updateStTensions:
+          - id: 1
+            upsertInfos:
+              - { stWorkId: 10, prob: 1, before: 5 }
+              - { stWorkId: 11, prob: 1, before: 5 }
+        combatState:
+          # The client's AI schema allows one CutAllBehavior per monster, so the 30% step, where a
+          # party could burn it down, interrupts outright and the 60% step ends the chain at the next
+          # move. An interrupt's health window stays one point wide, as vanilla's are: its condition
+          # must turn false once it has fired. The short-term entries catch a step burst damage
+          # skipped, or a new pull.
+          absolutelyAttack:
+            workList:
+              - { id: 1, $extends: StepWork, desc: hp step 0.6, normalBehaviorId: 9001, angerBehaviorId: 9001 }
+              - { id: 2, $extends: StepWork, desc: hp step 0.3, normalBehaviorId: 9002, angerBehaviorId: 9002 }
+            cutAllBehaviors:
+              - { id: 1, workId: 2, minHpRatio: 0.29, maxHpRatio: 0.3, $extends: StepCut }
+            cutNextAttacks:
+              - { id: 1, workId: 1, preProcess: "GetHpRatio() <= 0.6 AND IsInAbnormality(49991) == 0", coolTime: 10000 }
+          # patternLists has no single-row key, so it is restated whole. Rage reads short-term
+          # entries too, so a step reached while enraged lands.
+          patternLists:
+            - patterns:
+                - default: true
+                  normalMode:
+                    tension: { attackTension: 1, cooperationTension: 1, shorttermTargetTension: 1 }
+                    incline: { $extends: Incline }
+                  angerMode:
+                    tension: { attackTension: 2, cooperationTension: 1, shorttermTargetTension: 1 }
+                    incline: { $extends: Incline }
+                - minHpRatio: 0.0
+                  maxHpRatio: 0.15
+                  normalMode:
+                    tension: { attackTension: 3, cooperationTension: 1, shorttermTargetTension: 1 }
+                    incline: { $extends: Incline }
+                  angerMode:
+                    tension: { attackTension: 4, cooperationTension: 1, shorttermTargetTension: 1 }
+                    incline: { $extends: Incline }
+
+npcSkills:
+  update:
+    # The spins' cast range is brought to their hit reach, so they are chosen where they connect.
+    - { huntingZoneId: 3, templateId: 300811, skillId: 1106, changes: { attackRangeMax: 162.0 } }
+    - { huntingZoneId: 3, templateId: 300811, skillId: 1107, changes: { attackRangeMax: 162.0 } }
+    - { huntingZoneId: 3, templateId: 300811, skillId: 2106, changes: { attackRangeMax: 162.0 } }
+    - { huntingZoneId: 3, templateId: 300811, skillId: 2107, changes: { attackRangeMax: 162.0 } }
+  upsert:
+    - huntingZoneId: 3
+      templateId: 300811
+      skillId: 9001
+      $extends: mech-hp-steps.HpStepSkill
+      $with:
+        HP: "0.6"
+        MARKER_ID: 99288060
+        PHASE_BUFF_ID: 99288062
+        PARENT_ID: 30081000
+        TIME_RATE: 1.4
+        RETURN_ANIM_SET: $BASILISK_ANIM_SET
+        STAGE_ANIM_SET: $BASILISK_ANIM_SET
+        SUCCESS_ANIM_SET: $BASILISK_ANIM_SET
+        READ_ONLY_DURATION: 4033.0
+        HIT_TIME: 1412
+      # A roar is not a free damage window: it cannot be staggered and takes a third of the damage.
+      resistance:
+        startTime: 0
+        endTime: 4100
+        miniRes: 9999999.0
+        basicRes: 9999999.0
+        basicIncRes: 0
+        damageRes: 0.35
+    - huntingZoneId: 3
+      templateId: 300811
+      skillId: 9002
+      $extends: mech-hp-steps.HpStepSkill
+      $with:
+        HP: "0.3"
+        MARKER_ID: 99288061
+        PHASE_BUFF_ID: 99288062
+        PARENT_ID: 30081000
+        TIME_RATE: 1.4
+        RETURN_ANIM_SET: $BASILISK_ANIM_SET
+        STAGE_ANIM_SET: $BASILISK_ANIM_SET
+        SUCCESS_ANIM_SET: $BASILISK_ANIM_SET
+        READ_ONLY_DURATION: 4033.0
+        HIT_TIME: 1412
+      # A roar is not a free damage window: it cannot be staggered and takes a third of the damage.
+      resistance:
+        startTime: 0
+        endTime: 4100
+        miniRes: 9999999.0
+        basicRes: 9999999.0
+        basicIncRes: 0
+        damageRes: 0.35
