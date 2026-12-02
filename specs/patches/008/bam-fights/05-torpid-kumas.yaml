@@ -1,0 +1,386 @@
+# The Torpid Kumas of the Celestial Hills, and Kadas who shares its AI, take the BAM base: HP
+# phases at 60 and 30% and a rage gauge sized to their health. It gains no new move: the great
+# blast is left unused, for the kumas of later regions, and the combos of Barraq, the world boss on
+# this model, stay his. Its pattern is varied from the moves it already has: turn attacks that
+# punish a player behind it, a heavy that leaves it panting, a jump combo, a hop back into its
+# breath, a rush that closes distance, and two combos that open at 60 and 30% health.
+#
+# Its heavy, rush and damage-dealing hit land several blows each: no single blow kills, the whole
+# move does. Its finger shots answer a healer, a raise or a player standing far off, and its jump
+# combo leaps at a random player.
+#
+# The rage gauge is a fixed amount the fight fills, not a share of health, so it is set to a quarter
+# of the health its zone's balance spec gives it. A change to that health changes this value too.
+#
+# AI 4 runs the Torpid Kumas and Kadas and nothing else, so it is changed in place and both get
+# the step skills.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+imports:
+  - from: mech-hp-steps
+  - from: npc-ids
+    use:
+      variables:
+        - CH_TORPID_KUMAS
+  - from: npc-skill-ids
+    use:
+      variables:
+        - CH_INDOLENT_KUMAS_HEAVY_ATK_MOVE_ATK_ATK02
+
+variables:
+  KUMAS_ANIM_SET: LesserElementalBlue_ANI.Anim.LesserElementalBlue_Anim
+
+definitions:
+  # The approach move is the AI's default: it runs when no attack qualifies, so new rows go in front
+  # of it. The steps' Works go last before it; the low-health combos go in front of the jump combo,
+  # because the AI runs the first row whose roll, condition and cooldown pass.
+  CalmWeights:
+    replaceInfos:
+      - match: { workId: 9 }
+        with: { workId: 9, prob: 0.6, distanceRate: 1 }
+      - match: { workId: 8 }
+        with: { workId: 8, prob: 0.6, distanceRate: 1 }
+      - match: { workId: 12 }
+        with: { workId: 12, prob: 0.4, distanceRate: 1 }
+      - match: { workId: 5 }
+        with: { workId: 5, prob: 0, distanceRate: 1 }
+      - match: { workId: 26 }
+        with: { workId: 26, prob: 0.5, distanceRate: 1 }
+      - match: { workId: 6 }
+        with: { workId: 6, prob: 0.5, distanceRate: 1 }
+      - match: { workId: 34 }
+        with: { workId: 34, prob: 0, distanceRate: 1 }
+    addInfos:
+      - { workId: 74, prob: 0.5, distanceRate: 1, before: 12 }
+      - { workId: 73, prob: 0.4, distanceRate: 1, before: 12 }
+      - { workId: 70, prob: 0, distanceRate: 1, before: 32 }
+      - { workId: 71, prob: 0, distanceRate: 1, before: 32 }
+  AngerWeights:
+    replaceInfos:
+      - match: { workId: 9 }
+        with: { workId: 9, prob: 0.6, distanceRate: 1 }
+      - match: { workId: 8 }
+        with: { workId: 8, prob: 0.6, distanceRate: 1 }
+      - match: { workId: 12 }
+        with: { workId: 12, prob: 0.4, distanceRate: 1 }
+      - match: { workId: 34 }
+        with: { workId: 34, prob: 0, distanceRate: 1 }
+    addInfos:
+      - { workId: 74, prob: 0.5, distanceRate: 1, before: 12 }
+      - { workId: 70, prob: 0, distanceRate: 1, before: 32 }
+      - { workId: 71, prob: 0, distanceRate: 1, before: 32 }
+  # A short-term entry aims one attack at a player other than the tank: one who just healed or
+  # raised, the farthest one, or one at random. The threat list is untouched, so the next attack
+  # goes back to the tank, and the target ring shows who it is aimed at.
+  PartyPressure:
+    showSTMark: true
+    msgImmediately: false
+    msg: [0]
+    msgProb: 0
+  ComboWork:
+    normalBehaviorType: skill
+    offFlockOnNormalMode: true
+    angerBehaviorType: skill
+    offFlockOnAngerMode: true
+    distanceType: '1'
+    distanceRate: 1
+    msgImmediately: false
+    msg: [0]
+    msgProb: 0
+  StepWork:
+    normalBehaviorType: skill
+    offFlockOnNormalMode: true
+    angerBehaviorType: skill
+    offFlockOnAngerMode: true
+    distanceType: '1'
+    distanceRate: 1
+    isDirectionRevision: false
+    nextAttackProb: 0
+    nextAttackId: 0
+    nextShorttermTargetProb: 0
+    nextShorttermTargetId: 0
+    noCancelNextAttackByAggroChanged: true
+    msgImmediately: false
+    msg: [0]
+    msgProb: 0
+  # No combat time and no defence count: any combat-time value, 0 included, makes the server also fire
+  # the interrupt on a timer at the pull, which spends its cooldown before the health gets there.
+  StepCut:
+    coolTime: 10000000
+  Incline:
+    attackProb: 1
+    cooperationProb: 0
+    shorttermTargetProb: 1
+    avoidProb: 0
+    moveProb: 0
+    socialProb: 0
+
+npcs:
+  update:
+    - huntingZoneId: 7
+      id: 4
+      changes:
+        anger:
+          gaugeSize: 556145
+    - huntingZoneId: 7
+      id: 2000
+      changes:
+        anger:
+          gaugeSize: 308930
+
+ai:
+  update:
+    - huntingZoneId: 7
+      id: 4
+      changes:
+        upsertAttackWorks:
+          # Frontal and ranged attacks take a cooldown longer than their cast.
+          - { id: 2, coolTime: 9000 }
+          - { id: 4, coolTime: 8000 }
+          # The heavy always leaves it panting.
+          - { id: 3, coolTime: 18000, nextAttackProb: 1, nextAttackId: 72 }
+          - id: 72
+            $extends: ComboWork
+            desc: panting after the heavy
+            preProcess: '1'
+            coolTime: 0
+            isDirectionRevision: false
+            nextAttackProb: 0
+            nextAttackId: 0
+            normalBehaviorId: 1201
+            angerBehaviorId: 1201
+          # The turn attacks punish a player behind it, directly behind included.
+          - { id: 8, coolTime: 10000, preProcess: "GetTargetDir() > 60 AND GetTargetDir() <= 180 AND IsInSkillAttackRange(1108, 1, 1)" }
+          - { id: 9, coolTime: 10000 }
+          # The jump combo comes back less often, ends in one taunt, and only sometimes follows the jump
+          # with its second blow.
+          - { id: 12, coolTime: 30000 }
+          - { id: 16, nextAttackProb: 0.5 }
+          - { id: 17, nextAttackProb: 0 }
+          # The hop back opens the distance its breath needs.
+          - { id: 26, coolTime: 25000 }
+          # The rush closes distance on a player out of melee, then taunts.
+          - { id: 6, coolTime: 20000, preProcess: "IsInSkillAttackRange(1107, 1, 0.8) AND IsInSkillAttackRange(1101, 1, 1) == 0", nextAttackProb: 1, nextAttackId: 17 }
+          # Below 60% the rush runs into the breath, a combo vanilla keeps for rage.
+          - id: 73
+            $extends: ComboWork
+            desc: rush into breath below 60
+            preProcess: "IsInSkillAttackRange(1107, 1, 0.8) AND GetHpRatio() <= 0.6"
+            coolTime: 30000
+            isDirectionRevision: true
+            nextAttackProb: 1
+            nextAttackId: 5
+            normalBehaviorId: 1107
+            angerBehaviorId: 2107
+          # Below 30% the jump combo comes back faster.
+          - id: 74
+            $extends: ComboWork
+            desc: jump combo below 30
+            preProcess: "GetHpRatio() <= 0.3 AND IsInSkillAttackRange(1102, 1, 0.8)"
+            coolTime: 20000
+            isDirectionRevision: true
+            nextAttackProb: 1
+            nextAttackId: 16
+            normalBehaviorId: 1203
+            angerBehaviorId: 2203
+          - id: 70
+            $extends: mech-hp-steps.HpStepWork
+            $with: { HP: "0.6", SKILL: 9001 }
+          - id: 71
+            $extends: mech-hp-steps.HpStepWork
+            $with: { HP: "0.3", SKILL: 9002 }
+        updateAttackTensions:
+          - { id: 1, $extends: CalmWeights }
+          - { id: 2, $extends: AngerWeights }
+          - { id: 3, $extends: CalmWeights }
+          - { id: 4, $extends: AngerWeights }
+        upsertStWorks:
+          - id: 10
+            $extends: mech-hp-steps.HpStepEntry
+            $with: { HP: "0.6", MARKER_KIND: 49991, WORK: 70 }
+          - id: 11
+            $extends: mech-hp-steps.HpStepEntry
+            $with: { HP: "0.3", MARKER_KIND: 49992, WORK: 71 }
+          # The ring marks a player picked for party pressure only, so the vanilla turn and tail
+          # entries do not draw it.
+          - { id: 2, showSTMark: false }
+          - { id: 5, showSTMark: false }
+          - { id: 6, showSTMark: false }
+          # Heal and resurrect checks read the player's last skill uses; category 108 is the heal
+          # family alone, so a damage dealer's self buffs do not trigger it.
+          - id: 4
+            $extends: PartyPressure
+            desc: heal punish
+            preProcess: "PcTargetBySkillCategoryUsedEx(1, 360, 1104, 0, 1, 108, 2)"
+            immediateAttackId: 50
+            coolTime: '20000'
+          - id: 12
+            $extends: PartyPressure
+            desc: resurrect punish
+            preProcess: "PcTargetBySkillCategoryUsedEx(1, 360, 1104, 0, 1, 33, 5)"
+            immediateAttackId: 50
+            coolTime: '60000'
+          - id: 13
+            $extends: PartyPressure
+            desc: farthest player punish
+            preProcess: "PcTargetByDirectionEx(1, 360, 1104, 0, 1, 1) AND GetTargetDistance() >= 500"
+            immediateAttackId: 50
+            coolTime: '30000'
+          - id: 14
+            $extends: PartyPressure
+            desc: random leap
+            preProcess: "PcTargetByAreaRandom(1, 360, 0, 315)"
+            immediateAttackId: 12
+            coolTime: '60000'
+        updateStTensions:
+          - id: 1
+            upsertInfos:
+              - { stWorkId: 10, prob: 1, before: 5 }
+              - { stWorkId: 11, prob: 1, before: 5 }
+              - { stWorkId: 4, prob: 1, before: 5 }
+              - { stWorkId: 12, prob: 1, before: 5 }
+              - { stWorkId: 13, prob: 0.5, before: 5 }
+              - { stWorkId: 14, prob: 0.3, before: 5 }
+        combatState:
+          # The client's AI schema allows one CutAllBehavior per monster, so the 30% step interrupts
+          # outright and the 60% step ends the chain at the next move. The interrupt's window runs from
+          # 30% down to zero and its cooldown lets it fire once. A second end-of-action interrupt
+          # backs it up when the boss cannot be cut, and the short-term entries catch the step on a
+          # new pull.
+          absolutelyAttack:
+            workList:
+              - { id: 1, $extends: StepWork, desc: hp step 0.6, normalBehaviorId: 9001, angerBehaviorId: 9001 }
+              - { id: 2, $extends: StepWork, desc: hp step 0.3, normalBehaviorId: 9002, angerBehaviorId: 9002 }
+            cutAllBehaviors:
+              - { id: 1, workId: 2, minHpRatio: 0.0, maxHpRatio: 0.3, $extends: StepCut }
+            cutNextAttacks:
+              - { id: 1, workId: 1, preProcess: "GetHpRatio() <= 0.6 AND IsInAbnormality(49991) == 0", coolTime: 10000 }
+              - { id: 2, workId: 2, preProcess: "GetHpRatio() <= 0.3 AND IsInAbnormality(49992) == 0", coolTime: 10000 }
+          # patternLists has no single-row key, so it is restated whole. Rage reads short-term
+          # entries too, so a step reached while enraged lands.
+          patternLists:
+            - patterns:
+                - default: true
+                  normalMode:
+                    tension: { attackTension: 1, cooperationTension: 1, shorttermTargetTension: 1 }
+                    incline: { $extends: Incline }
+                  angerMode:
+                    tension: { attackTension: 2, cooperationTension: 1, shorttermTargetTension: 1 }
+                    incline: { $extends: Incline }
+                - minHpRatio: 0.0
+                  maxHpRatio: 0.15
+                  normalMode:
+                    tension: { attackTension: 3, cooperationTension: 1, shorttermTargetTension: 1 }
+                    incline: { $extends: Incline }
+                  angerMode:
+                    tension: { attackTension: 4, cooperationTension: 1, shorttermTargetTension: 1 }
+                    incline: { $extends: Incline }
+
+npcSkills:
+  updateWhere:
+    strict: true
+    entries:
+      # Skills 1103 heavy (4.6 s), 1107 rush (5.1 s), 1110 damage-dealing hit (3.1 s).
+      - filter:
+          huntingZoneId: 7
+          npc.id: $CH_TORPID_KUMAS
+          id: $CH_INDOLENT_KUMAS_HEAVY_ATK_MOVE_ATK_ATK02
+        changes:
+          totalAtk: { multiply: 2 }
+  upsert:
+    - huntingZoneId: 7
+      templateId: 4
+      skillId: 9001
+      $extends: mech-hp-steps.HpStepSkill
+      $with:
+        HP: "0.6"
+        MARKER_ID: 99288060
+        PHASE_BUFF_ID: 99288062
+        PARENT_ID: 30067000
+        TIME_RATE: 1.4
+        RETURN_ANIM_SET: $KUMAS_ANIM_SET
+        STAGE_ANIM_SET: $KUMAS_ANIM_SET
+        SUCCESS_ANIM_SET: $KUMAS_ANIM_SET
+        READ_ONLY_DURATION: 5700.0
+        HIT_TIME: 1995
+      # A roar is not a free damage window: it cannot be staggered and takes a third of the damage.
+      resistance:
+        startTime: 0
+        endTime: 5750
+        miniRes: 9999999.0
+        basicRes: 9999999.0
+        basicIncRes: 0
+        damageRes: 0.35
+    - huntingZoneId: 7
+      templateId: 4
+      skillId: 9002
+      $extends: mech-hp-steps.HpStepSkill
+      $with:
+        HP: "0.3"
+        MARKER_ID: 99288061
+        PHASE_BUFF_ID: 99288062
+        PARENT_ID: 30067000
+        TIME_RATE: 1.4
+        RETURN_ANIM_SET: $KUMAS_ANIM_SET
+        STAGE_ANIM_SET: $KUMAS_ANIM_SET
+        SUCCESS_ANIM_SET: $KUMAS_ANIM_SET
+        READ_ONLY_DURATION: 5700.0
+        HIT_TIME: 1995
+      # A roar is not a free damage window: it cannot be staggered and takes a third of the damage.
+      resistance:
+        startTime: 0
+        endTime: 5750
+        miniRes: 9999999.0
+        basicRes: 9999999.0
+        basicIncRes: 0
+        damageRes: 0.35
+    - huntingZoneId: 7
+      templateId: 2000
+      skillId: 9001
+      $extends: mech-hp-steps.HpStepSkill
+      $with:
+        HP: "0.6"
+        MARKER_ID: 99288060
+        PHASE_BUFF_ID: 99288062
+        PARENT_ID: 30067000
+        TIME_RATE: 1.4
+        RETURN_ANIM_SET: $KUMAS_ANIM_SET
+        STAGE_ANIM_SET: $KUMAS_ANIM_SET
+        SUCCESS_ANIM_SET: $KUMAS_ANIM_SET
+        READ_ONLY_DURATION: 5700.0
+        HIT_TIME: 1995
+      # A roar is not a free damage window: it cannot be staggered and takes a third of the damage.
+      resistance:
+        startTime: 0
+        endTime: 5750
+        miniRes: 9999999.0
+        basicRes: 9999999.0
+        basicIncRes: 0
+        damageRes: 0.35
+    - huntingZoneId: 7
+      templateId: 2000
+      skillId: 9002
+      $extends: mech-hp-steps.HpStepSkill
+      $with:
+        HP: "0.3"
+        MARKER_ID: 99288061
+        PHASE_BUFF_ID: 99288062
+        PARENT_ID: 30067000
+        TIME_RATE: 1.4
+        RETURN_ANIM_SET: $KUMAS_ANIM_SET
+        STAGE_ANIM_SET: $KUMAS_ANIM_SET
+        SUCCESS_ANIM_SET: $KUMAS_ANIM_SET
+        READ_ONLY_DURATION: 5700.0
+        HIT_TIME: 1995
+      # A roar is not a free damage window: it cannot be staggered and takes a third of the damage.
+      resistance:
+        startTime: 0
+        endTime: 5750
+        miniRes: 9999999.0
+        basicRes: 9999999.0
+        basicIncRes: 0
+        damageRes: 0.35

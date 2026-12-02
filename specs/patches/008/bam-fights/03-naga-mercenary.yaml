@@ -1,0 +1,240 @@
+# The Naga Mercenary of the Celestial Hills takes the BAM base: HP phases at 60 and 30% and a rage
+# gauge sized to its health. Its moveset stays vanilla: its sword wave and its ultimates are left
+# unused, for the nagas of later regions.
+#
+# Its magic orb is a signature move: it lands just under a full health bar while the fight is new and
+# kills once the phase buff has stacked twice. The orb also answers a healer, a raise or a player
+# standing far off, and the triple jump leaps at a random player.
+#
+# The rage gauge is a fixed amount the fight fills, not a share of health, so it is set to a quarter
+# of the health its zone's balance spec gives it. A change to that health changes this value too.
+#
+# AI 1 is this monster's alone, so it is changed in place.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+imports:
+  - from: mech-hp-steps
+  - from: npc-ids
+    use:
+      variables:
+        - CH_NAGA_MERCENARY
+  - from: npc-skill-ids
+    use:
+      variables:
+        - CH_NAGA_MERCENARY_MAGIC_ORB
+
+variables:
+  NAGA_ANIM_SET: YuantiPirate_ANI.Anim.YuantiPirate_Anim
+
+definitions:
+  # The approach move is the AI's default: it runs when no attack qualifies, so new rows go in front
+  # of it.
+  AttackWeights:
+    addInfos:
+      - { workId: 70, prob: 0, distanceRate: 1, before: 38 }
+      - { workId: 71, prob: 0, distanceRate: 1, before: 38 }
+  StepWork:
+    normalBehaviorType: skill
+    offFlockOnNormalMode: true
+    angerBehaviorType: skill
+    offFlockOnAngerMode: true
+    distanceType: '1'
+    distanceRate: 1
+    isDirectionRevision: false
+    nextAttackProb: 0
+    nextAttackId: 0
+    nextShorttermTargetProb: 0
+    nextShorttermTargetId: 0
+    noCancelNextAttackByAggroChanged: true
+    msgImmediately: false
+    msg: [0]
+    msgProb: 0
+  # No combat time and no defence count: any combat-time value, 0 included, makes the server also fire
+  # the interrupt on a timer at the pull, which spends its cooldown before the health gets there.
+  StepCut:
+    coolTime: 10000000
+  # A short-term entry aims one attack at a player other than the tank: one who just healed or
+  # raised, the farthest one, or one at random. The threat list is untouched, so the next attack
+  # goes back to the tank, and the target ring shows who it is aimed at.
+  PartyPressure:
+    showSTMark: true
+    msgImmediately: false
+    msg: [0]
+    msgProb: 0
+  Incline:
+    attackProb: 1
+    cooperationProb: 0
+    shorttermTargetProb: 1
+    avoidProb: 0
+    moveProb: 0
+    socialProb: 0
+
+npcs:
+  update:
+    - huntingZoneId: 7
+      id: 1
+      changes:
+        anger:
+          gaugeSize: 496510
+
+ai:
+  update:
+    - huntingZoneId: 7
+      id: 1
+      changes:
+        upsertAttackWorks:
+          - id: 70
+            $extends: mech-hp-steps.HpStepWork
+            $with: { HP: "0.6", SKILL: 9001 }
+          - id: 71
+            $extends: mech-hp-steps.HpStepWork
+            $with: { HP: "0.3", SKILL: 9002 }
+        updateAttackTensions:
+          - { id: 1, $extends: AttackWeights }
+          - { id: 2, $extends: AttackWeights }
+          - { id: 3, $extends: AttackWeights }
+          - { id: 4, $extends: AttackWeights }
+        upsertStWorks:
+          - id: 10
+            $extends: mech-hp-steps.HpStepEntry
+            $with: { HP: "0.6", MARKER_KIND: 49991, WORK: 70 }
+          - id: 11
+            $extends: mech-hp-steps.HpStepEntry
+            $with: { HP: "0.3", MARKER_KIND: 49992, WORK: 71 }
+          # The ring marks a player picked for party pressure only, so the vanilla turn and tail
+          # entries do not draw it.
+          - { id: 2, showSTMark: false }
+          - { id: 3, showSTMark: false }
+          - { id: 4, showSTMark: false }
+          # Heal and resurrect checks read the player's last skill uses; category 108 is the heal
+          # family alone, so a damage dealer's self buffs do not trigger it.
+          - id: 8
+            $extends: PartyPressure
+            desc: heal punish
+            preProcess: "PcTargetBySkillCategoryUsedEx(1, 360, 1106, 0, 1, 108, 2)"
+            immediateAttackId: 4
+            coolTime: '20000'
+          - id: 12
+            $extends: PartyPressure
+            desc: resurrect punish
+            preProcess: "PcTargetBySkillCategoryUsedEx(1, 360, 1106, 0, 1, 33, 5)"
+            immediateAttackId: 4
+            coolTime: '60000'
+          - id: 13
+            $extends: PartyPressure
+            desc: farthest player punish
+            preProcess: "PcTargetByDirectionEx(1, 360, 1106, 0, 1, 1) AND GetTargetDistance() >= 500"
+            immediateAttackId: 4
+            coolTime: '30000'
+          - id: 14
+            $extends: PartyPressure
+            desc: random leap
+            preProcess: "PcTargetByAreaRandom(1, 360, 0, 640)"
+            immediateAttackId: 6
+            coolTime: '60000'
+        updateStTensions:
+          - id: 1
+            upsertInfos:
+              - { stWorkId: 10, prob: 1, before: 2 }
+              - { stWorkId: 11, prob: 1, before: 2 }
+              - { stWorkId: 8, prob: 1, before: 2 }
+              - { stWorkId: 12, prob: 1, before: 2 }
+              - { stWorkId: 13, prob: 0.5, before: 2 }
+              - { stWorkId: 14, prob: 0.3, before: 2 }
+        combatState:
+          # The client's AI schema allows one CutAllBehavior per monster, so the 30% step interrupts
+          # outright and the 60% step ends the chain at the next move. The interrupt's window runs from
+          # 30% down to zero and its cooldown lets it fire once. A second end-of-action interrupt
+          # backs it up when the boss cannot be cut, and the short-term entries catch the step on a
+          # new pull.
+          absolutelyAttack:
+            workList:
+              - { id: 1, $extends: StepWork, desc: hp step 0.6, normalBehaviorId: 9001, angerBehaviorId: 9001 }
+              - { id: 2, $extends: StepWork, desc: hp step 0.3, normalBehaviorId: 9002, angerBehaviorId: 9002 }
+            cutAllBehaviors:
+              - { id: 1, workId: 2, minHpRatio: 0.0, maxHpRatio: 0.3, $extends: StepCut }
+            cutNextAttacks:
+              - { id: 1, workId: 1, preProcess: "GetHpRatio() <= 0.6 AND IsInAbnormality(49991) == 0", coolTime: 10000 }
+              - { id: 2, workId: 2, preProcess: "GetHpRatio() <= 0.3 AND IsInAbnormality(49992) == 0", coolTime: 10000 }
+          # patternLists has no single-row key, so it is restated whole. Rage reads short-term
+          # entries too, so a step reached while enraged lands.
+          patternLists:
+            - patterns:
+                - default: true
+                  normalMode:
+                    tension: { attackTension: 1, cooperationTension: 1, shorttermTargetTension: 1 }
+                    incline: { $extends: Incline }
+                  angerMode:
+                    tension: { attackTension: 2, cooperationTension: 1, shorttermTargetTension: 1 }
+                    incline: { $extends: Incline }
+                - minHpRatio: 0.0
+                  maxHpRatio: 0.15
+                  normalMode:
+                    tension: { attackTension: 3, cooperationTension: 1, shorttermTargetTension: 1 }
+                    incline: { $extends: Incline }
+                  angerMode:
+                    tension: { attackTension: 4, cooperationTension: 1, shorttermTargetTension: 1 }
+                    incline: { $extends: Incline }
+
+npcSkills:
+  updateWhere:
+    strict: true
+    entries:
+      # Skill 1106, magic orb (4.1 s).
+      - filter:
+          huntingZoneId: 7
+          npc.id: $CH_NAGA_MERCENARY
+          id: $CH_NAGA_MERCENARY_MAGIC_ORB
+        changes:
+          totalAtk: { multiply: 1.75 }
+  upsert:
+    - huntingZoneId: 7
+      templateId: 1
+      skillId: 9001
+      $extends: mech-hp-steps.HpStepSkill
+      $with:
+        HP: "0.6"
+        MARKER_ID: 99288060
+        PHASE_BUFF_ID: 99288062
+        PARENT_ID: 30068000
+        TIME_RATE: 1.4
+        RETURN_ANIM_SET: $NAGA_ANIM_SET
+        STAGE_ANIM_SET: $NAGA_ANIM_SET
+        SUCCESS_ANIM_SET: $NAGA_ANIM_SET
+        READ_ONLY_DURATION: 5866.0
+        HIT_TIME: 2053
+      # A roar is not a free damage window: it cannot be staggered and takes a third of the damage.
+      resistance:
+        startTime: 0
+        endTime: 5900
+        miniRes: 9999999.0
+        basicRes: 9999999.0
+        basicIncRes: 0
+        damageRes: 0.35
+    - huntingZoneId: 7
+      templateId: 1
+      skillId: 9002
+      $extends: mech-hp-steps.HpStepSkill
+      $with:
+        HP: "0.3"
+        MARKER_ID: 99288061
+        PHASE_BUFF_ID: 99288062
+        PARENT_ID: 30068000
+        TIME_RATE: 1.4
+        RETURN_ANIM_SET: $NAGA_ANIM_SET
+        STAGE_ANIM_SET: $NAGA_ANIM_SET
+        SUCCESS_ANIM_SET: $NAGA_ANIM_SET
+        READ_ONLY_DURATION: 5866.0
+        HIT_TIME: 2053
+      # A roar is not a free damage window: it cannot be staggered and takes a third of the damage.
+      resistance:
+        startTime: 0
+        endTime: 5900
+        miniRes: 9999999.0
+        basicRes: 9999999.0
+        basicIncRes: 0
+        damageRes: 0.35

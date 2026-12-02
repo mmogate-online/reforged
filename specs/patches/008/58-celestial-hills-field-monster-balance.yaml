@@ -68,9 +68,6 @@ balanceProfiles:
     npcFilter:
       huntingZoneId: 7
       id:
-        - $CH_NAGA_MERCENARY
-        - $CH_INDOLENT_KUMAS
-        - $CH_TORPID_KUMAS
         - $CH_NAKARASH
         - $CH_JUGGERNAUT_MERCENARY
         - $CH_BARRAQ
@@ -79,6 +76,29 @@ balanceProfiles:
     npc:
       stat:
         maxHp: { multiply: 10 }
+        atk:   { multiply: 1 }
+
+  # The Naga Mercenary and the Kumas are fights of their own: their health is 45 times
+  # vanilla, for a fight of four to five minutes alone, stated as a factor over the value the file
+  # carries before this patch.
+  - name: CelestialHillsBams
+    npcFilter:
+      huntingZoneId: 7
+      id:
+        - $CH_NAGA_MERCENARY
+        - $CH_INDOLENT_KUMAS
+    npc:
+      stat:
+        maxHp: { multiply: 3.97208 }
+        atk:   { multiply: 1 }
+
+  - name: CelestialHillsTorpidKumas
+    npcFilter:
+      huntingZoneId: 7
+      id: $CH_TORPID_KUMAS
+    npc:
+      stat:
+        maxHp: { multiply: 4.44915665 }
         atk:   { multiply: 1 }
 
   - name: CelestialHillsLokianCaptains

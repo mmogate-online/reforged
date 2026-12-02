@@ -1,6 +1,7 @@
 # Celestial Hills (zone 7): every hostile monster's long telegraphed attacks hit hard enough to
 # punish a player who does not dodge them, by the rule of the zones before it, sized for the
-# level 22 to 25 player who arrives here; Barraq is sized by his own fight. Quick attacks and base attack are left as they are.
+# level 22 to 25 player who arrives here; Barraq, and the signature moves of the zone's BAMs, are
+# sized by their own fights. Quick attacks and base attack are left as they are.
 #
 # How hard follows how long the attack takes to play: the skill's animation length in
 # AnimationData over its timeRate. An attack of four seconds or more aims at about two thirds of
@@ -40,7 +41,7 @@ imports:
   - from: npc-skill-ids
     use:
       variables:
-        - CH_NAGA_MERCENARY_MAGIC_ORB_LONG_MOVES
+        - CH_NAGA_MERCENARY_LONG_MOVES
         - CH_RED_FANG_ORCAN_DOUBLE_LARIAT
         - CH_RED_FANG_RAGER_DOUBLE_LARIAT
         - CH_RED_FANG_KOBOLD_DASH_ATTACK
@@ -58,11 +59,11 @@ npcSkills:
   updateWhere:
     strict: true
     entries:
-      # Skills 1106 magic orb (4.1 s), 1110 and 1113 long moves (3.5 s).
+      # Skills 1110 and 1113, long moves (3.5 s).
       - filter:
           huntingZoneId: 7
           npc.id: $CH_NAGA_MERCENARY
-          id: $CH_NAGA_MERCENARY_MAGIC_ORB_LONG_MOVES
+          id: $CH_NAGA_MERCENARY_LONG_MOVES
         changes:
           totalAtk: { multiply: 2 }
       # Skill 1102, double lariat (3.4 s).
