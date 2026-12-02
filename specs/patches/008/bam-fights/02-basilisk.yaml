@@ -21,10 +21,9 @@ variables:
   BASILISK_ANIM_SET: Basilisk_ANI.Anim.Basilisk_Anim
 
 definitions:
-  # The approach move is the AI's default: it runs when no attack qualifies, so it stays last.
+  # The approach move is the AI's default: it runs when no attack qualifies, so new rows go in front
+  # of it.
   AttackWeights:
-    removeInfos:
-      - { workId: 33 }
     replaceInfos:
       - match: { workId: 16 }
         with: { workId: 16, prob: 0, distanceRate: 1 }
@@ -43,11 +42,10 @@ definitions:
       - match: { workId: 20 }
         with: { workId: 20, prob: 0, distanceRate: 0 }
     addInfos:
-      - { workId: 60, prob: 0, distanceRate: 1 }
-      - { workId: 61, prob: 0, distanceRate: 1 }
-      - { workId: 62, prob: 0, distanceRate: 1 }
-      - { workId: 63, prob: 0, distanceRate: 1 }
-      - { workId: 33, prob: 1, distanceRate: 1 }
+      - { workId: 60, prob: 0, distanceRate: 1, before: 33 }
+      - { workId: 61, prob: 0, distanceRate: 1, before: 33 }
+      - { workId: 62, prob: 0, distanceRate: 1, before: 33 }
+      - { workId: 63, prob: 0, distanceRate: 1, before: 33 }
   ChainedWork:
     normalBehaviorType: skill
     offFlockOnNormalMode: true
@@ -76,10 +74,9 @@ definitions:
     msgImmediately: false
     msg: [0]
     msgProb: 0
+  # No combat time and no defence count: any combat-time value, 0 included, makes the server also fire
+  # the interrupt on a timer at the pull, which spends its cooldown before the health gets there.
   StepCut:
-    defenceCount: 0
-    minCombatTime: 0
-    maxCombatTime: 0
     coolTime: 10000000
   Incline:
     attackProb: 1
@@ -155,19 +152,20 @@ ai:
               - { stWorkId: 10, prob: 1, before: 5 }
               - { stWorkId: 11, prob: 1, before: 5 }
         combatState:
-          # The client's AI schema allows one CutAllBehavior per monster, so the 30% step, where a
-          # party could burn it down, interrupts outright and the 60% step ends the chain at the next
-          # move. An interrupt's health window stays one point wide, as vanilla's are: its condition
-          # must turn false once it has fired. The short-term entries catch a step burst damage
-          # skipped, or a new pull.
+          # The client's AI schema allows one CutAllBehavior per monster, so the 30% step interrupts
+          # outright and the 60% step ends the chain at the next move. The interrupt's window runs from
+          # 30% down to zero and its cooldown lets it fire once. A second end-of-action interrupt
+          # backs it up when the boss cannot be cut, and the short-term entries catch the step on a
+          # new pull.
           absolutelyAttack:
             workList:
               - { id: 1, $extends: StepWork, desc: hp step 0.6, normalBehaviorId: 9001, angerBehaviorId: 9001 }
               - { id: 2, $extends: StepWork, desc: hp step 0.3, normalBehaviorId: 9002, angerBehaviorId: 9002 }
             cutAllBehaviors:
-              - { id: 1, workId: 2, minHpRatio: 0.29, maxHpRatio: 0.3, $extends: StepCut }
+              - { id: 1, workId: 2, minHpRatio: 0.0, maxHpRatio: 0.3, $extends: StepCut }
             cutNextAttacks:
               - { id: 1, workId: 1, preProcess: "GetHpRatio() <= 0.6 AND IsInAbnormality(49991) == 0", coolTime: 10000 }
+              - { id: 2, workId: 2, preProcess: "GetHpRatio() <= 0.3 AND IsInAbnormality(49992) == 0", coolTime: 10000 }
           # patternLists has no single-row key, so it is restated whole. Rage reads short-term
           # entries too, so a step reached while enraged lands.
           patternLists:

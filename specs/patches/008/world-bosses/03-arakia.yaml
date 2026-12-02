@@ -909,64 +909,55 @@ ai:
             msg: [0]
             msgProb: 0
         updateAttackTensions:
+          # New rows go in front of the default action: the AI runs the last row when no attack qualifies.
           - id: 1
-            removeInfos:
-              - {workId: 150}
             replaceInfos:
               - match: {workId: 201}
                 with: {workId: 201, prob: 0, distanceRate: 1}
             addInfos:
-              - {workId: 365, prob: 0, distanceRate: 1}
-              - {workId: 366, prob: 0, distanceRate: 1}
-              - {workId: 367, prob: 0, distanceRate: 1}
-              - {workId: 368, prob: 0, distanceRate: 1}
-              - {workId: 371, prob: 0, distanceRate: 1}
-              - {workId: 370, prob: 0, distanceRate: 1}
-              - {workId: 380, prob: 0, distanceRate: 1}
-              - {workId: 381, prob: 0, distanceRate: 1}
-              - {workId: 382, prob: 0, distanceRate: 1}
-              - {workId: 383, prob: 0, distanceRate: 1}
-              - {workId: 384, prob: 0, distanceRate: 1}
-              - {workId: 385, prob: 0, distanceRate: 1}
-              - {workId: 386, prob: 0, distanceRate: 1}
-              - {workId: 387, prob: 0, distanceRate: 1}
-              - {workId: 388, prob: 0, distanceRate: 1}
-              - {workId: 392, prob: 0, distanceRate: 1}
-              - {workId: 393, prob: 0, distanceRate: 1}
-              - {workId: 394, prob: 0, distanceRate: 1}
-              - {workId: 395, prob: 0, distanceRate: 1}
-              - {workId: 396, prob: 0, distanceRate: 1}
-              # The default action stays last: the AI runs it when no attack qualifies.
-              - {workId: 150, prob: 1, distanceRate: 1}
+              - {workId: 365, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 366, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 367, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 368, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 371, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 370, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 380, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 381, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 382, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 383, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 384, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 385, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 386, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 387, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 388, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 392, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 393, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 394, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 395, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 396, prob: 0, distanceRate: 1, before: 150}
           - id: 2
-            removeInfos:
-              - {workId: 150}
             addInfos:
-              - {workId: 365, prob: 0, distanceRate: 1}
-              - {workId: 366, prob: 0, distanceRate: 1}
-              - {workId: 367, prob: 0, distanceRate: 1}
-              - {workId: 368, prob: 0, distanceRate: 1}
-              - {workId: 371, prob: 0, distanceRate: 1}
-              - {workId: 370, prob: 0, distanceRate: 1}
-              - {workId: 380, prob: 0, distanceRate: 1}
-              - {workId: 381, prob: 0, distanceRate: 1}
-              - {workId: 382, prob: 0, distanceRate: 1}
-              - {workId: 383, prob: 0, distanceRate: 1}
-              - {workId: 384, prob: 0, distanceRate: 1}
-              - {workId: 385, prob: 0, distanceRate: 1}
-              - {workId: 386, prob: 0, distanceRate: 1}
-              - {workId: 387, prob: 0, distanceRate: 1}
-              - {workId: 388, prob: 0, distanceRate: 1}
-              - {workId: 392, prob: 0, distanceRate: 1}
-              - {workId: 393, prob: 0, distanceRate: 1}
-              - {workId: 394, prob: 0, distanceRate: 1}
-              - {workId: 395, prob: 0, distanceRate: 1}
-              - {workId: 396, prob: 0, distanceRate: 1}
-              # The default action stays last: the AI runs it when no attack qualifies.
-              - {workId: 150, prob: 1, distanceRate: 1}
+              - {workId: 365, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 366, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 367, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 368, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 371, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 370, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 380, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 381, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 382, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 383, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 384, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 385, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 386, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 387, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 388, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 392, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 393, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 394, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 395, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 396, prob: 0, distanceRate: 1, before: 150}
           - id: 3
-            removeInfos:
-              - {workId: 150}
             replaceInfos:
               - match: {workId: 201}
                 with: {workId: 201, prob: 0, distanceRate: 1}
@@ -975,57 +966,51 @@ ai:
               - match: {workId: 251}
                 with: {workId: 251, prob: 0.3, distanceRate: 0}
             addInfos:
-              - {workId: 365, prob: 0, distanceRate: 1}
-              - {workId: 366, prob: 0, distanceRate: 1}
-              - {workId: 367, prob: 0, distanceRate: 1}
-              - {workId: 368, prob: 0, distanceRate: 1}
-              - {workId: 371, prob: 0, distanceRate: 1}
-              - {workId: 370, prob: 0, distanceRate: 1}
-              - {workId: 380, prob: 0.3, distanceRate: 1}
-              - {workId: 381, prob: 0, distanceRate: 1}
-              - {workId: 382, prob: 0, distanceRate: 1}
-              - {workId: 383, prob: 0, distanceRate: 1}
-              - {workId: 384, prob: 0, distanceRate: 1}
-              - {workId: 385, prob: 0, distanceRate: 1}
-              - {workId: 386, prob: 0, distanceRate: 1}
-              - {workId: 387, prob: 0, distanceRate: 1}
-              - {workId: 388, prob: 0, distanceRate: 1}
-              - {workId: 392, prob: 0, distanceRate: 1}
-              - {workId: 393, prob: 0, distanceRate: 1}
-              - {workId: 394, prob: 0, distanceRate: 1}
-              - {workId: 395, prob: 0, distanceRate: 1}
-              - {workId: 396, prob: 0, distanceRate: 1}
-              # The default action stays last: the AI runs it when no attack qualifies.
-              - {workId: 150, prob: 1, distanceRate: 1}
+              - {workId: 365, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 366, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 367, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 368, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 371, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 370, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 380, prob: 0.3, distanceRate: 1, before: 150}
+              - {workId: 381, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 382, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 383, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 384, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 385, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 386, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 387, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 388, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 392, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 393, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 394, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 395, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 396, prob: 0, distanceRate: 1, before: 150}
           - id: 4
-            removeInfos:
-              - {workId: 150}
             replaceInfos:
               - match: {workId: 201}
                 with: {workId: 201, prob: 0, distanceRate: 1}
             addInfos:
-              - {workId: 365, prob: 0, distanceRate: 1}
-              - {workId: 366, prob: 0, distanceRate: 1}
-              - {workId: 367, prob: 0, distanceRate: 1}
-              - {workId: 368, prob: 0, distanceRate: 1}
-              - {workId: 371, prob: 0, distanceRate: 1}
-              - {workId: 370, prob: 0, distanceRate: 1}
-              - {workId: 380, prob: 0.3, distanceRate: 1}
-              - {workId: 381, prob: 0, distanceRate: 1}
-              - {workId: 382, prob: 0, distanceRate: 1}
-              - {workId: 383, prob: 0, distanceRate: 1}
-              - {workId: 384, prob: 0, distanceRate: 1}
-              - {workId: 385, prob: 0, distanceRate: 1}
-              - {workId: 386, prob: 0, distanceRate: 1}
-              - {workId: 387, prob: 0, distanceRate: 1}
-              - {workId: 388, prob: 0, distanceRate: 1}
-              - {workId: 392, prob: 0, distanceRate: 1}
-              - {workId: 393, prob: 0, distanceRate: 1}
-              - {workId: 394, prob: 0, distanceRate: 1}
-              - {workId: 395, prob: 0, distanceRate: 1}
-              - {workId: 396, prob: 0, distanceRate: 1}
-              # The default action stays last: the AI runs it when no attack qualifies.
-              - {workId: 150, prob: 1, distanceRate: 1}
+              - {workId: 365, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 366, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 367, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 368, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 371, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 370, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 380, prob: 0.3, distanceRate: 1, before: 150}
+              - {workId: 381, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 382, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 383, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 384, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 385, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 386, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 387, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 388, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 392, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 393, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 394, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 395, prob: 0, distanceRate: 1, before: 150}
+              - {workId: 396, prob: 0, distanceRate: 1, before: 150}
         upsertStWorks:
           - id: 1
             desc: 중형_원거리견제
