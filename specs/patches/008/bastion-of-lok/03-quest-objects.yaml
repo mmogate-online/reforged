@@ -2,8 +2,9 @@
 # places them and the normal mode had only their templates, so each spawn, talk condition and line
 # is the hard mode's own, moved to zone 887.
 #
-# A weapon crate takes damage only from the skill its template names, and that skill hits only the
-# hard mode's crate, so the normal mode's crate drops the restriction and any attack breaks it.
+# A weapon crate takes damage only from the explosive charge its template names, and the charge's
+# area lists the creatures it may hit, so the normal mode's crate joins that list beside the hard
+# mode's. The list is replaced whole, so both rows are stated.
 # provenance: policy
 
 spec:
@@ -17,13 +18,19 @@ imports:
         - VillagerSpawn
         - VillagerTerritory
 
-npcs:
+commonSkills:
   update:
-    - huntingZoneId: 887
-      id: 102
+    - category: Common
+      id: 60952150
       changes:
-        onlyBeShotByThisSkill:
-          skills: []
+        targetingLists:
+          - targetings:
+              - method: normal
+                areas:
+                  - targetCondition:
+                      conditions:
+                        - { huntingZoneId: 487, creatureTemplateId: 102, hpRateUnder: "0" }
+                        - { huntingZoneId: 887, creatureTemplateId: 102, hpRateUnder: "0" }
 
 territories:
   upsert:

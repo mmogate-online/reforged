@@ -3,7 +3,8 @@
 #
 # The normal mode is one continuous run. It had two start points, one on each side of a steel door
 # nothing opened, so an entry was half of the dungeon. It now has one start, and the Soulcrusher's
-# death opens the door instead of spawning an exit.
+# death plays the door cutscene and opens the door instead of spawning an exit. The teleportal lists
+# the normal mode first.
 #
 # conditions and randomStarts are replaced whole, so each list is complete here. An entry limit or
 # a battle point cost of 0 is none. The party condition is a mode flag and does not stop a lone
@@ -32,8 +33,9 @@ dungeonDatas:
               events:
                 - eventTaskGroups:
                     - eventTasks:
-                        - { type: message, string: "@dungeon:9887006", style: default, next: time, nextValue: "1" }
-                        - { type: dynamicGeo, objectId: "98887", next: none }
+                        - { type: playMovie, id: "12", next: time, nextValue: "10" }
+                        - { type: dynamicGeo, objectId: "98887", next: time, nextValue: "1" }
+                        - { type: message, string: "@dungeon:9887006", style: default, next: none }
   upsert:
     - continentId: 9887
       conditions:
@@ -47,6 +49,16 @@ dungeonDatas:
         - { type: party, value: 1 }
         - { type: levelOver, value: 20 }
         - { type: maxMemberCount, value: 5 }
+
+# The second half's old start point keeps an exit that only made sense when an entry was one half.
+territorySpawns:
+  update:
+    - huntingZoneId: 887
+      groupId: 88700018
+      territoryId: 88700194
+      npcInstanceId: 88700929
+      changes:
+        voidSpawn: true
 
 dungeonConstraints:
   update:
@@ -68,17 +80,17 @@ teleports:
     - id: 2031501
       changes:
         teleports:
-          - uniqueId: 2031501
-            desc: "비밀 기지"
-            stringId: "@rgn:9087001"
-            continentId: 9087
-            pos: "76339, 583, 310"
-            dir: ""
-            distance: 10
           - uniqueId: 2031502
             desc: "비밀 기지(1인)"
             stringId: "@rgn:9887001"
             continentId: 9887
+            pos: "76339, 583, 310"
+            dir: ""
+            distance: 10
+          - uniqueId: 2031501
+            desc: "비밀 기지"
+            stringId: "@rgn:9087001"
+            continentId: 9087
             pos: "76339, 583, 310"
             dir: ""
             distance: 10

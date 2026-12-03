@@ -1,6 +1,8 @@
 # Bastion of Lok: every hostile monster of both modes takes maxHp x10 and atk x7 over its vanilla
 # values, one factor for all, so each mode keeps the gaps its own monsters were authored with.
-# Objects and villagers are left out.
+# Objects and villagers are left out. Tetra Aniask of the normal mode takes atk x1.45 instead: its
+# original attack is about eleven times its Devan kin's, so the common factor made one basic combo
+# outweigh a whole health bar; this one puts the combo just above the Soulcrusher's heaviest blow.
 #
 # TRAP: multiply is a delta from the file's current values, not an absolute target. It is safe
 # under a whole-patch replay, which reads from the committed baseline.
@@ -69,7 +71,6 @@ balanceProfiles:
         - $BLN_DEVAN_SHAMAN
         - $BLN_DEVAN_BUTCHER
         - $BLN_DEVAN_BODYGUARD
-        - $BLN_TETRA_ANIASK
         - $BLN_SOULCRUSHER
         - $BLN_DARK_IMP_1
         - $BLN_BASTION_MYSTIC
@@ -90,6 +91,16 @@ balanceProfiles:
       stat:
         maxHp: { multiply: 10 }
         atk:   { multiply: 7 }
+
+  - name: BastionOfLokTetraAniask
+    npcFilter:
+      huntingZoneId: 887
+      id:
+        - $BLN_TETRA_ANIASK
+    npc:
+      stat:
+        maxHp: { multiply: 10 }
+        atk:   { multiply: 1.45 }
 
   - name: BastionOfLokHardMonsters
     npcFilter:

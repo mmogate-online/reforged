@@ -1,0 +1,45 @@
+# Bastion of Lok: the Vulcan calls its priest each time its health falls to a tenth, not once per
+# run, so a party that wipes and pulls the Vulcan again fights the same encounter.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+dungeonDatas:
+  update:
+    - continentId: 9887
+      changes:
+        replaceEventGroups:
+          - match:
+              type: npcHp
+              uniqueId: "887,3006"
+              value: "10"
+            group:
+              type: npcHp
+              uniqueId: "887,3006"
+              value: "10"
+              repeat: true
+              events:
+                - eventTaskGroups:
+                    - eventTasks:
+                        - { type: message, string: "@dungeon:9887005", style: alert, next: none }
+                        - { type: spawn, huntingZoneId: 887, territoryId: "88700165", next: none }
+    - continentId: 9087
+      changes:
+        replaceEventGroups:
+          - match:
+              type: npcHp
+              uniqueId: "487,3006"
+              value: "10"
+            group:
+              type: npcHp
+              uniqueId: "487,3006"
+              value: "10"
+              repeat: true
+              events:
+                - eventTaskGroups:
+                    - eventTasks:
+                        - { type: message, string: "@dungeon:9087005", style: alert, next: time, nextValue: "1" }
+                        - { type: message, string: "@dungeon:9087008", style: alert, next: none }
+                        - { type: spawn, huntingZoneId: 487, territoryId: "48700165", next: none }
