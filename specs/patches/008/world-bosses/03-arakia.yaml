@@ -623,6 +623,24 @@ abnormalityIconData:
     - abnormalityId: 99288040
       iconName: "Icon_Status.poisonstatus_Tex"
 
+# Her default action is an approach that stops at its own distance from the target, so it is set
+# inside her basic attack's reach; further out a player close to her but out of that reach got a
+# move that never moved, and she stood still. The calm approach row is shared with her brood, so
+# she gets one of her own.
+activeMoves:
+  upsert:
+    - huntingZoneId: 6
+      id: 951
+      type: 5
+      distance: 100.0
+      randomRange: 0.0
+      skillId: 1150
+  update:
+    - huntingZoneId: 6
+      id: 946
+      changes:
+        distance: 100.0
+
 npcs:
   update:
     - huntingZoneId: 6
@@ -638,6 +656,7 @@ ai:
       id: 45
       changes:
         upsertAttackWorks:
+          - { id: 150, normalBehaviorId: 951 }
           - id: 365
             $extends: mech-hp-steps.HpStepWork
             $with: { HP: "0.8", SKILL: 9001 }
