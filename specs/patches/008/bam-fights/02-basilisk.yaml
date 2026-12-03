@@ -86,6 +86,16 @@ definitions:
     moveProb: 0
     socialProb: 0
 
+# The approach move is the AI's default and it stops at its own distance from the target, so it is
+# brought inside the basic attack's reach. At the vanilla 200 a player standing within that distance
+# but out of every attack's reach got a move that never moved, and the boss stood still.
+activeMoves:
+  update:
+    - huntingZoneId: 3
+      id: 1071
+      changes:
+        distance: 100.0
+
 npcs:
   update:
     - huntingZoneId: 3
