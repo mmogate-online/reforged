@@ -1,7 +1,8 @@
 # Celestial Hills (zone 7): every hostile monster's long telegraphed attacks hit hard enough to
 # punish a player who does not dodge them, by the rule of the zones before it, sized for the
 # level 22 to 25 player who arrives here; Barraq, and the signature moves of the zone's BAMs, are
-# sized by their own fights. Quick attacks and base attack are left as they are.
+# sized by their own fights. Quick attacks and base attack are left as they are. Minions are
+# left out: small monsters that come in packs land the same long attack together.
 #
 # How hard follows how long the attack takes to play: the skill's animation length in
 # AnimationData over its timeRate. An attack of four seconds or more aims at about two thirds of
@@ -27,8 +28,6 @@ imports:
         - CH_RED_FANG_ORCAN
         - CH_RED_FANG_FIGHTER
         - CH_RED_FANG_RAGER
-        - CH_RED_FANG_KOBOLD
-        - CH_RED_FANG_KOBOLD_MINION
         - CH_LEAN_HYENA
         - CH_BLOODGUARD
         - CH_LOKIAN_LANCER
@@ -44,8 +43,6 @@ imports:
         - CH_NAGA_MERCENARY_LONG_MOVES
         - CH_RED_FANG_ORCAN_DOUBLE_LARIAT
         - CH_RED_FANG_RAGER_DOUBLE_LARIAT
-        - CH_RED_FANG_KOBOLD_DASH_ATTACK
-        - CH_RED_FANG_KOBOLD_MINION_DASH_ATTACK
         - CH_LEAN_HYENA_DASH_ATTACK
         - CH_BLOODGUARD_HEAVY
         - CH_LOKIAN_LANCER_HEAVY
@@ -80,20 +77,6 @@ npcSkills:
           id: $CH_RED_FANG_RAGER_DOUBLE_LARIAT
         changes:
           totalAtk: { multiply: 2 }
-      # Skill 1103, dash attack (5.7 s).
-      - filter:
-          huntingZoneId: 7
-          npc.id: $CH_RED_FANG_KOBOLD
-          id: $CH_RED_FANG_KOBOLD_DASH_ATTACK
-        changes:
-          totalAtk: { multiply: 14 }
-      # Skill 1103, dash attack (5.7 s).
-      - filter:
-          huntingZoneId: 7
-          npc.id: $CH_RED_FANG_KOBOLD_MINION
-          id: $CH_RED_FANG_KOBOLD_MINION_DASH_ATTACK
-        changes:
-          totalAtk: { multiply: 5 }
       # Skill 1103, dash attack (5.7 s).
       - filter:
           huntingZoneId: 7
