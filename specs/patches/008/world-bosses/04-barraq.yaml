@@ -30,6 +30,10 @@ ai:
     - huntingZoneId: 7
       id: 100
       changes:
+        # Caution is off: an aware Kumas turned toward the player as a rigid model, and its last turn
+        # ran on into the slow rise from seated it plays when the fight starts.
+        cautionState:
+          enable: false
         upsertAttackWorks:
           - id: 365
             $extends: mech-hp-steps.HpStepWork

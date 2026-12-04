@@ -1,0 +1,37 @@
+# The Kumas outside their own boss fights no longer react to a player who comes near without
+# attacking. With caution on, a Kumas turned toward an approaching player as a rigid model, and its
+# last turn ran on into the slow rise from seated it plays when a fight starts. Each AI here runs
+# only Kumas.
+# provenance: policy
+
+spec:
+  version: "1.0"
+  schema: v92
+
+ai:
+  update:
+    - huntingZoneId: 7
+      id: 29
+      changes:
+        cautionState:
+          enable: false
+    - huntingZoneId: 432
+      id: 103
+      changes:
+        cautionState:
+          enable: false
+    - huntingZoneId: 472
+      id: 103
+      changes:
+        cautionState:
+          enable: false
+    - huntingZoneId: 872
+      id: 103
+      changes:
+        cautionState:
+          enable: false
+    - huntingZoneId: 3005
+      id: 103
+      changes:
+        cautionState:
+          enable: false
