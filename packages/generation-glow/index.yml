@@ -1,0 +1,1015 @@
+# The Generation enchant glow colours, one set per weapon class, step and hand. A colour
+# tints the emitter it is written on, so a set fits the particle systems of its own class and
+# step; GenerationFlame is the red every class draws on its blade and wings from +13 to +15.
+# A FxNumber extends one set and states its own placement: fxResource, fxOffset, fxRotate,
+# fxScale, fxPlayRate and fxBoneName. Plus7 is the colour drawn at +7, Buff the colour under
+# the buff glow step; In and Out are the weaponStatus, Left and Right the weaponPosition.
+
+spec:
+  version: '1.0'
+
+definitions:
+  GenerationFlame:
+    deco1: []
+    deco2: [1.5, 0.05, 0.5, 0.8]
+    flame: [2, 0.15, 0.8, 0.5]
+    glow: [1.5, 0.05, 0.5, 2]
+    spark: [1.5, 0.6, 1.5, 1.5]
+  DualPlus7:
+    deco1: []
+    deco2: [0.1, 0.2, 0.45, 2.5]
+    flame: [0.6, 0.7, 1.5, 0.1]
+    glow: [0.1, 0.2, 0.45, 1.3]
+    spark: [1, 2.5, 2.5, 0]
+  DualPlus8:
+    deco1: []
+    deco2: [0.2, 0.5, 1, 2]
+    flame: [0.2, 0.5, 1.5, 0.2]
+    glow: [0.1, 0.1, 1.3, 1]
+    spark: [5, 3, 8, 0]
+  DualPlus9:
+    deco1: []
+    deco2: [0.2, 0.7, 1.5, 1.5]
+    flame: [0.1, 0.2, 3, 0.8]
+    glow: [0.1, 0.1, 1.3, 1.7]
+    spark: [0.3, 0.7, 7, 0]
+  DualPlus10:
+    deco1: []
+    deco2: [0.3, 0.1, 1.1, 2]
+    flame: [0.04, 0.015, 0.3, 5]
+    glow: [0.03, 0.005, 0.23, 11]
+    spark: [0.3, 0.7, 7, 0]
+  DualPlus11:
+    deco1: []
+    deco2: [0.7, 0.1, 0.6, 1.8]
+    flame: [0.11, 0.005, 0.1, 5]
+    glow: [0.11, 0.005, 0.1, 15]
+    spark: [1, 0.4, 1, 0.3]
+  DualPlus12:
+    deco1: []
+    deco2: [1.5, 0.05, 0.5, 0.8]
+    flame: [2, 0.1, 0.1, 0.3]
+    glow: [1.1, 0, 0, 2]
+    spark: [1.5, 0.3, 0.3, 1.5]
+  DualPlus13:
+    deco1: []
+    deco2: [0.7, 0.5, 0.2, 2]
+    flame: [1, 0.5, 0.2, 0.5]
+    glow: [0.7, 0.5, 0.2, 2]
+    spark: [3, 2, 1, 1.5]
+  DualPlus14:
+    deco1: []
+    deco2: [0.9, 0.3, 0.1, 2]
+    flame: [1.3, 0.3, 0.1, 0.5]
+    glow: [0.9, 0.3, 0.1, 2]
+    spark: [3, 1, 0.2, 1.5]
+  DualPlus15:
+    deco1: []
+    deco2: [0.8, 0, 0, 2]
+    flame: [1.2, 0.1, 0, 0.5]
+    glow: [0.8, 0, 0, 2]
+    spark: [3, 0.5, 0.1, 1.5]
+  DualBuffIn:
+    deco1: []
+    deco2: [7, 0, 0, 0.5]
+    flame: [0.02, 0, 0, 2.7]
+    glow: [7, 0, 0, 0.5]
+    spark: [3, 0.2, 0.1, 0.4]
+  DualBuffOut:
+    deco1: []
+    deco2: [7, 0, 0, 0.5]
+    flame: [0.02, 0, 0, 2.7]
+    glow: [7, 0, 0, 0.9]
+    spark: [3, 0.2, 0.1, 0.4]
+  LancePlus7Left:
+    deco1: [0.6, 0.7, 1.5, 0.1]
+    deco2: [0.1, 0.2, 0.45, 2]
+    flame: [0.6, 0.7, 1.5, 0.2]
+    glow: [0.1, 0.2, 0.45, 1.3]
+    spark: [1, 2.5, 2.5, 0]
+  LancePlus7Right:
+    deco1: []
+    deco2: [0.1, 0.2, 0.45, 2.5]
+    flame: [0.6, 0.7, 1.5, 0.1]
+    glow: [0.1, 0.2, 0.45, 1.3]
+    spark: [1, 2.5, 2.5, 0]
+  LancePlus8Left:
+    deco1: [0.2, 0.5, 1.5, 0.4]
+    deco2: [0.2, 0.5, 1, 2]
+    flame: [0.2, 0.5, 1.5, 0.4]
+    glow: [0.1, 0.1, 1.3, 1]
+    spark: [5, 3, 8, 0]
+  LancePlus8Right:
+    deco1: []
+    deco2: [0.2, 0.5, 1, 2]
+    flame: [0.2, 0.5, 1.5, 0.2]
+    glow: [0.1, 0.1, 1.3, 1]
+    spark: [5, 3, 8, 0]
+  LancePlus9Left:
+    deco1: [0.1, 0.2, 3, 1]
+    deco2: [0.1, 0.5, 1.5, 1.5]
+    flame: [0.1, 0.4, 3, 1]
+    glow: [0.1, 0.1, 1.3, 1.7]
+    spark: [0.3, 2, 7, 0]
+  LancePlus9Right:
+    deco1: []
+    deco2: [0.2, 0.7, 1.5, 1.5]
+    flame: [0.1, 0.2, 3, 0.8]
+    glow: [0.1, 0.1, 1.3, 1.7]
+    spark: [0.3, 0.7, 7, 0]
+  LancePlus10Left:
+    deco1: [0.04, 0.015, 0.3, 6]
+    deco2: [0.3, 0.1, 1.1, 2]
+    flame: [0.04, 0.015, 0.3, 20]
+    glow: [0.03, 0.005, 0.23, 11]
+    spark: [0.3, 0.7, 7, 0]
+  LancePlus10Right:
+    deco1: []
+    deco2: [0.3, 0.1, 1.1, 2]
+    flame: [0.04, 0.015, 0.3, 5]
+    glow: [0.03, 0.005, 0.23, 11]
+    spark: [0.3, 0.7, 7, 0]
+  LancePlus11Left:
+    deco1: [0.11, 0.005, 0.1, 6]
+    deco2: [0.7, 0.1, 0.6, 1.8]
+    flame: [0.11, 0.005, 0.1, 20]
+    glow: [0.11, 0.005, 0.1, 15]
+    spark: [1, 0.4, 1, 2]
+  LancePlus11Right:
+    deco1: []
+    deco2: [0.7, 0.1, 0.6, 1.8]
+    flame: [0.11, 0.005, 0.1, 6]
+    glow: [0.11, 0.005, 0.1, 15]
+    spark: [1, 0.4, 1, 0.5]
+  LancePlus12Left:
+    deco1: [2, 0.1, 0.1, 0.5]
+    deco2: [1.5, 0.05, 0.05, 0.8]
+    flame: [2, 0.1, 0.1, 2]
+    glow: [1.1, 0, 0, 2]
+    spark: [3, 0.2, 0.2, 5]
+  LancePlus12Right:
+    deco1: []
+    deco2: [1.5, 0.05, 0.05, 0.8]
+    flame: [2, 0.1, 0.1, 0.5]
+    glow: [1.1, 0, 0, 2]
+    spark: [1.5, 0.3, 0.3, 3]
+  LancePlus13To15:
+    deco1: [2, 0.15, 0.8, 0.5]
+    deco2: [1.5, 0.05, 0.5, 0.8]
+    flame: [2, 0.15, 0.8, 2]
+    glow: [1.5, 0.05, 0.5, 2]
+    spark: [2.5, 0.5, 1, 4]
+  LanceBuffLeftIn:
+    deco1: [0.001, 0, 0, 4]
+    deco2: [5, 0.1, 0, 0.15]
+    flame: [0.01, 0, 0, 5]
+    glow: [7, 0, 0, 0.35]
+    spark: [3, 0.2, 0.1, 0.4]
+  LanceBuffLeftOut:
+    deco1: [0.001, 0, 0, 4]
+    deco2: [5, 0.1, 0, 0.15]
+    flame: [0.01, 0, 0, 5]
+    glow: [7, 0, 0, 0.3]
+    spark: [3, 0.2, 0.1, 0.4]
+  LanceBuffRightIn:
+    deco1: []
+    deco2: [10, 0, 0, 0.3]
+    flame: [0.02, 0, 0, 2.5]
+    glow: [7, 0, 0, 0.5]
+    spark: [3, 0.2, 0.1, 0.4]
+  LanceBuffRightOut:
+    deco1: []
+    deco2: [10, 0, 0, 0.3]
+    flame: [0.02, 0, 0, 2.5]
+    glow: [7, 0, 0, 0.7]
+    spark: [3, 0.2, 0.1, 0.4]
+  GreatswordPlus7:
+    deco1: []
+    deco2: [0.1, 0.2, 0.45, 2.5]
+    flame: [0.6, 0.7, 1.5, 0.1]
+    glow: [0.1, 0.2, 0.45, 1.3]
+    spark: [1, 2.5, 2.5, 0]
+  GreatswordPlus8:
+    deco1: []
+    deco2: [0.2, 0.5, 1, 2]
+    flame: [0.2, 0.5, 1.5, 0.2]
+    glow: [0.1, 0.1, 1.3, 1]
+    spark: [5, 3, 8, 0]
+  GreatswordPlus9:
+    deco1: []
+    deco2: [0.2, 0.7, 1.5, 1.5]
+    flame: [0.1, 0.2, 3, 0.8]
+    glow: [0.1, 0.1, 1.3, 1.7]
+    spark: [0.3, 0.7, 7, 0]
+  GreatswordPlus10:
+    deco1: []
+    deco2: [0.3, 0.1, 1.1, 2]
+    flame: [0.04, 0.015, 0.3, 5]
+    glow: [0.03, 0.005, 0.23, 11]
+    spark: [0.3, 0.7, 7, 0]
+  GreatswordPlus11:
+    deco1: []
+    deco2: [0.7, 0.1, 0.6, 1.8]
+    flame: [0.11, 0.005, 0.1, 5]
+    glow: [0.11, 0.005, 0.1, 15]
+    spark: [1, 0.4, 1, 0.3]
+  GreatswordPlus12:
+    deco1: []
+    deco2: [1.5, 0.05, 0.05, 0.8]
+    flame: [2, 0.1, 0.1, 0.3]
+    glow: [1.1, 0, 0, 2]
+    spark: [1.5, 0.3, 0.3, 1.5]
+  GreatswordBuff:
+    deco1: []
+    deco2: [7, 0, 0, 0.2]
+    flame: [0.02, 0, 0, 2]
+    glow: [7, 0, 0, 0.7]
+    spark: [3, 0.2, 0.1, 0.4]
+  AxePlus7:
+    deco1: []
+    deco2: [0.1, 0.2, 0.45, 2.5]
+    flame: [0.6, 0.7, 1.5, 0.1]
+    glow: [0.1, 0.2, 0.45, 1.3]
+    spark: [1, 2.5, 2.5, 0]
+  AxePlus8:
+    deco1: []
+    deco2: [0.2, 0.5, 1, 2]
+    flame: [0.2, 0.5, 1.5, 0.2]
+    glow: [0.1, 0.1, 1.3, 1]
+    spark: [5, 3, 8, 0]
+  AxePlus9:
+    deco1: []
+    deco2: [0.2, 0.7, 1.5, 1.5]
+    flame: [0.1, 0.2, 3, 0.8]
+    glow: [0.1, 0.1, 1.3, 1.7]
+    spark: [0.3, 0.7, 7, 0]
+  AxePlus10:
+    deco1: []
+    deco2: [0.3, 0.1, 1.1, 2]
+    flame: [0.04, 0.015, 0.3, 5]
+    glow: [0.03, 0.005, 0.23, 11]
+    spark: [0.3, 0.7, 7, 0]
+  AxePlus11:
+    deco1: []
+    deco2: [0.7, 0.1, 0.6, 1.8]
+    flame: [0.11, 0.005, 0.1, 5]
+    glow: [0.11, 0.005, 0.1, 15]
+    spark: [1, 0.4, 1, 0.3]
+  AxePlus12:
+    deco1: []
+    deco2: [1.5, 0.05, 0.05, 0.8]
+    flame: [2, 0.1, 0.1, 0.3]
+    glow: [1.1, 0, 0, 2]
+    spark: [1.5, 0.3, 0.3, 1.5]
+  AxeBuff:
+    deco1: []
+    deco2: [7, 0, 0, 0.2]
+    flame: [0.02, 0, 0, 2]
+    glow: [7, 0, 0, 0.7]
+    spark: [3, 0.2, 0.1, 0.4]
+  DiscPlus7In:
+    deco1: [0.1, 0.2, 0.45, 2.5]
+    deco2: [0.1, 0.2, 0.45, 2.5]
+    flame: [0.6, 0.7, 1.5, 0.1]
+    glow: [0.1, 0.2, 0.45, 1.3]
+    spark: [0.6, 0.7, 1.5, 0.2]
+  DiscPlus7Out:
+    deco1: [0.1, 0.2, 0.45, 2.5]
+    deco2: [0.1, 0.2, 0.45, 2.5]
+    flame: [0.6, 0.7, 1.5, 0.1]
+    glow: [0.1, 0.2, 0.45, 1.3]
+    spark: [1, 2.5, 2.5, 0]
+  DiscPlus8In:
+    deco1: [0.2, 0.5, 1, 2]
+    deco2: [0.2, 0.5, 1, 2]
+    flame: [0.2, 0.5, 1.5, 0.4]
+    glow: [0.1, 0.1, 1.3, 1]
+    spark: [0.2, 0.5, 1.5, 0.4]
+  DiscPlus8Out:
+    deco1: [0.2, 0.5, 1, 2]
+    deco2: [0.2, 0.5, 1, 2]
+    flame: [0.2, 0.5, 1.5, 0.4]
+    glow: [0.1, 0.1, 1.3, 1]
+    spark: [5, 3, 8, 0]
+  DiscPlus9In:
+    deco1: [0.2, 0.7, 1.5, 1.5]
+    deco2: [0.2, 0.7, 1.5, 1.5]
+    flame: [0, 0.2, 3, 2]
+    glow: [0.1, 0.1, 1.3, 3]
+    spark: [0.3, 0.7, 7, 1]
+  DiscPlus9Out:
+    deco1: [0.2, 0.7, 1.5, 1.5]
+    deco2: [0.2, 0.7, 1.5, 1.5]
+    flame: [0, 0.2, 3, 2]
+    glow: [0.1, 0.1, 1.3, 3]
+    spark: [0.3, 0.7, 7, 0]
+  DiscPlus10In:
+    deco1: [0.3, 0.1, 1.1, 2]
+    deco2: [0.3, 0.1, 1.1, 2]
+    flame: [0.04, 0.015, 0.3, 9]
+    glow: [0.03, 0.005, 0.23, 11]
+    spark: [0.04, 0.015, 0.3, 9]
+  DiscPlus10Out:
+    deco1: [0.3, 0.1, 1.1, 2]
+    deco2: [0.3, 0.1, 1.1, 2]
+    flame: [0.04, 0.015, 0.3, 9]
+    glow: [0.03, 0.005, 0.23, 11]
+    spark: [0.3, 0.7, 7, 0]
+  DiscPlus11In:
+    deco1: [0.7, 0.1, 0.6, 1.8]
+    deco2: [0.7, 0.1, 0.6, 1.8]
+    flame: [0.11, 0.005, 0.1, 8.5]
+    glow: [0.11, 0.005, 0.1, 15]
+    spark: [0.11, 0.005, 0.1, 5]
+  DiscPlus11Out:
+    deco1: [0.7, 0.1, 0.6, 1.8]
+    deco2: [0.7, 0.1, 0.6, 1.8]
+    flame: [0.11, 0.005, 0.1, 5]
+    glow: [0.11, 0.005, 0.1, 15]
+    spark: [1, 0.4, 1, 0.6]
+  DiscPlus12In:
+    deco1: [1.5, 0.05, 0.05, 0.8]
+    deco2: [1.5, 0.05, 0.05, 0.8]
+    flame: [2, 0.1, 0.1, 0.6]
+    glow: [1.1, 0, 0, 2]
+    spark: [2, 0.1, 0.1, 0.4]
+  DiscPlus12Out:
+    deco1: [1.5, 0.05, 0.05, 0.8]
+    deco2: [1.5, 0.05, 0.05, 0.8]
+    flame: [2, 0.1, 0.1, 0.3]
+    glow: [1.1, 0, 0, 2]
+    spark: [1.5, 0.3, 0.3, 1.5]
+  DiscPlus13To15In:
+    deco1: [1.5, 0.05, 0.5, 0.8]
+    deco2: [1.5, 0.05, 0.5, 0.8]
+    flame: [2, 0.15, 0.8, 1.5]
+    glow: [1.5, 0.05, 0.5, 2]
+    spark: [2.5, 0.5, 1, 2]
+  DiscPlus13To15Out:
+    deco1: [1.5, 0.05, 0.5, 0.8]
+    deco2: [1.5, 0.05, 0.5, 0.8]
+    flame: [2, 0.15, 0.8, 0.5]
+    glow: [1.5, 0.05, 0.5, 2]
+    spark: [2.5, 0.5, 1, 4]
+  DiscBuffIn:
+    deco1: [5, 0.1, 0, 0.07]
+    deco2: [4.5, 0.1, 0, 0.7]
+    flame: [0.08, 0, 0, 80]
+    glow: [7, 0, 0, 0.3]
+    spark: [3.3, 0.2, 0.1, 0.1]
+  DiscBuffOut:
+    deco1: [5, 0.1, 0, 0.07]
+    deco2: [4.5, 0.1, 0, 0.7]
+    flame: [0.015, 0, 0, 4.5]
+    glow: [7, 0, 0, 0.2]
+    spark: [3, 0.2, 0.1, 0.4]
+  BowPlus7In:
+    deco1: [0.6, 0.7, 1.5, 0.1]
+    deco2: [0.6, 0.7, 1.5, 0.1]
+    flame: [0.6, 0.7, 1.5, 0.1]
+    glow: [0.1, 0.2, 0.45, 1.3]
+    spark: [1, 2.5, 2.5, 0]
+  BowPlus7Out:
+    deco1: [0.6, 0.7, 1.5, 0.2]
+    deco2: [0.1, 0.2, 0.45, 2.5]
+    flame: [0.6, 0.7, 1.5, 0.1]
+    glow: [0.1, 0.2, 0.45, 1.3]
+    spark: [1, 2.5, 2.5, 0]
+  BowPlus8In:
+    deco1: [0.2, 0.5, 1.5, 0.2]
+    deco2: [0.2, 0.5, 1.5, 0.2]
+    flame: [0.2, 0.5, 1.5, 0.2]
+    glow: [0.1, 0.1, 1.3, 1]
+    spark: [5, 3, 8, 0]
+  BowPlus8Out:
+    deco1: [0.2, 0.5, 1.5, 0.5]
+    deco2: [0.2, 0.5, 1, 2]
+    flame: [0.2, 0.5, 1.5, 0.2]
+    glow: [0.1, 0.1, 1.3, 1]
+    spark: [5, 3, 8, 0]
+  BowPlus9In:
+    deco1: [0, 0.2, 3, 2]
+    deco2: [0, 0.2, 3, 2]
+    flame: [0, 0.2, 3, 2]
+    glow: [0.1, 0.1, 1.3, 3]
+    spark: [0.3, 0.7, 7, 0]
+  BowPlus9Out:
+    deco1: [0, 0.2, 3, 4]
+    deco2: [0.2, 0.7, 1.5, 1.5]
+    flame: [0, 0.2, 3, 2]
+    glow: [0.1, 0.1, 1.3, 3]
+    spark: [0.3, 0.7, 7, 0]
+  BowPlus10In:
+    deco1: [0.04, 0.015, 0.3, 10]
+    deco2: [0.04, 0.015, 0.3, 10]
+    flame: [0.04, 0.015, 0.3, 10]
+    glow: [0.03, 0.005, 0.23, 11]
+    spark: [0.3, 0.7, 7, 0]
+  BowPlus10Out:
+    deco1: [0.04, 0.015, 0.3, 40]
+    deco2: [0.3, 0.1, 1.1, 2]
+    flame: [0.04, 0.015, 0.3, 15]
+    glow: [0.03, 0.005, 0.23, 11]
+    spark: [0.3, 0.7, 7, 0]
+  BowPlus11In:
+    deco1: [0.11, 0.005, 0.1, 5]
+    deco2: [0.11, 0.005, 0.1, 5]
+    flame: [0.11, 0.005, 0.1, 5]
+    glow: [0.11, 0.005, 0.1, 15]
+    spark: [1, 0.4, 1, 0.3]
+  BowPlus11Out:
+    deco1: [0.15, 0.01, 0.1, 10]
+    deco2: [0.7, 0.1, 0.6, 1.8]
+    flame: [0.11, 0.005, 0.1, 5]
+    glow: [0.11, 0.005, 0.1, 15]
+    spark: [1, 0.4, 1, 0.6]
+  BowPlus12In:
+    deco1: [2, 0.1, 0.1, 0.3]
+    deco2: [2, 0.1, 0.1, 0.3]
+    flame: [2, 0.1, 0.1, 0.3]
+    glow: [1.1, 0, 0, 2]
+    spark: [1.5, 0.3, 0.3, 1.5]
+  BowPlus12Out:
+    deco1: [2, 0.1, 0.1, 1]
+    deco2: [1.5, 0.05, 0.05, 0.8]
+    flame: [2, 0.1, 0.1, 0.2]
+    glow: [1.1, 0, 0, 2]
+    spark: [1.5, 0.3, 0.3, 2]
+  BowPlus13To15In:
+    deco1: [2, 0.15, 0.8, 0.5]
+    deco2: [2, 0.15, 0.8, 0.5]
+    flame: [2, 0.15, 0.8, 0.5]
+    glow: [1.5, 0.05, 0.5, 2]
+    spark: [1.5, 0.6, 1.5, 1.5]
+  BowPlus13To15Out:
+    deco1: [1.5, 0.05, 0.5, 2]
+    deco2: [1.5, 0.05, 0.5, 0.8]
+    flame: [2, 0.15, 0.8, 0.5]
+    glow: [1.5, 0.05, 0.5, 2]
+    spark: [1.5, 0.6, 1.5, 1.5]
+  BowBuffIn:
+    deco1: [0.03, 0, 0, 2.1]
+    deco2: []
+    flame: [0.02, 0, 0, 2.1]
+    glow: [7, 0, 0, 0.5]
+    spark: [3, 0.2, 0.1, 0.4]
+  BowBuffOut:
+    deco1: [0.3, 0, 0.01, 0.1]
+    deco2: [7, 0, 0, 0.3]
+    flame: [0.02, 0, 0, 2.1]
+    glow: [7, 0, 0, 0.5]
+    spark: [3, 0.2, 0.1, 0.4]
+  StaffPlus7:
+    deco1: []
+    deco2: [0.1, 0.2, 0.45, 2.5]
+    flame: [0.6, 0.7, 1.5, 0.1]
+    glow: [0.1, 0.2, 0.45, 1.3]
+    spark: [1, 2.5, 2.5, 0]
+  StaffPlus8:
+    deco1: []
+    deco2: [0.2, 0.5, 1, 2]
+    flame: [0.2, 0.5, 1.5, 0.2]
+    glow: [0.1, 0.1, 1.3, 1]
+    spark: [5, 3, 8, 0]
+  StaffPlus9:
+    deco1: []
+    deco2: [0.2, 0.7, 1.5, 1.5]
+    flame: [0.1, 0.2, 3, 0.8]
+    glow: [0.1, 0.1, 1.3, 1.7]
+    spark: [0.3, 0.7, 7, 0]
+  StaffPlus10:
+    deco1: []
+    deco2: [0.3, 0.1, 1.1, 2]
+    flame: [0.04, 0.015, 0.3, 5]
+    glow: [0.03, 0.005, 0.23, 11]
+    spark: [0.3, 0.7, 7, 0]
+  StaffPlus11:
+    deco1: []
+    deco2: [0.7, 0.1, 0.6, 1.8]
+    flame: [0.11, 0.005, 0.1, 5]
+    glow: [0.11, 0.005, 0.1, 15]
+    spark: [1, 0.4, 1, 0.6]
+  StaffPlus12:
+    deco1: []
+    deco2: [1.5, 0.05, 0.05, 0.8]
+    flame: [2, 0.1, 0.1, 0.3]
+    glow: [1.1, 0, 0, 2]
+    spark: [1.5, 0.3, 0.3, 3]
+  StaffBuffIn:
+    deco1: []
+    deco2: [7, 0, 0, 0.3]
+    flame: [0.02, 0, 0, 2]
+    glow: [7, 0, 0, 0.5]
+    spark: [3, 0.2, 0.1, 0.4]
+  StaffBuffOut:
+    deco1: []
+    deco2: [7, 0, 0, 0.2]
+    flame: [0.02, 0, 0, 2]
+    glow: [7, 0, 0, 0.5]
+    spark: [3, 0.2, 0.1, 0.4]
+  RodPlus7:
+    deco1: []
+    deco2: [0.1, 0.2, 0.45, 2.5]
+    flame: [0.6, 0.7, 1.5, 0.1]
+    glow: [0.1, 0.2, 0.45, 1.3]
+    spark: [1, 2.5, 2.5, 0]
+  RodPlus8:
+    deco1: []
+    deco2: [0.2, 0.5, 1, 2]
+    flame: [0.2, 0.5, 1.5, 0.2]
+    glow: [0.1, 0.1, 1.3, 1]
+    spark: [5, 3, 8, 0]
+  RodPlus9:
+    deco1: []
+    deco2: [0.2, 0.7, 1.5, 1.5]
+    flame: [0.1, 0.2, 3, 0.8]
+    glow: [0.1, 0.1, 1.3, 1.7]
+    spark: [0.3, 0.7, 7, 0]
+  RodPlus10:
+    deco1: []
+    deco2: [0.3, 0.1, 1.1, 2]
+    flame: [0.04, 0.015, 0.3, 5]
+    glow: [0.03, 0.005, 0.23, 11]
+    spark: [0.3, 0.7, 7, 0]
+  RodPlus11:
+    deco1: []
+    deco2: [0.7, 0.1, 0.6, 1.8]
+    flame: [0.11, 0.005, 0.1, 5]
+    glow: [0.11, 0.005, 0.1, 15]
+    spark: [1, 0.4, 1, 0.6]
+  RodPlus12:
+    deco1: []
+    deco2: [1.5, 0.05, 0.05, 0.8]
+    flame: [2, 0.1, 0.1, 0.3]
+    glow: [1.1, 0, 0, 2]
+    spark: [1.5, 0.3, 0.3, 3]
+  RodBuff:
+    deco1: []
+    deco2: [7, 0, 0, 0.3]
+    flame: [0.01, 0, 0, 2]
+    glow: [7, 0, 0, 0.5]
+    spark: [3, 0.2, 0.1, 0.4]
+  BlasterPlus7:
+    deco1: [0.1, 0.2, 0.45, 2.5]
+    deco2: []
+    flame: [0.6, 0.7, 1.5, 0.1]
+    glow: [0.1, 0.2, 0.45, 1.3]
+    spark: [1, 2.5, 2.5, 0]
+  BlasterPlus8:
+    deco1: [0.2, 0.5, 1, 2]
+    deco2: []
+    flame: [0.2, 0.5, 1.5, 0.2]
+    glow: [0.1, 0.1, 1.3, 1]
+    spark: [5, 3, 8, 0]
+  BlasterPlus9:
+    deco1: [0.2, 0.7, 1.5, 1.5]
+    deco2: []
+    flame: [0.1, 0.2, 3, 0.8]
+    glow: [0.1, 0.1, 1.3, 1.7]
+    spark: [0.3, 0.7, 7, 0]
+  BlasterPlus10:
+    deco1: [0.3, 0.1, 1.1, 2]
+    deco2: []
+    flame: [0.04, 0.015, 0.3, 5]
+    glow: [0.03, 0.005, 0.23, 11]
+    spark: [0.3, 0.7, 7, 0]
+  BlasterPlus11:
+    deco1: [0.7, 0.1, 0.6, 1.8]
+    deco2: []
+    flame: [0.11, 0.005, 0.1, 5]
+    glow: [0.11, 0.005, 0.1, 15]
+    spark: [1, 0.4, 1, 0.6]
+  BlasterPlus12:
+    deco1: [1.5, 0.05, 0.05, 0.8]
+    deco2: []
+    flame: [2, 0.1, 0.1, 0.3]
+    glow: [1.1, 0, 0, 2]
+    spark: [1.5, 0.3, 0.3, 3]
+  BlasterPlus13:
+    deco1: []
+    deco2: [0.7, 0.5, 0.2, 2]
+    flame: [1, 0.5, 0.2, 0.5]
+    glow: [0.7, 0.5, 0.2, 2]
+    spark: [3, 2, 1, 1.5]
+  BlasterPlus14:
+    deco1: []
+    deco2: [0.9, 0.3, 0.1, 2]
+    flame: [1.3, 0.3, 0.1, 0.5]
+    glow: [0.9, 0.3, 0.1, 2]
+    spark: [3, 1, 0.2, 1.5]
+  BlasterPlus15:
+    deco1: []
+    deco2: [0.8, 0, 0, 2]
+    flame: [1.2, 0.1, 0, 0.5]
+    glow: [0.8, 0, 0, 2]
+    spark: [3, 0.5, 0.1, 1.5]
+  BlasterBuffIn:
+    deco1: []
+    deco2: [7, 0, 0, 0.5]
+    flame: [0.02, 0, 0, 2.7]
+    glow: [7, 0, 0, 0.5]
+    spark: [3, 0.2, 0.1, 0.4]
+  BlasterBuffOut:
+    deco1: []
+    deco2: [7, 0, 0, 0.5]
+    flame: [0.02, 0, 0, 2.7]
+    glow: [7, 0, 0, 0.9]
+    spark: [3, 0.2, 0.1, 0.4]
+  GauntletPlus7:
+    deco1: []
+    deco2: [0.1, 0.2, 0.45, 2.5]
+    flame: [0.6, 0.7, 1.5, 0.1]
+    glow: [0.1, 0.2, 0.45, 1.3]
+    spark: [1, 2.5, 2.5, 0]
+  GauntletPlus8:
+    deco1: []
+    deco2: [0.2, 0.5, 1, 2]
+    flame: [0.2, 0.5, 1.5, 0.2]
+    glow: [0.1, 0.1, 1.3, 1]
+    spark: [5, 3, 8, 0]
+  GauntletPlus9:
+    deco1: []
+    deco2: [0.2, 0.7, 1.5, 1.5]
+    flame: [0.1, 0.2, 3, 0.8]
+    glow: [0.1, 0.1, 1.3, 1.7]
+    spark: [0.3, 0.7, 7, 0]
+  GauntletPlus10:
+    deco1: []
+    deco2: [0.3, 0.1, 1.1, 2]
+    flame: [0.04, 0.015, 0.3, 5]
+    glow: [0.03, 0.005, 0.23, 11]
+    spark: [0.3, 0.7, 7, 0]
+  GauntletPlus11:
+    deco1: []
+    deco2: [0.7, 0.1, 0.6, 1.8]
+    flame: [0.11, 0.005, 0.1, 5]
+    glow: [0.11, 0.005, 0.1, 15]
+    spark: [1, 0.4, 1, 0.3]
+  GauntletPlus12:
+    deco1: []
+    deco2: [1.5, 0.05, 0.5, 0.8]
+    flame: [2, 0.1, 0.1, 0.3]
+    glow: [1.1, 0, 0, 2]
+    spark: [1.5, 0.3, 0.3, 1.5]
+  GauntletPlus13:
+    deco1: [1.5, 0.05, 0.05, 0.8]
+    deco2: [0.7, 0.5, 0.2, 2]
+    flame: [2, 0.1, 0.1, 0.5]
+    glow: [1.63, 0.5, 0.06, 2]
+    spark: [1.5, 0.3, 0.3, 1.5]
+  GauntletPlus14:
+    deco1: [1.5, 0.05, 0.05, 0.8]
+    deco2: [0.9, 0.3, 0.1, 2]
+    flame: [2, 0.1, 0.1, 0.5]
+    glow: [2.7, 0.18, 0.01, 2]
+    spark: [1.5, 0.3, 0.3, 1.5]
+  GauntletPlus15:
+    deco1: [1.5, 0.05, 0.05, 0.8]
+    deco2: [0.8, 0, 0, 2]
+    flame: [2, 0.1, 0.1, 0.5]
+    glow: [2.13, 0, 0, 2]
+    spark: [1.5, 0.3, 0.3, 1.5]
+  GauntletBuffLeft:
+    deco1: [0.001, 0, 0, 4]
+    deco2: [5, 0.1, 0, 0.15]
+    flame: [0.01, 0, 0, 5]
+    glow: [7, 0, 0, 0.3]
+    spark: [3, 0.2, 0.1, 0.4]
+  GauntletBuffRightIn:
+    deco1: []
+    deco2: [10, 0, 0, 0.3]
+    flame: [0.02, 0, 0, 2.5]
+    glow: [7, 0, 0, 0.5]
+    spark: [3, 0.2, 0.1, 0.4]
+  GauntletBuffRightOut:
+    deco1: []
+    deco2: [10, 0, 0, 0.3]
+    flame: [0.02, 0, 0, 2.5]
+    glow: [7, 0, 0, 0.55]
+    spark: [3, 0.2, 0.1, 0.4]
+  ShurikenPlus7In:
+    deco1: [0.1, 0.2, 0.45, 2.5]
+    deco2: [0.1, 0.2, 0.45, 2.5]
+    flame: [0.6, 0.7, 1.5, 0.1]
+    glow: [0.1, 0.2, 0.45, 1.3]
+    spark: [0.6, 0.7, 1.5, 0.2]
+  ShurikenPlus7Out:
+    deco1: [0.1, 0.2, 0.45, 2.5]
+    deco2: [0.1, 0.2, 0.45, 2.5]
+    flame: [0.6, 0.7, 1.5, 0.1]
+    glow: [0.1, 0.2, 0.45, 1.3]
+    spark: [1, 2.5, 2.5, 0]
+  ShurikenPlus8In:
+    deco1: [0.2, 0.5, 1, 2]
+    deco2: [0.2, 0.5, 1, 2]
+    flame: [0.2, 0.5, 1.5, 0.4]
+    glow: [0.1, 0.1, 1.3, 1]
+    spark: [0.2, 0.5, 1.5, 0.4]
+  ShurikenPlus8Out:
+    deco1: [0.2, 0.5, 1, 2]
+    deco2: [0.2, 0.5, 1, 2]
+    flame: [0.2, 0.5, 1.5, 0.4]
+    glow: [0.1, 0.1, 1.3, 1]
+    spark: [5, 3, 8, 0]
+  ShurikenPlus9In:
+    deco1: [0.2, 0.7, 1.5, 1.5]
+    deco2: [0.2, 0.7, 1.5, 1.5]
+    flame: [0, 0.2, 3, 2]
+    glow: [0.1, 0.1, 1.3, 3]
+    spark: [0.3, 0.7, 7, 1]
+  ShurikenPlus9Out:
+    deco1: [0.2, 0.7, 1.5, 1.5]
+    deco2: [0.2, 0.7, 1.5, 1.5]
+    flame: [0, 0.2, 3, 2]
+    glow: [0.1, 0.1, 1.3, 3]
+    spark: [0.3, 0.7, 7, 0]
+  ShurikenPlus10In:
+    deco1: [0.3, 0.1, 1.1, 2]
+    deco2: [0.3, 0.1, 1.1, 2]
+    flame: [0.04, 0.015, 0.3, 9]
+    glow: [0.03, 0.005, 0.23, 11]
+    spark: [0.04, 0.015, 0.3, 9]
+  ShurikenPlus10Out:
+    deco1: [0.3, 0.1, 1.1, 2]
+    deco2: [0.3, 0.1, 1.1, 2]
+    flame: [0.04, 0.015, 0.3, 9]
+    glow: [0.03, 0.005, 0.23, 11]
+    spark: [0.3, 0.7, 7, 0]
+  ShurikenPlus11In:
+    deco1: [0.7, 0.1, 0.6, 1.8]
+    deco2: [0.7, 0.1, 0.6, 1.8]
+    flame: [0.11, 0.005, 0.1, 8.5]
+    glow: [0.11, 0.005, 0.1, 15]
+    spark: [0.11, 0.005, 0.1, 5]
+  ShurikenPlus11Out:
+    deco1: [0.7, 0.1, 0.6, 1.8]
+    deco2: [0.7, 0.1, 0.6, 1.8]
+    flame: [0.11, 0.005, 0.1, 5]
+    glow: [0.11, 0.005, 0.1, 15]
+    spark: [1, 0.4, 1, 0.6]
+  ShurikenPlus12In:
+    deco1: [1.5, 0.05, 0.05, 0.8]
+    deco2: [1.5, 0.05, 0.05, 0.8]
+    flame: [2, 0.1, 0.1, 0.6]
+    glow: [1.1, 0, 0, 2]
+    spark: [2, 0.1, 0.1, 0.4]
+  ShurikenPlus12Out:
+    deco1: [1.5, 0.05, 0.05, 0.8]
+    deco2: [1.5, 0.05, 0.05, 0.8]
+    flame: [2, 0.1, 0.1, 0.3]
+    glow: [1.1, 0, 0, 2]
+    spark: [1.5, 0.3, 0.3, 1.5]
+  ShurikenPlus13In:
+    deco1: [1.5, 0.05, 0.05, 0.8]
+    deco2: [1.5, 0.05, 0.5, 0.8]
+    flame: [2, 0.1, 0.1, 1.5]
+    glow: [3.5, 0.05, 0.14, 2]
+    spark: [1.5, 0.3, 0.3, 2]
+  ShurikenPlus13Out:
+    deco1: [1.5, 0.05, 0.05, 0.8]
+    deco2: [1.5, 0.05, 0.5, 0.8]
+    flame: [2, 0.1, 0.1, 0.5]
+    glow: [3.5, 0.05, 0.14, 2]
+    spark: [1.5, 0.3, 0.3, 4]
+  ShurikenPlus14In:
+    deco1: [1.5, 0.05, 0.05, 0.8]
+    deco2: [1.5, 0.05, 0.5, 0.8]
+    flame: [2, 0.1, 0.1, 1.5]
+    glow: [4.5, 0.03, 0.07, 2]
+    spark: [1.5, 0.3, 0.3, 2]
+  ShurikenPlus14Out:
+    deco1: [1.5, 0.05, 0.05, 0.8]
+    deco2: [1.5, 0.05, 0.5, 0.8]
+    flame: [2, 0.1, 0.1, 0.5]
+    glow: [4.5, 0.03, 0.07, 2]
+    spark: [1.5, 0.3, 0.3, 4]
+  ShurikenPlus15In:
+    deco1: [1.5, 0.05, 0.05, 0.8]
+    deco2: [1.5, 0.05, 0.5, 0.8]
+    flame: [2, 0.1, 0.1, 1.5]
+    glow: [7.5, 0, 0, 2]
+    spark: [1.5, 0.3, 0.3, 2]
+  ShurikenPlus15Out:
+    deco1: [1.5, 0.05, 0.05, 0.8]
+    deco2: [1.5, 0.05, 0.5, 0.8]
+    flame: [2, 0.1, 0.1, 0.5]
+    glow: [5, 0, 0, 2]
+    spark: [1.5, 0.3, 0.3, 4]
+  ShurikenBuffIn:
+    deco1: []
+    deco2: [7, 0, 0, 0.5]
+    flame: [0.02, 0, 0, 2.7]
+    glow: [7, 0, 0, 0.5]
+    spark: [3, 0.2, 0.1, 0.4]
+  ShurikenBuffOut:
+    deco1: []
+    deco2: [7, 0, 0, 0.5]
+    flame: [0.02, 0, 0, 2.7]
+    glow: [7, 0, 0, 0.9]
+    spark: [3, 0.2, 0.1, 0.4]
+  GlaivePlus7:
+    deco1: []
+    deco2: [0.1, 0.2, 0.45, 2.5]
+    flame: [0.6, 0.7, 1.5, 0.1]
+    glow: [0.1, 0.2, 0.45, 1.3]
+    spark: [1, 2.5, 2.5, 0]
+  GlaivePlus8:
+    deco1: []
+    deco2: [0.2, 0.5, 1, 2]
+    flame: [0.2, 0.5, 1.5, 0.2]
+    glow: [0.1, 0.1, 1.3, 1]
+    spark: [5, 3, 8, 0]
+  GlaivePlus9:
+    deco1: []
+    deco2: [0.2, 0.7, 1.5, 1.5]
+    flame: [0.1, 0.2, 3, 0.8]
+    glow: [0.1, 0.1, 1.3, 1.7]
+    spark: [0.3, 0.7, 7, 0]
+  GlaivePlus10:
+    deco1: []
+    deco2: [0.3, 0.1, 1.1, 2]
+    flame: [0.04, 0.015, 0.3, 5]
+    glow: [0.03, 0.005, 0.23, 11]
+    spark: [0.3, 0.7, 7, 0]
+  GlaivePlus11:
+    deco1: []
+    deco2: [0.7, 0.1, 0.6, 1.8]
+    flame: [0.11, 0.005, 0.1, 6]
+    glow: [0.11, 0.005, 0.1, 15]
+    spark: [1, 0.4, 1, 0.5]
+  GlaivePlus12:
+    deco1: []
+    deco2: [1.5, 0.05, 0.05, 0.8]
+    flame: [2, 0.1, 0.1, 0.5]
+    glow: [1.1, 0, 0, 2]
+    spark: [1.5, 0.3, 0.3, 3]
+  GlaivePlus13:
+    deco1: [1.5, 0.05, 0.05, 0.8]
+    deco2: [1.5, 0.05, 0.5, 0.8]
+    flame: [2, 0.1, 0.1, 0.5]
+    glow: [3.5, 0.05, 0.14, 2]
+    spark: [1.5, 0.3, 0.3, 1.5]
+  GlaivePlus14:
+    deco1: [1.5, 0.05, 0.05, 0.8]
+    deco2: [1.5, 0.05, 0.5, 0.8]
+    flame: [2, 0.1, 0.1, 0.5]
+    glow: [4.5, 0.03, 0.07, 2]
+    spark: [1.5, 0.3, 0.3, 1.5]
+  GlaivePlus15:
+    deco1: [1.5, 0.05, 0.05, 0.8]
+    deco2: [1.5, 0.05, 0.5, 0.8]
+    flame: [2, 0.1, 0.1, 0.5]
+    glow: [4, 0, 0, 2]
+    spark: [1.5, 0.3, 0.3, 1.5]
+  GlaiveBuff:
+    deco1: []
+    deco2: [7, 0, 0, 0.2]
+    flame: [0.02, 0, 0, 2]
+    glow: [7, 0, 0, 0.7]
+    spark: [3, 0.2, 0.1, 0.4]
+
+exports:
+  definitions:
+    - GenerationFlame
+    - DualPlus7
+    - DualPlus8
+    - DualPlus9
+    - DualPlus10
+    - DualPlus11
+    - DualPlus12
+    - DualPlus13
+    - DualPlus14
+    - DualPlus15
+    - DualBuffIn
+    - DualBuffOut
+    - LancePlus7Left
+    - LancePlus7Right
+    - LancePlus8Left
+    - LancePlus8Right
+    - LancePlus9Left
+    - LancePlus9Right
+    - LancePlus10Left
+    - LancePlus10Right
+    - LancePlus11Left
+    - LancePlus11Right
+    - LancePlus12Left
+    - LancePlus12Right
+    - LancePlus13To15
+    - LanceBuffLeftIn
+    - LanceBuffLeftOut
+    - LanceBuffRightIn
+    - LanceBuffRightOut
+    - GreatswordPlus7
+    - GreatswordPlus8
+    - GreatswordPlus9
+    - GreatswordPlus10
+    - GreatswordPlus11
+    - GreatswordPlus12
+    - GreatswordBuff
+    - AxePlus7
+    - AxePlus8
+    - AxePlus9
+    - AxePlus10
+    - AxePlus11
+    - AxePlus12
+    - AxeBuff
+    - DiscPlus7In
+    - DiscPlus7Out
+    - DiscPlus8In
+    - DiscPlus8Out
+    - DiscPlus9In
+    - DiscPlus9Out
+    - DiscPlus10In
+    - DiscPlus10Out
+    - DiscPlus11In
+    - DiscPlus11Out
+    - DiscPlus12In
+    - DiscPlus12Out
+    - DiscPlus13To15In
+    - DiscPlus13To15Out
+    - DiscBuffIn
+    - DiscBuffOut
+    - BowPlus7In
+    - BowPlus7Out
+    - BowPlus8In
+    - BowPlus8Out
+    - BowPlus9In
+    - BowPlus9Out
+    - BowPlus10In
+    - BowPlus10Out
+    - BowPlus11In
+    - BowPlus11Out
+    - BowPlus12In
+    - BowPlus12Out
+    - BowPlus13To15In
+    - BowPlus13To15Out
+    - BowBuffIn
+    - BowBuffOut
+    - StaffPlus7
+    - StaffPlus8
+    - StaffPlus9
+    - StaffPlus10
+    - StaffPlus11
+    - StaffPlus12
+    - StaffBuffIn
+    - StaffBuffOut
+    - RodPlus7
+    - RodPlus8
+    - RodPlus9
+    - RodPlus10
+    - RodPlus11
+    - RodPlus12
+    - RodBuff
+    - BlasterPlus7
+    - BlasterPlus8
+    - BlasterPlus9
+    - BlasterPlus10
+    - BlasterPlus11
+    - BlasterPlus12
+    - BlasterPlus13
+    - BlasterPlus14
+    - BlasterPlus15
+    - BlasterBuffIn
+    - BlasterBuffOut
+    - GauntletPlus7
+    - GauntletPlus8
+    - GauntletPlus9
+    - GauntletPlus10
+    - GauntletPlus11
+    - GauntletPlus12
+    - GauntletPlus13
+    - GauntletPlus14
+    - GauntletPlus15
+    - GauntletBuffLeft
+    - GauntletBuffRightIn
+    - GauntletBuffRightOut
+    - ShurikenPlus7In
+    - ShurikenPlus7Out
+    - ShurikenPlus8In
+    - ShurikenPlus8Out
+    - ShurikenPlus9In
+    - ShurikenPlus9Out
+    - ShurikenPlus10In
+    - ShurikenPlus10Out
+    - ShurikenPlus11In
+    - ShurikenPlus11Out
+    - ShurikenPlus12In
+    - ShurikenPlus12Out
+    - ShurikenPlus13In
+    - ShurikenPlus13Out
+    - ShurikenPlus14In
+    - ShurikenPlus14Out
+    - ShurikenPlus15In
+    - ShurikenPlus15Out
+    - ShurikenBuffIn
+    - ShurikenBuffOut
+    - GlaivePlus7
+    - GlaivePlus8
+    - GlaivePlus9
+    - GlaivePlus10
+    - GlaivePlus11
+    - GlaivePlus12
+    - GlaivePlus13
+    - GlaivePlus14
+    - GlaivePlus15
+    - GlaiveBuff

@@ -1,0 +1,1843 @@
+# Flawless weapons draw the Generation enchant glow: blue to red from +7 to +12, flame wings
+# from +13 to +15.
+# The glow is drawn by the client alone. A weapon model's EnchantFx row holds one PerLevel per
+# drawn step, and an item's changeEnchantFxId names a ChangeEnchantFx row that remaps its real
+# step to the drawn one, the buff glow step 10001 included. The Generation look is therefore
+# added to each model row as steps 107 to 115 and 10107, which only remap row 2000 reaches, so
+# every other weapon wearing these models keeps its glow. Editing the shared steps or pointing
+# the models at a copied row would change those weapons too.
+# Brawler, Ninja and Valkyrie have no Generation glow of their own: they keep their model's base
+# glow and placement and take the colours of the nearest weapon shape (dual swords, disc, lance).
+# Their wings come from the same shapes, each kept where it sits against its donor's base glow and
+# carried onto the model's own glow frame, except two. The lance wings hang below the glaive's head
+# and show only when drawn, and the disc wings bunch at the shuriken's hub, so both wear the
+# greatsword wings: moved up the glaive's blade, and one pair spread across each shuriken blade tip.
+# From +13 their colours are rescaled: a row colour tints an emitter's own base colour, and these
+# models' particle systems are baked blue where the Generation ones are baked red, so the shared
+# values would draw purple. Their blade, spark and core emitters, which the Generation systems lack or
+# texture red, take the Generation red of +12. Steps 0 to 6 stay unlisted, so nothing is drawn below +7.
+# provenance: ported-from-v31
+
+spec:
+  version: "1.0"
+  schema: v92
+
+imports:
+  - from: generation-glow
+
+enchantFx:
+  update:
+    # Warrior: the 31.04 Generation glow
+    - id: 1001
+      changes:
+        upsertLevels:
+          - level: 107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus7, fxBoneName: "", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus7, fxBoneName: "", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus7, fxBoneName: "", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus7, fxBoneName: "", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+          - level: 108
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus8, fxBoneName: "", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus8, fxBoneName: "", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus8, fxBoneName: "", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus8, fxBoneName: "", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+          - level: 109
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus9, fxBoneName: "", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus9, fxBoneName: "", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus9, fxBoneName: "", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus9, fxBoneName: "", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+          - level: 110
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus10, fxBoneName: "", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus10, fxBoneName: "", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus10, fxBoneName: "", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus10, fxBoneName: "", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+          - level: 111
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus11, fxBoneName: "", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus11, fxBoneName: "", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus11, fxBoneName: "", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus11, fxBoneName: "", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+          - level: 112
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus12, fxBoneName: "", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus12, fxBoneName: "", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus12, fxBoneName: "", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus12, fxBoneName: "", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+          - level: 113
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus13, fxBoneName: "", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03863_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, -0.13] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus13, fxBoneName: "2.5,2.2,1.9,0.8", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03863_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, -0.13] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus13, fxBoneName: "2.5,2.2,1.9,0.8", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03863_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [-0.13, 0.13, -0.13] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus13, fxBoneName: "2.5,2.2,1.9,0.8", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03863_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [-0.13, 0.13, -0.13] }
+          - level: 114
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus14, fxBoneName: "3,1.2,0.6,0.8", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03864_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, -0.13] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus14, fxBoneName: "3,1.2,0.6,0.8", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03864_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, -0.13] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus14, fxBoneName: "3,1.2,0.6,0.8", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03864_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [-0.13, 0.13, -0.13] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus14, fxBoneName: "3,1.2,0.6,0.8", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03864_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [-0.13, 0.13, -0.13] }
+          - level: 115
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus15, fxBoneName: "3,0.2,0,0.8", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03865_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, -0.13] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualPlus15, fxBoneName: "3,0.2,0,0.8", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03865_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, -0.13] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus15, fxBoneName: "3,0.2,0,0.8", fxOffset: [0, 0, 10], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03865_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.6, 0.9] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [-0.13, 0.13, -0.13] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualPlus15, fxBoneName: "3,0.2,0,0.8", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03865_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.8, 0.6, 0.9] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1.2, 9], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [-0.13, 0.13, -0.13] }
+          - level: 10107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualBuffIn, fxBoneName: "", fxOffset: [0, 0, 13], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40386_PS_in", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.75, 0.5, 0.7] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.DualBuffOut, fxBoneName: "", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 0.9] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualBuffIn, fxBoneName: "", fxOffset: [0, 0, 13], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40386_PS_in", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.75, 0.5, 0.7] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DualBuffOut, fxBoneName: "", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 0.9] }
+    # Lancer: the 31.04 Generation glow
+    - id: 2009
+      changes:
+        upsertLevels:
+          - level: 107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus7Left, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03901_PS", fxRotate: [0, 0, 90], fxScale: [1, 1.0, 1.3] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus7Left, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03901_PS", fxRotate: [0, 0, 90], fxScale: [1, 0.9, 1.3] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.LancePlus7Right, fxBoneName: "", fxOffset: [0, 0, 5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0388_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.1, 1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.LancePlus7Right, fxBoneName: "", fxOffset: [0, 0, 12], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0388_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.2, 0.8] }
+          - level: 108
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus8Left, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03901_PS", fxRotate: [0, 0, 90], fxScale: [1, 1.0, 1.3] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus8Left, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03901_PS", fxRotate: [0, 0, 90], fxScale: [1, 0.9, 1.3] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.LancePlus8Right, fxBoneName: "", fxOffset: [0, 0, 5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0388_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.1, 1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.LancePlus8Right, fxBoneName: "", fxOffset: [0, 0, 12], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0388_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.2, 0.8] }
+          - level: 109
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus9Left, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03901_PS", fxRotate: [0, 0, 90], fxScale: [1, 1.0, 1.3] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus9Left, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03901_PS", fxRotate: [0, 0, 90], fxScale: [1, 0.9, 1.3] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.LancePlus9Right, fxBoneName: "", fxOffset: [0, 0, 5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0388_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.1, 1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.LancePlus9Right, fxBoneName: "", fxOffset: [0, 0, 12], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0388_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.2, 0.8] }
+          - level: 110
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus10Left, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03901_PS", fxRotate: [0, 0, 90], fxScale: [1, 1.0, 1.3] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus10Left, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03901_PS", fxRotate: [0, 0, 90], fxScale: [1, 0.9, 1.3] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.LancePlus10Right, fxBoneName: "", fxOffset: [0, 0, 5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0388_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.1, 1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.LancePlus10Right, fxBoneName: "", fxOffset: [0, 0, 12], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0388_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.2, 0.8] }
+          - level: 111
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus11Left, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03901_PS", fxRotate: [0, 0, 90], fxScale: [1, 1.0, 1.3] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus11Left, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03901_PS", fxRotate: [0, 0, 90], fxScale: [1, 0.9, 1.3] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.LancePlus11Right, fxBoneName: "", fxOffset: [0, 0, 5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0388_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.1, 1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.LancePlus11Right, fxBoneName: "", fxOffset: [0, 0, 12], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0388_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.2, 0.8] }
+          - level: 112
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus12Left, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03901_PS", fxRotate: [0, 0, 90], fxScale: [1, 1.0, 1.3] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus12Left, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03901_PS", fxRotate: [0, 0, 90], fxScale: [1, 0.9, 1.3] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.LancePlus12Right, fxBoneName: "", fxOffset: [0, 0, 5], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0388_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.1, 1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.LancePlus12Right, fxBoneName: "", fxOffset: [0, 0, 12], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0388_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.2, 0.8] }
+          - level: 113
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus13To15, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_039013_PS", fxRotate: [0, 0, 90], fxScale: [1, 1.0, 1.3] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, -1, 3], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Shiled.A_140619153_PS", fxRotate: [90, 0, 90], fxScale: [0.07, -0.09, 0.09] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, -1, 3], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Shiled.A_140619153_PS", fxRotate: [90, 0, 90], fxScale: [0.07, 0.09, 0.09] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus13To15, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_039013_PS", fxRotate: [0, 0, 90], fxScale: [1, 0.9, 1.3] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, -1, 2.5], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Shiled.A_140619153_PS", fxRotate: [90, 0, 90], fxScale: [0.07, -0.09, 0.09] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, -1, 2.5], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Shiled.A_140619153_PS", fxRotate: [90, 0, 90], fxScale: [0.07, 0.09, 0.09] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 5], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03883_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.1, 1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 12], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03883_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.2, 0.8] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1.5, 0.5, 3], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Lance.A_140619123_PS", fxRotate: [0, 90, 0], fxScale: [0.16, 0.16, 0.16] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1.5, 0.5, 3], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Lance.A_140619123_PS", fxRotate: [0, 90, 0], fxScale: [0.16, -0.16, 0.16] }
+          - level: 114
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus13To15, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_039014_PS", fxRotate: [0, 0, 90], fxScale: [1, 1.0, 1.3] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, -1, 3], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Shiled.A_140619154_PS", fxRotate: [90, 0, 90], fxScale: [0.07, -0.09, 0.09] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, -1, 3], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Shiled.A_140619154_PS", fxRotate: [90, 0, 90], fxScale: [0.07, 0.09, 0.09] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus13To15, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_039014_PS", fxRotate: [0, 0, 90], fxScale: [1, 0.9, 1.3] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, -1, 2.5], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Shiled.A_140619154_PS", fxRotate: [90, 0, 90], fxScale: [0.07, -0.09, 0.09] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, -1, 2.5], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Shiled.A_140619154_PS", fxRotate: [90, 0, 90], fxScale: [0.07, 0.09, 0.09] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 5], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03884_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.1, 1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 12], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03884_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.2, 0.8] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1.5, 0.5, 3], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Lance.A_140619124_PS", fxRotate: [0, 90, 0], fxScale: [0.16, 0.16, 0.16] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1.5, 0.5, 3], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Lance.A_140619124_PS", fxRotate: [0, 90, 0], fxScale: [0.16, -0.16, 0.16] }
+          - level: 115
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus13To15, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_039015_PS", fxRotate: [0, 0, 90], fxScale: [1, 1.0, 1.3] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, -1, 3], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Shiled.A_140619155_PS", fxRotate: [90, 0, 90], fxScale: [0.07, -0.09, 0.09] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, -1, 3], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Shiled.A_140619155_PS", fxRotate: [90, 0, 90], fxScale: [0.07, 0.09, 0.09] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LancePlus13To15, fxBoneName: "", fxOffset: [0, -2, 2.5], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_039015_PS", fxRotate: [0, 0, 90], fxScale: [1, 0.9, 1.3] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, -1, 2.5], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Shiled.A_140619155_PS", fxRotate: [90, 0, 90], fxScale: [0.07, -0.09, 0.09] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, -1, 2.5], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Shiled.A_140619155_PS", fxRotate: [90, 0, 90], fxScale: [0.07, 0.09, 0.09] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 5], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03885_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.1, 1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 12], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03885_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.7, 1.2, 0.8] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1.5, 0.5, 3], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Lance.A_140619125_PS", fxRotate: [0, 90, 0], fxScale: [0.16, 0.16, 0.16] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1.5, 0.5, 3], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Lance.A_140619125_PS", fxRotate: [0, 90, 0], fxScale: [0.16, -0.16, 0.16] }
+          - level: 10107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LanceBuffLeftIn, fxBoneName: "", fxOffset: [0, -2, 1], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_403901_PS_in", fxRotate: [0, 0, 90], fxScale: [1, 1.1, 1.3] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.LanceBuffLeftOut, fxBoneName: "", fxOffset: [0, -2, 1], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_403901_PS", fxRotate: [0, 0, 90], fxScale: [1, 1.2, 1.3] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.LanceBuffRightIn, fxBoneName: "", fxOffset: [0, 0, 4], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40388_PS_in", fxRotate: [90, 90, 0], fxScale: [0.8, 0.5, 0.6] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.LanceBuffRightOut, fxBoneName: "", fxOffset: [0, 0, 12], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40388_PS", fxRotate: [90, 90, 0], fxScale: [0.9, 1.0, 0.9] }
+    # Slayer: the 31.04 Generation glow
+    - id: 3001
+      changes:
+        upsertLevels:
+          - level: 107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GreatswordPlus7, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0397_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GreatswordPlus7, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0397_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+          - level: 108
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GreatswordPlus8, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0397_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GreatswordPlus8, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0397_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+          - level: 109
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GreatswordPlus9, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0397_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GreatswordPlus9, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0397_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+          - level: 110
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GreatswordPlus10, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0397_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GreatswordPlus10, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0397_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+          - level: 111
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GreatswordPlus11, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0397_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GreatswordPlus11, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0397_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+          - level: 112
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GreatswordPlus12, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0397_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GreatswordPlus12, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_0397_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+          - level: 113
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03973_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, -0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, -0.17] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03973_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, -0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, -0.17] }
+          - level: 114
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03974_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, -0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, -0.17] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03974_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, -0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, -0.17] }
+          - level: 115
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03975_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, -0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, -0.17] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_A_hotfix_140619.PS.A_03975_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.1] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, -0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, -0.17] }
+          - level: 10107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GreatswordBuff, fxBoneName: "", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40397_PS_in", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 0.95] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GreatswordBuff, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40397_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 1.0] }
+    # Berserker: the 31.04 Generation glow
+    - id: 4008
+      changes:
+        upsertLevels:
+          - level: 107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.AxePlus7, fxBoneName: "", fxOffset: [0, 0, 20], fxPlayRate: 1, fxResource: "FX_E_3M_hotfix_0420.PS.A_0396_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.AxePlus7, fxBoneName: "", fxOffset: [0, 0, 40], fxPlayRate: 1, fxResource: "FX_E_3M_hotfix_0420.PS.A_0396_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+          - level: 108
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.AxePlus8, fxBoneName: "", fxOffset: [0, 0, 20], fxPlayRate: 1, fxResource: "FX_E_3M_hotfix_0420.PS.A_0396_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.AxePlus8, fxBoneName: "", fxOffset: [0, 0, 40], fxPlayRate: 1, fxResource: "FX_E_3M_hotfix_0420.PS.A_0396_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+          - level: 109
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.AxePlus9, fxBoneName: "", fxOffset: [0, 0, 20], fxPlayRate: 1, fxResource: "FX_E_3M_hotfix_0420.PS.A_0396_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.AxePlus9, fxBoneName: "", fxOffset: [0, 0, 40], fxPlayRate: 1, fxResource: "FX_E_3M_hotfix_0420.PS.A_0396_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+          - level: 110
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.AxePlus10, fxBoneName: "", fxOffset: [0, 0, 20], fxPlayRate: 1, fxResource: "FX_E_3M_hotfix_0420.PS.A_0396_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.AxePlus10, fxBoneName: "", fxOffset: [0, 0, 40], fxPlayRate: 1, fxResource: "FX_E_3M_hotfix_0420.PS.A_0396_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+          - level: 111
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.AxePlus11, fxBoneName: "", fxOffset: [0, 0, 20], fxPlayRate: 1, fxResource: "FX_E_3M_hotfix_0420.PS.A_0396_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.AxePlus11, fxBoneName: "", fxOffset: [0, 0, 40], fxPlayRate: 1, fxResource: "FX_E_3M_hotfix_0420.PS.A_0396_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+          - level: 112
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.AxePlus12, fxBoneName: "", fxOffset: [0, 0, 20], fxPlayRate: 1, fxResource: "FX_E_3M_hotfix_0420.PS.A_0396_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.AxePlus12, fxBoneName: "", fxOffset: [0, 0, 40], fxPlayRate: 1, fxResource: "FX_E_3M_hotfix_0420.PS.A_0396_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+          - level: 113
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 20], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_03963_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, 2.5, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619063_PS", fxRotate: [0, 90, 0], fxScale: [-0.13, -0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, 2.5, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619063_PS", fxRotate: [0, 90, 0], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, -2.5, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619063_PS", fxRotate: [0, 90, 0], fxScale: [0.13, -0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, -2.5, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619063_PS", fxRotate: [0, 90, 0], fxScale: [0.13, 0.13, 0.13] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 40], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_03963_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, 2.5, 42], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619063_PS", fxRotate: [0, 90, 0], fxScale: [-0.13, -0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, 2.5, 42], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619063_PS", fxRotate: [0, 90, 0], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, -2.5, 42], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619063_PS", fxRotate: [0, 90, 0], fxScale: [0.13, -0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, -2.5, 42], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619063_PS", fxRotate: [0, 90, 0], fxScale: [0.13, 0.13, 0.13] }
+          - level: 114
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 20], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_03964_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, 2.5, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619064_PS", fxRotate: [0, 90, 0], fxScale: [-0.13, -0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, 2.5, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619064_PS", fxRotate: [0, 90, 0], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, -2.5, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619064_PS", fxRotate: [0, 90, 0], fxScale: [0.13, -0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, -2.5, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619064_PS", fxRotate: [0, 90, 0], fxScale: [0.13, 0.13, 0.13] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 40], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_03964_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, 2.5, 42], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619064_PS", fxRotate: [0, 90, 0], fxScale: [-0.13, -0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, 2.5, 42], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619064_PS", fxRotate: [0, 90, 0], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, -2.5, 42], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619064_PS", fxRotate: [0, 90, 0], fxScale: [0.13, -0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, -2.5, 42], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619064_PS", fxRotate: [0, 90, 0], fxScale: [0.13, 0.13, 0.13] }
+          - level: 115
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 20], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_03965_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, 2.5, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619065_PS", fxRotate: [0, 90, 0], fxScale: [-0.13, -0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, 2.5, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619065_PS", fxRotate: [0, 90, 0], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, -2.5, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619065_PS", fxRotate: [0, 90, 0], fxScale: [0.13, -0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, -2.5, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619065_PS", fxRotate: [0, 90, 0], fxScale: [0.13, 0.13, 0.13] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 40], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_03965_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, 2.5, 42], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619065_PS", fxRotate: [0, 90, 0], fxScale: [-0.13, -0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, 2.5, 42], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619065_PS", fxRotate: [0, 90, 0], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-1, -2.5, 42], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619065_PS", fxRotate: [0, 90, 0], fxScale: [0.13, -0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [1, -2.5, 42], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Berserker.A_140619065_PS", fxRotate: [0, 90, 0], fxScale: [0.13, 0.13, 0.13] }
+          - level: 10107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.AxeBuff, fxBoneName: "", fxOffset: [0, 0, 20], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40396_PS_in", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.AxeBuff, fxBoneName: "", fxOffset: [0, 0, 40], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40396_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [1.0, 1.3, 1.0] }
+    # Sorcerer: the 31.04 Generation glow
+    - id: 5001
+      changes:
+        upsertLevels:
+          - level: 107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus7In, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_E_3M_HotFix_0420.ps.E_EnchantCircle71_ps", fxRotate: [0, 180, 0], fxScale: [1.4, 1.0, 1.4] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus7Out, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_E_3M_HotFix_0420.ps.E_EnchantCircle70_ps", fxRotate: [0, 180, 0], fxScale: [1.0, 1.0, 1.0] }
+          - level: 108
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus8In, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_E_3M_HotFix_0420.ps.E_EnchantCircle71_ps", fxRotate: [0, 180, 0], fxScale: [1.4, 1.0, 1.4] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus8Out, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_E_3M_HotFix_0420.ps.E_EnchantCircle70_ps", fxRotate: [0, 180, 0], fxScale: [1.0, 1.0, 1.0] }
+          - level: 109
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus9In, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_E_3M_HotFix_0420.ps.E_EnchantCircle71_ps", fxRotate: [0, 180, 0], fxScale: [1.4, 1.0, 1.4] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus9Out, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_E_3M_HotFix_0420.ps.E_EnchantCircle70_ps", fxRotate: [0, 180, 0], fxScale: [1.0, 1.0, 1.0] }
+          - level: 110
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus10In, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_E_3M_HotFix_0420.ps.E_EnchantCircle71_ps", fxRotate: [0, 180, 0], fxScale: [1.4, 1.0, 1.4] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus10Out, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_E_3M_HotFix_0420.ps.E_EnchantCircle70_ps", fxRotate: [0, 180, 0], fxScale: [1.1, 1.1, 1.1] }
+          - level: 111
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus11In, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_E_3M_HotFix_0420.ps.E_EnchantCircle71_ps", fxRotate: [0, 180, 0], fxScale: [1.4, 1.0, 1.4] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus11Out, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_E_3M_HotFix_0420.ps.E_EnchantCircle70_ps", fxRotate: [0, 180, 0], fxScale: [1.1, 1.1, 1.1] }
+          - level: 112
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus12In, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_E_3M_HotFix_0420.ps.E_EnchantCircle71_ps", fxRotate: [0, 180, 0], fxScale: [1.4, 1.0, 1.4] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus12Out, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_E_3M_HotFix_0420.ps.E_EnchantCircle70_ps", fxRotate: [0, 180, 0], fxScale: [1.1, 1.1, 1.1] }
+          - level: 113
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus13To15In, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.ps.E_EnchantCircle713_ps", fxRotate: [0, 180, 0], fxScale: [1.4, 1.0, 1.4] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0.5, -2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619033_PS", fxRotate: [0, 90, -100], fxScale: [-0.15, 0.15, 0.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0.5, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619033_PS", fxRotate: [0, 90, 100], fxScale: [-0.15, 0.15, -0.15] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus13To15Out, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.ps.E_EnchantCircle703_ps", fxRotate: [0, 180, 0], fxScale: [1.1, 1.1, 1.1] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [2, 0.5, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619033_PS", fxRotate: [0, 90, -10], fxScale: [-0.15, 0.15, 0.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-2, 0.5, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619033_PS", fxRotate: [0, 90, -170], fxScale: [-0.15, 0.15, -0.15] }
+          - level: 114
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus13To15In, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.ps.E_EnchantCircle714_ps", fxRotate: [0, 180, 0], fxScale: [1.4, 1.0, 1.4] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0.5, -2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619034_PS", fxRotate: [0, 90, -100], fxScale: [-0.15, 0.15, 0.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0.5, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619034_PS", fxRotate: [0, 90, 100], fxScale: [-0.15, 0.15, -0.15] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus13To15Out, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.ps.E_EnchantCircle704_ps", fxRotate: [0, 180, 0], fxScale: [1.1, 1.1, 1.1] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [2, 0.5, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619034_PS", fxRotate: [0, 90, -10], fxScale: [-0.15, 0.15, 0.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-2, 0.5, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619034_PS", fxRotate: [0, 90, -170], fxScale: [-0.15, 0.15, -0.15] }
+          - level: 115
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus13To15In, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.ps.E_EnchantCircle715_ps", fxRotate: [0, 180, 0], fxScale: [1.4, 1.0, 1.4] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0.5, -2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619035_PS", fxRotate: [0, 90, -100], fxScale: [-0.15, 0.15, 0.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0.5, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619035_PS", fxRotate: [0, 90, 100], fxScale: [-0.15, 0.15, -0.15] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscPlus13To15Out, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.ps.E_EnchantCircle705_ps", fxRotate: [0, 180, 0], fxScale: [1.1, 1.1, 1.1] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [2, 0.5, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619035_PS", fxRotate: [0, 90, -10], fxScale: [-0.15, 0.15, 0.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-2, 0.5, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619035_PS", fxRotate: [0, 90, -170], fxScale: [-0.15, 0.15, -0.15] }
+          - level: 10107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscBuffIn, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_EnchantCircle71_cursed_ps", fxRotate: [0, 180, 0], fxScale: [1.4, 1.0, 1.4] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.DiscBuffOut, fxBoneName: "", fxOffset: [0.0, 0.0, 0.0], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_EnchantCircle70_cursed_ps", fxRotate: [0, 180, 0], fxScale: [1.1, 1.1, 1.1] }
+    # Archer: the 31.04 Generation glow
+    - id: 6009
+      changes:
+        upsertLevels:
+          - level: 107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus7In, fxBoneName: "", fxOffset: [1.4, 0, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_130201.PS.A_1302011_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1.2, 1.0, 1.3] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus7Out, fxBoneName: "", fxOffset: [0, 0, 0], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03991_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1, 0.6, 0.6] }
+          - level: 108
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus8In, fxBoneName: "", fxOffset: [1.4, 0, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_130201.PS.A_1302011_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1.2, 1.0, 1.3] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus8Out, fxBoneName: "", fxOffset: [0, 0, 0], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03991_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1, 0.6, 0.6] }
+          - level: 109
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus9In, fxBoneName: "", fxOffset: [1.4, 0, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_130201.PS.A_1302011_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1.2, 1.0, 1.3] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus9Out, fxBoneName: "", fxOffset: [0, 0, 0], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03991_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1, 0.6, 0.6] }
+          - level: 110
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus10In, fxBoneName: "", fxOffset: [1.4, 0, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_130201.PS.A_1302011_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1.2, 1.0, 1.3] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus10Out, fxBoneName: "", fxOffset: [0, 0, 0], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03991_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1, 0.6, 0.6] }
+          - level: 111
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus11In, fxBoneName: "", fxOffset: [1.4, 0, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_130201.PS.A_1302011_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1.2, 1.0, 1.3] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus11Out, fxBoneName: "", fxOffset: [0, 0, 0], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03991_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1, 0.6, 0.6] }
+          - level: 112
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus12In, fxBoneName: "", fxOffset: [1.4, 0, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_130201.PS.A_1302011_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1.2, 1.0, 1.3] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus12Out, fxBoneName: "", fxOffset: [0, 0, 0], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03991_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1, 0.6, 0.6] }
+          - level: 113
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus13To15In, fxBoneName: "", fxOffset: [1.4, 0, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_13020113_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1.2, 1.0, 1.3] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-8, 1.6, 13], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, -40], fxScale: [-0.18, 0.18, 0.18] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-8, 1.6, -13], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 40], fxScale: [-0.18, 0.18, -0.18] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus13To15Out, fxBoneName: "", fxOffset: [0, 0, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_039913_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1, 0.6, 0.6] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-8, -1.6, 13], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, -40], fxScale: [0.18, 0.18, 0.18] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-8, -1.6, -13], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 40], fxScale: [0.18, 0.18, -0.18] }
+          - level: 114
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus13To15In, fxBoneName: "", fxOffset: [1.4, 0, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_13020114_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1.2, 1.0, 1.3] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-8, 1.6, 13], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, -40], fxScale: [-0.18, 0.18, 0.18] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-8, 1.6, -13], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 40], fxScale: [-0.18, 0.18, -0.18] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus13To15Out, fxBoneName: "", fxOffset: [0, 0, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_039914_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1, 0.6, 0.6] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-8, -1.6, 13], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, -40], fxScale: [0.18, 0.18, 0.18] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-8, -1.6, -13], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 40], fxScale: [0.18, 0.18, -0.18] }
+          - level: 115
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus13To15In, fxBoneName: "", fxOffset: [1.4, 0, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_13020115_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1.2, 1.0, 1.3] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-8, 1.6, 13], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, -40], fxScale: [-0.18, 0.18, 0.18] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-8, 1.6, -13], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 40], fxScale: [-0.18, 0.18, -0.18] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowPlus13To15Out, fxBoneName: "", fxOffset: [0, 0, 0], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_039915_PS", fxRotate: [0, 0.0, 0.0], fxScale: [1, 0.6, 0.6] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-8, -1.6, 13], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, -40], fxScale: [0.18, 0.18, 0.18] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-8, -1.6, -13], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 40], fxScale: [0.18, 0.18, -0.18] }
+          - level: 10107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowBuffIn, fxBoneName: "", fxOffset: [1.4, 0, 0], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_404001_PS", fxRotate: [0, 0, 0], fxScale: [1.2, 1.0, 1.3] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.BowBuffOut, fxBoneName: "", fxOffset: [0, 0, 0], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_403991_PS", fxRotate: [0, 0, 0], fxScale: [1, 0.6, 0.6] }
+    # Priest: the 31.04 Generation glow
+    - id: 7001
+      changes:
+        upsertLevels:
+          - level: 107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.StaffPlus7, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.StaffPlus7, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+          - level: 108
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.StaffPlus8, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.StaffPlus8, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+          - level: 109
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.StaffPlus9, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.StaffPlus9, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+          - level: 110
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.StaffPlus10, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.StaffPlus10, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+          - level: 111
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.StaffPlus11, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.StaffPlus11, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+          - level: 112
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.StaffPlus12, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.StaffPlus12, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+          - level: 113
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_039213_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619033_PS", fxRotate: [0, 90, -10], fxScale: [-0.15, 0.15, 0.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619033_PS", fxRotate: [0, 90, 180], fxScale: [-0.15, 0.15, -0.15] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_039213_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619033_PS", fxRotate: [0, 90, -10], fxScale: [-0.15, 0.15, 0.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619033_PS", fxRotate: [0, 90, 180], fxScale: [-0.15, 0.15, -0.15] }
+          - level: 114
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_039214_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619034_PS", fxRotate: [0, 90, -10], fxScale: [-0.15, 0.15, 0.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619034_PS", fxRotate: [0, 90, 180], fxScale: [-0.15, 0.15, -0.15] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_039214_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619034_PS", fxRotate: [0, 90, -10], fxScale: [-0.15, 0.15, 0.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619034_PS", fxRotate: [0, 90, 180], fxScale: [-0.15, 0.15, -0.15] }
+          - level: 115
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_039215_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619035_PS", fxRotate: [0, 90, -10], fxScale: [-0.15, 0.15, 0.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619035_PS", fxRotate: [0, 90, 180], fxScale: [-0.15, 0.15, -0.15] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_039215_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619035_PS", fxRotate: [0, 90, -10], fxScale: [-0.15, 0.15, 0.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 1, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619035_PS", fxRotate: [0, 90, 180], fxScale: [-0.15, 0.15, -0.15] }
+          - level: 10107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.StaffBuffIn, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_4041_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.8, 1.0, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.StaffBuffOut, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_403921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [1.0, 1.0, 1.0] }
+    # Mystic: the 31.04 Generation glow
+    - id: 8001
+      changes:
+        upsertLevels:
+          - level: 107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.RodPlus7, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 90], fxScale: [0.5, 0.8, 0.7] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.RodPlus7, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.5, 0.8, 0.7] }
+          - level: 108
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.RodPlus8, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 90], fxScale: [0.5, 0.8, 0.7] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.RodPlus8, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.5, 0.8, 0.7] }
+          - level: 109
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.RodPlus9, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 90], fxScale: [0.5, 0.8, 0.7] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.RodPlus9, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.5, 0.8, 0.7] }
+          - level: 110
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.RodPlus10, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 90], fxScale: [0.5, 0.8, 0.7] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.RodPlus10, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.5, 0.8, 0.7] }
+          - level: 111
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.RodPlus11, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 90], fxScale: [0.5, 0.8, 0.7] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.RodPlus11, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.5, 0.8, 0.7] }
+          - level: 112
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.RodPlus12, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 90], fxScale: [0.5, 0.8, 0.7] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.RodPlus12, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_3M_hotfix.PS.A_03921_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.5, 0.8, 0.7] }
+          - level: 113
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_039213_PS", fxRotate: [90, 0.0, 90], fxScale: [0.5, 0.8, 0.7] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0.5, -0.5, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619033_PS", fxRotate: [0, 0, -10], fxScale: [-0.12, 0.12, 0.12] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0.5, 0.5, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619033_PS", fxRotate: [0, 0, 180], fxScale: [-0.12, 0.12, -0.12] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_039213_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.5, 0.8, 0.7] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0.5, -0.5, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619033_PS", fxRotate: [0, 0, -10], fxScale: [-0.12, 0.12, 0.12] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0.5, 0.5, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619033_PS", fxRotate: [0, 0, 180], fxScale: [-0.12, 0.12, -0.12] }
+          - level: 114
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_039214_PS", fxRotate: [90, 0.0, 90], fxScale: [0.5, 0.8, 0.7] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0.5, -0.5, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619034_PS", fxRotate: [0, 0, -10], fxScale: [-0.12, 0.12, 0.12] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0.5, 0.5, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619034_PS", fxRotate: [0, 0, 180], fxScale: [-0.12, 0.12, -0.12] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_039214_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.5, 0.8, 0.7] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0.5, -0.5, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619034_PS", fxRotate: [0, 0, -10], fxScale: [-0.12, 0.12, 0.12] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0.5, 0.5, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619034_PS", fxRotate: [0, 0, 180], fxScale: [-0.12, 0.12, -0.12] }
+          - level: 115
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_039215_PS", fxRotate: [90, 0.0, 90], fxScale: [0.5, 0.8, 0.7] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0.5, -0.5, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619035_PS", fxRotate: [0, 0, -10], fxScale: [-0.12, 0.12, 0.12] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0.5, 0.5, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619035_PS", fxRotate: [0, 0, 180], fxScale: [-0.12, 0.12, -0.12] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.PS.A_039215_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.5, 0.8, 0.7] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0.5, -0.5, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619035_PS", fxRotate: [0, 0, -10], fxScale: [-0.12, 0.12, 0.12] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0.5, 0.5, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Priest.A_140619035_PS", fxRotate: [0, 0, 180], fxScale: [-0.12, 0.12, -0.12] }
+          - level: 10107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.RodBuff, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40411_PS", fxRotate: [90, 0, 90], fxScale: [0.53, 0.53, 0.53] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.RodBuff, fxBoneName: "", fxOffset: [0, 0, 8], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_403921_PS", fxRotate: [90, 0, 0], fxScale: [0.5, 0.8, 0.8] }
+    # Gunner: the 31.04 Generation glow
+    - id: 10006
+      changes:
+        upsertLevels:
+          - level: 107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus7, fxBoneName: "", fxOffset: [0, 0, 19], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103167_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.3, 0.65, 0.65] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus7, fxBoneName: "", fxOffset: [-2.3, 0, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103167_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.6, 1, 0.95] }
+          - level: 108
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus8, fxBoneName: "", fxOffset: [0, 0, 19], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103167_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.3, 0.65, 0.65] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus8, fxBoneName: "", fxOffset: [-2.3, 0, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103167_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.6, 1, 0.95] }
+          - level: 109
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus9, fxBoneName: "", fxOffset: [0, 0, 19], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103167_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.3, 0.65, 0.65] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus9, fxBoneName: "", fxOffset: [-2.3, 0, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103167_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.6, 1, 0.95] }
+          - level: 110
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus10, fxBoneName: "", fxOffset: [0, 0, 19], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103167_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.3, 0.65, 0.65] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus10, fxBoneName: "", fxOffset: [-2.3, 0, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103167_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.6, 1, 0.95] }
+          - level: 111
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus11, fxBoneName: "", fxOffset: [0, 0, 19], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103167_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.3, 0.65, 0.65] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus11, fxBoneName: "", fxOffset: [-2.3, 0, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103167_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.6, 1, 0.95] }
+          - level: 112
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus12, fxBoneName: "", fxOffset: [0, 0, 19], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103167_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.3, 0.65, 0.65] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus12, fxBoneName: "", fxOffset: [-2.3, 0, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103167_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.6, 1, 0.95] }
+          - level: 113
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus13, fxBoneName: "2.5,2.2,1.9,0.8", fxOffset: [0, 0, 19], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103170_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.3, 0.65, 0.65] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-7, 5, -5], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Soulless.A_140619093_PS", fxRotate: [0, 90, -150], fxScale: [-0.2, -0.2, -0.2] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-7, -5, -5], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Soulless.A_140619093_PS", fxRotate: [0, 90, -150], fxScale: [0.2, -0.2, -0.2] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus13, fxBoneName: "2.5,2.2,1.9,0.8", fxOffset: [-2.3, 0, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103170_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.6, 1, 0.95] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, 5, -12], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Soulless.A_140619093_PS", fxRotate: [0, 90, -150], fxScale: [-0.2, -0.2, -0.2] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, -5, -12], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Soulless.A_140619093_PS", fxRotate: [0, 90, -150], fxScale: [0.2, -0.2, -0.2] }
+          - level: 114
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus14, fxBoneName: "3,1.2,0.6,0.8", fxOffset: [0, 0, 19], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103171_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.3, 0.65, 0.65] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-7, 5, -5], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Soulless.A_140619094_PS", fxRotate: [0, 90, -150], fxScale: [-0.2, -0.2, -0.2] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-7, -5, -5], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Soulless.A_140619094_PS", fxRotate: [0, 90, -150], fxScale: [0.2, -0.2, -0.2] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus14, fxBoneName: "3,1.2,0.6,0.8", fxOffset: [-2.3, 0, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103171_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.6, 1, 0.95] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, 5, -12], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Soulless.A_140619094_PS", fxRotate: [0, 90, -150], fxScale: [-0.2, -0.2, -0.2] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, -5, -12], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Soulless.A_140619094_PS", fxRotate: [0, 90, -150], fxScale: [0.2, -0.2, -0.2] }
+          - level: 115
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus15, fxBoneName: "3,0.2,0,0.8", fxOffset: [0, 0, 19], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103172_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.3, 0.65, 0.65] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-7, 5, -5], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Soulless.A_140619095_PS", fxRotate: [0, 90, -150], fxScale: [-0.2, -0.2, -0.2] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-7, -5, -5], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Soulless.A_140619095_PS", fxRotate: [0, 90, -150], fxScale: [0.2, -0.2, -0.2] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterPlus15, fxBoneName: "3,0.2,0,0.8", fxOffset: [-2.3, 0, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_141031.PS.A_14103172_PS", fxRotate: [-90.0, 0.0, 0.0], fxScale: [1.6, 1, 0.95] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, 5, -12], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Soulless.A_140619095_PS", fxRotate: [0, 90, -150], fxScale: [-0.2, -0.2, -0.2] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, -5, -12], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Soulless.A_140619095_PS", fxRotate: [0, 90, -150], fxScale: [0.2, -0.2, -0.2] }
+          - level: 10107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterBuffIn, fxBoneName: "", fxOffset: [0, 0, 13], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40386_PS_in", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.75, 0.5, 0.7] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.BlasterBuffOut, fxBoneName: "", fxOffset: [0, 0, 9], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40386_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.9, 0.6, 0.9] }
+    # Brawler: own base glow in Warrior Generation colours, Warrior Generation wings from +13
+    - id: 11002
+      changes:
+        upsertLevels:
+          - level: 107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus7, fxBoneName: "", fxOffset: [-10, -2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus7, fxBoneName: "", fxOffset: [-8, -2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus7, fxBoneName: "", fxOffset: [-10, 2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus7, fxBoneName: "", fxOffset: [-8, 2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+          - level: 108
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus8, fxBoneName: "", fxOffset: [-10, -2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus8, fxBoneName: "", fxOffset: [-8, -2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus8, fxBoneName: "", fxOffset: [-10, 2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus8, fxBoneName: "", fxOffset: [-8, 2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+          - level: 109
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus9, fxBoneName: "", fxOffset: [-10, -2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus9, fxBoneName: "", fxOffset: [-8, -2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus9, fxBoneName: "", fxOffset: [-10, 2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus9, fxBoneName: "", fxOffset: [-8, 2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+          - level: 110
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus10, fxBoneName: "", fxOffset: [-10, -2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus10, fxBoneName: "", fxOffset: [-8, -2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus10, fxBoneName: "", fxOffset: [-10, 2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus10, fxBoneName: "", fxOffset: [-8, 2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+          - level: 111
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus11, fxBoneName: "", fxOffset: [-10, -2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus11, fxBoneName: "", fxOffset: [-8, -2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus11, fxBoneName: "", fxOffset: [-10, 2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus11, fxBoneName: "", fxOffset: [-8, 2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+          - level: 112
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus12, fxBoneName: "", fxOffset: [-10, -2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus12, fxBoneName: "", fxOffset: [-8, -2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus12, fxBoneName: "", fxOffset: [-10, 2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus12, fxBoneName: "", fxOffset: [-8, 2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+          - level: 113
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus13, fxBoneName: "", fxOffset: [-10, -2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10.77, -5.85, 0.86], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 100, 8], fxScale: [0.22, 0.22, 0.22] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus13, fxBoneName: "", fxOffset: [-8, -2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-7.79, -5.68, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 100, 8], fxScale: [0.22, 0.22, 0.22] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus13, fxBoneName: "", fxOffset: [-10, 2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10.77, 5.85, 0.86], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 80, 8], fxScale: [-0.22, 0.22, 0.22] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus13, fxBoneName: "", fxOffset: [-8, 2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-7.79, 5.68, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 80, 8], fxScale: [-0.22, 0.22, 0.22] }
+          - level: 114
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus14, fxBoneName: "", fxOffset: [-10, -2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10.77, -5.85, 0.86], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 100, 8], fxScale: [0.22, 0.22, 0.22] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus14, fxBoneName: "", fxOffset: [-8, -2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-7.79, -5.68, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 100, 8], fxScale: [0.22, 0.22, 0.22] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus14, fxBoneName: "", fxOffset: [-10, 2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10.77, 5.85, 0.86], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 80, 8], fxScale: [-0.22, 0.22, 0.22] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus14, fxBoneName: "", fxOffset: [-8, 2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-7.79, 5.68, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 80, 8], fxScale: [-0.22, 0.22, 0.22] }
+          - level: 115
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus15, fxBoneName: "", fxOffset: [-10, -2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10.77, -5.85, 0.86], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 100, 8], fxScale: [0.22, 0.22, 0.22] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus15, fxBoneName: "", fxOffset: [-8, -2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-7.79, -5.68, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 100, 8], fxScale: [0.22, 0.22, 0.22] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus15, fxBoneName: "", fxOffset: [-10, 2, -2], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10.77, 5.85, 0.86], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 80, 8], fxScale: [-0.22, 0.22, 0.22] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletPlus15, fxBoneName: "", fxOffset: [-8, 2, -1], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartH_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-7.79, 5.68, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 80, 8], fxScale: [-0.22, 0.22, 0.22] }
+          - level: 10107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletBuffLeft, fxBoneName: "", fxOffset: [-8, -2, -1], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40388_PS_in", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: OUT
+                weaponPosition: LEFT
+                numbers:
+                  - { $extends: generation-glow.GauntletBuffLeft, fxBoneName: "", fxOffset: [-8, -2, -1], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40388_PS", fxRotate: [8, 10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletBuffRightIn, fxBoneName: "", fxOffset: [-8, 2, -1], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40388_PS_in", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GauntletBuffRightOut, fxBoneName: "", fxOffset: [-8, 2, -1], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40388_PS", fxRotate: [8, -10, 0], fxScale: [0.3, 1.15, 1.15] }
+    # Ninja: own base glow in Sorcerer Generation colours, one greatsword wing pair across each blade tip from +13
+    - id: 12002
+      changes:
+        upsertLevels:
+          - level: 107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus7In, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus7In, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus7In, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus7In, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus7Out, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus7Out, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus7Out, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus7Out, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+          - level: 108
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus8In, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus8In, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus8In, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus8In, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus8Out, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus8Out, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus8Out, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus8Out, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+          - level: 109
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus9In, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus9In, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus9In, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus9In, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus9Out, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus9Out, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus9Out, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus9Out, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+          - level: 110
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus10In, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus10In, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus10In, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus10In, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus10Out, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus10Out, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus10Out, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus10Out, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+          - level: 111
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus11In, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus11In, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus11In, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus11In, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus11Out, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus11Out, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus11Out, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus11Out, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+          - level: 112
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus12In, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus12In, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus12In, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus12In, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus12Out, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus12Out, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus12Out, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus12Out, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+          - level: 113
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus13In, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus13In, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus13In, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus13In, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [2, 0, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, -90, 90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-2, 0, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, 0, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, -90, 0], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, 0, -2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 180], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-2, 0, -10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, -90, -90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [2, 0, -10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, -90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [10, 0, -2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, -90, 180], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [10, 0, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 0], fxScale: [0.13, 0.13, 0.13] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus13Out, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus13Out, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus13Out, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus13Out, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [2, 0, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, -90, 90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-2, 0, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, 0, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, -90, 0], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, 0, -2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 180], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-2, 0, -10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, -90, -90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [2, 0, -10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, -90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [10, 0, -2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, -90, 180], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [10, 0, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 0], fxScale: [0.13, 0.13, 0.13] }
+          - level: 114
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus14In, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus14In, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus14In, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus14In, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [2, 0, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, -90, 90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-2, 0, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, 0, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, -90, 0], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, 0, -2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 180], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-2, 0, -10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, -90, -90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [2, 0, -10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, -90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [10, 0, -2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, -90, 180], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [10, 0, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 0], fxScale: [0.13, 0.13, 0.13] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus14Out, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus14Out, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus14Out, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus14Out, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [2, 0, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, -90, 90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-2, 0, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, 0, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, -90, 0], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, 0, -2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 180], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-2, 0, -10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, -90, -90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [2, 0, -10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, -90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [10, 0, -2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, -90, 180], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [10, 0, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 0], fxScale: [0.13, 0.13, 0.13] }
+          - level: 115
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus15In, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus15In, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus15In, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus15In, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [2, 0, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, -90, 90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-2, 0, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, 0, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, -90, 0], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, 0, -2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 180], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-2, 0, -10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, -90, -90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [2, 0, -10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, -90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [10, 0, -2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, -90, 180], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [10, 0, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 0], fxScale: [0.13, 0.13, 0.13] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenPlus15Out, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus15Out, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus15Out, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenPlus15Out, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_Enchant.PS.Shuriken_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [2, 0, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, -90, 90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-2, 0, 10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, 0, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, -90, 0], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-10, 0, -2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 180], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [-2, 0, -10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, -90, -90], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [2, 0, -10], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, -90], fxScale: [0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [10, 0, -2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, -90, 180], fxScale: [-0.13, 0.13, 0.13] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [10, 0, 2], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 0], fxScale: [0.13, 0.13, 0.13] }
+          - level: 10107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenBuffIn, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_J_Hotfix_151211.PS.E_40397_PS_in", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenBuffIn, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_J_Hotfix_151211.PS.E_40397_PS_in", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenBuffIn, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_J_Hotfix_151211.PS.E_40397_PS_in", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenBuffIn, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_J_Hotfix_151211.PS.E_40397_PS_in", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.ShurikenBuffOut, fxBoneName: "", fxOffset: [0, 0, 6], fxPlayRate: 1, fxResource: "FX_J_Hotfix_151211.PS.E_40397_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenBuffOut, fxBoneName: "", fxOffset: [-6, 0, 0], fxPlayRate: 1, fxResource: "FX_J_Hotfix_151211.PS.E_40397_PS", fxRotate: [180.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenBuffOut, fxBoneName: "", fxOffset: [0, 0, -6], fxPlayRate: 1, fxResource: "FX_J_Hotfix_151211.PS.E_40397_PS", fxRotate: [270.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+                  - { $extends: generation-glow.ShurikenBuffOut, fxBoneName: "", fxOffset: [6, 0, 0], fxPlayRate: 1, fxResource: "FX_J_Hotfix_151211.PS.E_40397_PS", fxRotate: [0.0, 0.0, 0.0], fxScale: [0.4, 0.6, 1] }
+    # Valkyrie: own base glow in Lancer Generation colours, Slayer Generation wings on the blade from +13
+    - id: 13001
+      changes:
+        upsertLevels:
+          - level: 107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus7, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus7, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+          - level: 108
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus8, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus8, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+          - level: 109
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus9, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus9, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+          - level: 110
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus10, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus10, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+          - level: 111
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus11, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus11, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+          - level: 112
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus12, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus12, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+          - level: 113
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus13, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, -0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, -0.17] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus13, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, -0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619003_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, -0.17] }
+          - level: 114
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus14, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, -0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, -0.17] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus14, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, -0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619004_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, -0.17] }
+          - level: 115
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus15, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, -0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, -0.17] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaivePlus15, fxBoneName: "", fxOffset: [0, 0, 18], fxPlayRate: 1, fxResource: "FX_Enchant.PS.PartF_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.6, 0.7, 1.0] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, 2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [-0.17, 0.17, -0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, 0.17] }
+                  - { $extends: generation-glow.GenerationFlame, fxBoneName: "", fxOffset: [0, -2, 22], fxPlayRate: 1, fxResource: "FX_A_HotFix_140619.Slayer.A_140619005_PS", fxRotate: [0, 90, 90], fxScale: [0.17, 0.17, -0.17] }
+          - level: 10107
+            fx:
+              - weaponStatus: IN
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaiveBuff, fxBoneName: "", fxOffset: [0, 0, 13], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40397_PS_in", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.7, 0.8] }
+              - weaponStatus: OUT
+                weaponPosition: RIGHT
+                numbers:
+                  - { $extends: generation-glow.GlaiveBuff, fxBoneName: "", fxOffset: [0, 0, 15], fxPlayRate: 1, fxResource: "FX_E_hotfix_0705.PS.E_40397_PS", fxRotate: [90.0, 0.0, 0.0], fxScale: [0.7, 0.7, 1] }
+
+changeEnchantFx:
+  upsert:
+    - changeFxId: 2000
+      changeInfos:
+        - { originEnchantStep: 7, changedEnchantStep: 107 }
+        - { originEnchantStep: 8, changedEnchantStep: 108 }
+        - { originEnchantStep: 9, changedEnchantStep: 109 }
+        - { originEnchantStep: 10, changedEnchantStep: 110 }
+        - { originEnchantStep: 11, changedEnchantStep: 111 }
+        - { originEnchantStep: 12, changedEnchantStep: 112 }
+        - { originEnchantStep: 13, changedEnchantStep: 113 }
+        - { originEnchantStep: 14, changedEnchantStep: 114 }
+        - { originEnchantStep: 15, changedEnchantStep: 115 }
+        - { originEnchantStep: 10001, changedEnchantStep: 10107 }
+
+items:
+  update:
+    - id:
+        - 13549  # Flawless Blood & Gore
+        - 13550  # Flawless Bloodstrike
+        - 13551  # Flawless Cruelblade
+        - 13552  # Flawless Bloodshatter
+        - 13553  # Flawless Heartcoil
+        - 13554  # Flawless Airheart
+        - 13555  # Flawless Tuskrender
+        - 13556  # Flawless Bloodhorn
+        - 55415  # Flawless Hemoblaster
+        - 58473  # Flawless Hemobloom
+        - 59463  # Flawless Truncuspear
+        - 82414  # Flawless Bloody Knuckles
+      changes: { changeEnchantFxId: 2000 }
